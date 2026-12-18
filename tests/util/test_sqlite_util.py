@@ -759,7 +759,7 @@ def test_create_table_as_sql_single_input(tmp_path):
     sqlite_util.create_table_as_sql(
         input_databases={"input": input_path},
         output_path=output_path,
-        output_layer=None,
+        output_layer="output",
         output_geometrytype=None,
         output_crs=31370,
         sql_stmt=sql_stmt,
@@ -782,6 +782,7 @@ def test_get_gpkg_content():
     content_info = sqlite_util.get_gpkg_content(input_path, layer)
     assert content_info["table_name"] == layer
     assert content_info["data_type"] == "features"
+    assert layer_info.crs is not None
     assert content_info["srs_id"] == layer_info.crs.to_epsg()
     assert round(content_info["min_x"]) == round(layer_info.total_bounds[0])
     assert round(content_info["min_y"]) == round(layer_info.total_bounds[1])
@@ -851,6 +852,7 @@ def test_get_gpkg_total_bounds(empty):
     if empty:
         assert total_bounds is None
     else:
+        assert total_bounds is not None
         for idx, value in enumerate(total_bounds):
             assert round(value) == round(layer_info.total_bounds[idx])
 

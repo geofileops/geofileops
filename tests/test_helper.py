@@ -29,8 +29,8 @@ try:
     import matplotlib.colors as mcolors
     from matplotlib import figure as mpl_figure
 except ImportError:
-    mcolors = None  # type: ignore[assignment]
-    mpl_figure = None  # type: ignore[assignment]
+    mcolors = None
+    mpl_figure = None
 
 RUNS_AS_ROOT = True if hasattr(os, "geteuid") and os.geteuid() == 0 else False
 
@@ -274,7 +274,7 @@ def _get_testfile(
                 tmp_path,
                 src_layer=src_layer,
                 dst_layer=dst_layer,
-                write_mode=write_mode,  # type: ignore[arg-type]
+                write_mode=write_mode,
                 where=where,
                 dst_crs=epsg,
                 reproject=True,
@@ -505,7 +505,9 @@ def assert_geodataframe_equal(
         if not all(symdiff_tol_diff.is_empty):
             if output_dir is not None:
                 # Write the differences to file
-                gdf = gpd.GeoDataFrame(geometry=symdiff_tol_diff, crs=left.crs)
+                gdf = gpd.GeoDataFrame(
+                    data={"geometry": symdiff_tol_diff}, crs=left.crs
+                )
                 gdf.to_file(output_dir / "symdiff_tol_not-empty.geojson")
 
             raise AssertionError(

@@ -6,6 +6,7 @@ import shutil
 from contextlib import nullcontext
 from itertools import product
 from pathlib import Path
+from typing import Any
 
 import geopandas as gpd
 import numpy as np
@@ -1474,7 +1475,7 @@ def test_copy_layer_write_mode_force(tmp_path, write_mode, force):
     """Test if force parameter is properly handled."""
     src = test_helper.get_testfile("polygon-parcel")
     dst = test_helper.get_testfile("polygon-parcel", dst_dir=tmp_path)
-    kwargs = {}
+    kwargs: dict[str, Any] = {}
     if write_mode is not None:
         kwargs["write_mode"] = write_mode
     dst_layer = gfo.get_only_layer(dst)
@@ -2572,7 +2573,7 @@ def test_to_file(request, tmp_path, suffix, dimensions, engine_setter):
     output_path = tmp_path / f"{GeoPath(src).stem}-output{suffix}"
     gfo.to_file(read_gdf, str(output_path))
 
-    kwargs = {}
+    kwargs: dict[str, Any] = {}
     if suffix == ".csv":
         kwargs["AUTODETECT_TYPE"] = True
     written_gdf = gfo.read_file(output_path, **kwargs)

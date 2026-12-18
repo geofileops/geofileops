@@ -199,4 +199,4 @@ def validate_params_two_layers(
     if output_layer is None:
         output_layer = fileops.get_default_layer(output_path)
 
-    return input1_layer, input2_layer, output_layer  # type: ignore[return-value]
+    return input1_layer, input2_layer, output_layer  # ty: ignore[invalid-explicit-return]

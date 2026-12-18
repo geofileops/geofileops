@@ -226,7 +226,7 @@ def retry(
                         raise ex
 
                     logger.info(
-                        f"Retrying function {func.__name__} due to exception: {ex}. "
+                        f"Retrying function {func.__name__} due to exception: {ex}. "  # ty: ignore[missing-attribute]
                         f"Try {try_count + 1} of {max_tries}."
                     )
                     # Sleep if needed

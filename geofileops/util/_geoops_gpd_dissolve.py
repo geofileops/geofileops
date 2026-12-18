@@ -1414,9 +1414,7 @@ def _dissolve_polygons(
         total_perf_time += perfvalue
         perfstring += f"{perfcode}: {perfvalue:.2f}, "
     return_info["total_time"] = (datetime.now() - start_time).total_seconds()
-    perfinfo["unaccounted"] = (
-        return_info["total_time"] - total_perf_time  # type: ignore[operator]
-    )
+    perfinfo["unaccounted"] = return_info["total_time"] - total_perf_time
     perfstring += f"unaccounted: {perfinfo['unaccounted']:.2f}"
 
     # Return
@@ -1505,7 +1503,7 @@ def _dissolve(
     if by is None and level is None:
         by_local = np.zeros(len(df), dtype="int64")
     else:
-        by_local = by  # type: ignore[assignment]
+        by_local = by
 
     groupby_kwargs = {
         "by": by_local,
@@ -1525,7 +1523,7 @@ def _dissolve(
     # Process non-spatial component
     data = pd.DataFrame(df.drop(columns=df.geometry.name))
 
-    agg_data = data.groupby(**groupby_kwargs).agg(aggfunc)  # type: ignore[call-overload]
+    agg_data = data.groupby(**groupby_kwargs).agg(aggfunc)  # ty: ignore[no-matching-overload]
     # Check if all columns were properly aggregated
     columns_to_agg = [column for column in data.columns if column not in by_local]
     if len(columns_to_agg) != len(agg_data.columns):

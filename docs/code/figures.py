@@ -1,6 +1,7 @@
 """Common figure settings and utilities for the documentation."""
 
 from math import sqrt
+from typing import Any
 
 from matplotlib.axes import Axes
 from shapely import affinity
@@ -11,13 +12,13 @@ W = 8.0
 H = W * GM
 SIZE = (W, H)
 
-BLUE = "#4c8ecf"
-GRAY = "#999999"
-DARKGRAY = "#333333"
-YELLOW = "#ffcc33"
-GREEN = "#339933"
-RED = "#ff3333"
-BLACK = "#000000"
+BLUE: Any = "#4c8ecf"
+GRAY: Any = "#999999"
+DARKGRAY: Any = "#333333"
+YELLOW: Any = "#ffcc33"
+GREEN: Any = "#339933"
+RED: Any = "#ff3333"
+BLACK: Any = "#000000"
 
 
 def add_origin(ax: Axes, geom: BaseGeometry, origin: object) -> None:
@@ -30,7 +31,7 @@ def add_origin(ax: Axes, geom: BaseGeometry, origin: object) -> None:
 def set_limits(ax: Axes, x0: float, xN: float, y0: float, yN: float) -> None:
     """Set axis limits and ticks for a plot."""
     ax.set_xlim(x0, xN)
-    ax.set_xticks(range(x0, xN + 1))  # type: ignore[call-overload]
+    ax.set_xticks(range(x0, xN + 1))
     ax.set_ylim(y0, yN)
-    ax.set_yticks(range(y0, yN + 1))  # type: ignore[call-overload]
+    ax.set_yticks(range(y0, yN + 1))
     ax.set_aspect("equal")

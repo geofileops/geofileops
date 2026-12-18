@@ -1428,7 +1428,7 @@ def test_join_by_location(
             match="The spatial relation query specified evaluated to True for disjoint",
         )
     else:
-        handler = nullcontext()  # type: ignore[assignment]
+        handler = nullcontext()
 
     with handler:
         gfo.join_by_location(

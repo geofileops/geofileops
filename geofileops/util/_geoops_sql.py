@@ -3485,7 +3485,7 @@ def _two_layer_vector_operation(
         # -------------------------
         logger.debug(f"Prepare input (params), {tmp_dir=}")
         input1_path, input1_layer, input2_path, input2_layer = (
-            _convert_to_spatialite_based(  # type: ignore[assignment]
+            _convert_to_spatialite_based(
                 input1_path=input1_path,
                 input1_layer=input1_layer,
                 tmp_dir=tmp_dir,

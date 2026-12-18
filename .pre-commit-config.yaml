@@ -11,7 +11,7 @@ repos:
       # Lint the code
       - id: ruff
         # args: [ --fix ]
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: "v2.4.0"
+  - repo: https://github.com/astral-sh/ty-pre-commit
+    rev: "v1.4.0"
     hooks:
-      - id: mypy
+      - id: ty
