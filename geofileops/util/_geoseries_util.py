@@ -353,7 +353,7 @@ def subdivide_vectorized(
     if geom is None:
         return None
 
-    if not isinstance(geom, np.ndarray):
+    if not isinstance(geom, (np.ndarray, pd.Series)):
         return subdivide(geom, num_coords_max)
 
     to_subdivide = shapely.get_num_coordinates(geom) > num_coords_max
