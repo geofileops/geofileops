@@ -15,7 +15,7 @@ from types import TracebackType
 from typing import TYPE_CHECKING, Any
 
 import psutil
-import reporter
+import reporter  # ty: ignore[import-not-found]
 
 if TYPE_CHECKING:
     from collections.abc import Sequence

@@ -5,6 +5,7 @@ import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from stat import S_IRGRP, S_IROTH, S_IRUSR, S_IRWXG, S_IRWXO, S_IRWXU
+from typing import Any, Literal, cast
 
 import geopandas as gpd
 import geopandas.testing as gpd_testing
@@ -391,8 +392,8 @@ def assert_geodataframe_equal(
     left: gpd.GeoDataFrame,
     right: gpd.GeoDataFrame,
     check_dtype=True,
-    check_index_type: bool | str = "equiv",
-    check_column_type: bool | str = "equiv",
+    check_index_type: bool | Literal["equiv"] = "equiv",
+    check_column_type: bool | Literal["equiv"] = "equiv",
     check_frame_type=True,
     check_like=False,
     check_less_precise=False,
@@ -498,7 +499,9 @@ def assert_geodataframe_equal(
             raise AssertionError(
                 f"left and right have different lengths: {len(left)} != {len(right)}"
             )
-        symdiff = shapely.symmetric_difference(left.geometry, right.geometry)
+        symdiff = cast(
+            "gpd.GeoSeries", shapely.symmetric_difference(left.geometry, right.geometry)
+        )
         symdiff_tol = symdiff.buffer(-check_geom_tolerance / 2, join_style="mitre")
         symdiff_tol_diff = symdiff_tol[~symdiff_tol.is_empty]
 
@@ -539,9 +542,9 @@ def assert_geodataframe_equal(
         left = left.copy()
         right = right.copy()
         for column in text_columns:
-            left[column] = left[column].astype(object).where(left[column].notna(), None)
+            left[column] = left[column].astype(object).where(left[column].notna(), None)  # ty: ignore[invalid-argument-type]
             right[column] = (
-                right[column].astype(object).where(right[column].notna(), None)
+                right[column].astype(object).where(right[column].notna(), None)  # ty: ignore[invalid-argument-type]
             )
 
     gpd_testing.assert_geodataframe_equal(
@@ -580,7 +583,7 @@ def plot(
     if title is not None:
         figure.suptitle(title)
 
-    colors = mcolors.TABLEAU_COLORS
+    colors: dict[str, Any] = mcolors.TABLEAU_COLORS
     for geofile_idx, geofile in enumerate(geofiles):
         # Read the geofile
         gdf = gfo.read_file(geofile)

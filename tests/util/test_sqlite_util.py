@@ -206,6 +206,7 @@ def test_sqlite_temp_file_location(tmp_path, sqlite_tmpdir_mode, use_gfo_tmpdir)
         if sqlite_tmpdir_mode == "set" and use_gfo_tmpdir and sys.platform == "win32":
             expected_dir = sqlite_tmpdir
         elif sqlite_tmpdir_mode == "unset" and use_gfo_tmpdir:
+            assert gfo_tmpdir is not None
             expected_dir = Path(gfo_tmpdir)
         else:
             expected_dir = None
@@ -238,6 +239,7 @@ def test_sqlite_temp_file_location(tmp_path, sqlite_tmpdir_mode, use_gfo_tmpdir)
             )
             subprocess_env["GFO_TEST_OPERATION_DIR"] = str(operation_tmp_dir)
             if use_gfo_tmpdir and sqlite_tmpdir_mode == "empty":
+                assert gfo_tmpdir is not None
                 subprocess_env["GFO_TEST_GFO_DIR"] = gfo_tmpdir
 
             # Starting from SQLite 3.54.0, sqlite uses an anonymous temporary file for
@@ -801,7 +803,7 @@ def test_get_gpkg_contents(database_connection):
     try:
         gpkg_contents = sqlite_util.get_gpkg_contents(database=database)
     finally:
-        if database_connection:
+        if isinstance(database, sqlite3.Connection):
             database.close()
             database = None
 
@@ -813,6 +815,7 @@ def test_get_gpkg_contents(database_connection):
     content_info = gpkg_contents[layer]
     assert content_info["table_name"] == layer
     assert content_info["data_type"] == "features"
+    assert layer_info.crs is not None
     assert content_info["srs_id"] == layer_info.crs.to_epsg()
     assert round(content_info["min_x"]) == round(layer_info.total_bounds[0])
     assert round(content_info["min_y"]) == round(layer_info.total_bounds[1])
@@ -832,7 +835,7 @@ def test_get_gpkg_geometry_column_info(database_connection):
             database=database, table_name=layer
         )
     finally:
-        if database_connection:
+        if isinstance(database, sqlite3.Connection):
             database.close()
             database = None
 

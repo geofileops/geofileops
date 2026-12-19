@@ -103,7 +103,7 @@ FILE_LOCKED_ERRORS = [
     "file used by other process",
 ]
 
-RETRY_LOCKED_FILE_KWARGS = {
+RETRY_LOCKED_FILE_KWARGS: dict[str, Any] = {
     "max_tries": 5,
     "delay_incremental": 0.5,
     "exceptions": (RuntimeError,),
@@ -574,7 +574,7 @@ def get_default_layer(path: Union[str, "os.PathLike[Any]"]) -> str:
     return GeoPath(path).stem
 
 
-@retry(**RETRY_LOCKED_FILE_KWARGS)  # ty: ignore[invalid-argument-type]
+@retry(**RETRY_LOCKED_FILE_KWARGS)
 def execute_sql(
     path: Union[str, "os.PathLike[Any]"],
     sql_stmt: str,
@@ -618,7 +618,7 @@ def execute_sql(
         datasource = None
 
 
-@retry(**RETRY_LOCKED_FILE_KWARGS)  # ty: ignore[invalid-argument-type]
+@retry(**RETRY_LOCKED_FILE_KWARGS)
 def create_spatial_index(
     path: Union[str, "os.PathLike[Any]"],
     layer: str | LayerInfo | None = None,
@@ -781,7 +781,7 @@ def has_spatial_index(
             datasource = None
 
 
-@retry(**RETRY_LOCKED_FILE_KWARGS)  # ty: ignore[invalid-argument-type]
+@retry(**RETRY_LOCKED_FILE_KWARGS)
 def remove_spatial_index(
     path: Union[str, "os.PathLike[Any]"],
     layer: str | LayerInfo | None = None,
@@ -845,7 +845,7 @@ def remove_spatial_index(
             datasource = None
 
 
-@retry(**RETRY_LOCKED_FILE_KWARGS)  # ty: ignore[invalid-argument-type]
+@retry(**RETRY_LOCKED_FILE_KWARGS)
 def rename_layer(
     path: Union[str, "os.PathLike[Any]"], new_layer: str, layer: str | None = None
 ) -> None:
@@ -898,7 +898,7 @@ def rename_layer(
         datasource = None
 
 
-@retry(**RETRY_LOCKED_FILE_KWARGS)  # ty: ignore[invalid-argument-type]
+@retry(**RETRY_LOCKED_FILE_KWARGS)
 def rename_column(
     path: Union[str, "os.PathLike[Any]"],
     column_name: str,
@@ -998,7 +998,7 @@ class DataType(enum.Enum):
     """Column with numeric data: exact decimal data."""
 
 
-@retry(**RETRY_LOCKED_FILE_KWARGS)  # ty: ignore[invalid-argument-type]
+@retry(**RETRY_LOCKED_FILE_KWARGS)
 def add_column(
     path: Union[str, "os.PathLike[Any]"],
     name: str,
@@ -1168,7 +1168,7 @@ def add_column(
             logger.info(f"Ready, add_column of {name} took {took}")
 
 
-@retry(**RETRY_LOCKED_FILE_KWARGS)  # ty: ignore[invalid-argument-type]
+@retry(**RETRY_LOCKED_FILE_KWARGS)
 def add_columns(
     path: Union[str, "os.PathLike[Any]"],
     new_columns: list[
@@ -1480,7 +1480,7 @@ def _validate_datatype(datatype: str | DataType) -> str:
     return type_str
 
 
-@retry(**RETRY_LOCKED_FILE_KWARGS)  # ty: ignore[invalid-argument-type]
+@retry(**RETRY_LOCKED_FILE_KWARGS)
 def drop_column(
     path: Union[str, "os.PathLike[Any]"], column_name: str, layer: str | None = None
 ) -> None:
@@ -1523,7 +1523,7 @@ def drop_column(
         datasource = None
 
 
-@retry(**RETRY_LOCKED_FILE_KWARGS)  # ty: ignore[invalid-argument-type]
+@retry(**RETRY_LOCKED_FILE_KWARGS)
 def update_column(
     path: Union[str, "os.PathLike[Any]"],
     name: str,
@@ -2489,7 +2489,7 @@ def _to_file_fiona(
             force_output_geometrytype=force_output_geometrytype,
             force_multitype=force_multitype,
             append=append,
-            schema=schema,
+            schema=cast("dict[Any, Any] | None", schema),
             create_spatial_index=create_spatial_index,
             **kwargs,
         )
@@ -2512,7 +2512,7 @@ def _to_file_fiona(
                         force_output_geometrytype=force_output_geometrytype,
                         force_multitype=force_multitype,
                         append=True,
-                        schema=schema,
+                        schema=cast("dict[Any, Any] | None", schema),
                         create_spatial_index=create_spatial_index,
                         **kwargs,
                     )
@@ -2621,7 +2621,7 @@ def _to_file_pyogrio(
         pyogrio.write_dataframe(gdf, str(path), **kwargs)
     else:
         kwargs["engine"] = "pyogrio"
-        gdf.to_file(str(path), **kwargs)
+        gdf.to_file(str(path), **kwargs)  # ty: ignore[not-callable]
 
 
 def get_crs(

@@ -104,6 +104,9 @@ def test_convert_to_spatialite_based(
         assert input1_path == input1_out_path
 
     if input2_suffix is not None:
+        assert input2_out_path is not None
+        assert input2_out_layer is not None
+        assert input2_path is not None
         assert input2_out_path.exists()
         assert input2_out_layer.name in gfo.listlayers(input2_out_path)
         assert GeoPath(input2_out_path).suffix_full == output2_suffix

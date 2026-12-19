@@ -1,10 +1,10 @@
 """Common figure settings and utilities for the documentation."""
 
 from math import sqrt
-from typing import Any
+from typing import Any, Literal
 
 from matplotlib.axes import Axes
-from shapely import affinity
+from shapely import Point, affinity
 from shapely.geometry.base import BaseGeometry
 
 GM = (sqrt(5) - 1.0) / 2.0
@@ -21,7 +21,16 @@ RED: Any = "#ff3333"
 BLACK: Any = "#000000"
 
 
-def add_origin(ax: Axes, geom: BaseGeometry, origin: object) -> None:
+def add_origin(
+    ax: Axes,
+    geom: BaseGeometry,
+    origin: (
+        Literal["center", "centroid"]
+        | Point
+        | tuple[float, float]
+        | tuple[float, float, float]
+    ),
+) -> None:
     """Add an origin marker to a plot."""
     x, y = xy = affinity.interpret_origin(geom, origin, 2)
     ax.plot(x, y, "o", color=GRAY, zorder=1)
@@ -31,7 +40,7 @@ def add_origin(ax: Axes, geom: BaseGeometry, origin: object) -> None:
 def set_limits(ax: Axes, x0: float, xN: float, y0: float, yN: float) -> None:
     """Set axis limits and ticks for a plot."""
     ax.set_xlim(x0, xN)
-    ax.set_xticks(range(x0, xN + 1))
+    ax.set_xticks(range(x0, xN + 1))  # ty: ignore[invalid-argument-type]
     ax.set_ylim(y0, yN)
-    ax.set_yticks(range(y0, yN + 1))
+    ax.set_yticks(range(y0, yN + 1))  # ty: ignore[invalid-argument-type]
     ax.set_aspect("equal")

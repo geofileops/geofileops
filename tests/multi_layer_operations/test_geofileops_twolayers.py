@@ -525,7 +525,7 @@ def test_export_by_distance(tmp_path, testfile, suffix):
     # Check if columns exist and have the same data type
     for col_name, col_infos in input_layerinfo.columns.items():
         assert col_name in output_layerinfo.columns
-        assert col_infos.gdal_type == output_layerinfo.columns.get(col_name).gdal_type
+        assert col_infos.gdal_type == output_layerinfo.columns[col_name].gdal_type
 
     # Compare attribute values of a selected column
     CHECK_COL = "OIDN"
@@ -598,7 +598,7 @@ def test_identity(tmp_path, suffix, epsg, gridsize, subdivide_coords, fid_column
     # For text columns, gfo gives None rather than np.nan for missing values.
     if not PANDAS_GTE_30:
         for column in exp_gdf.select_dtypes(include="O").columns:
-            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})
+            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})  # ty: ignore[invalid-argument-type]
     if gridsize != 0.0:
         exp_gdf.geometry = shapely.set_precision(exp_gdf.geometry, grid_size=gridsize)
     # Remove rows where geometry is empty or None
@@ -1751,7 +1751,7 @@ def test_select_two_layers_input_without_geom(
         output_path=output_path,
         sql_stmt=sql_stmt,
         remove_slivers=remove_slivers,
-        batchsize=exp_featurecount / 2,
+        batchsize=exp_featurecount // 2,
     )
 
     # Check if the tmp file is correctly created
@@ -1775,6 +1775,7 @@ def test_select_two_layers_input_without_geom(
         assert output_layerinfo.featurecount == exp_featurecount
         assert len(output_layerinfo.columns) == exp_columns
         assert output_layerinfo.geometrytype == GeometryType.MULTIPOLYGON
+        assert output_layerinfo.crs is not None
         assert output_layerinfo.crs.to_epsg() == 31370
 
     # Check the contents of the result file
@@ -2144,7 +2145,7 @@ def test_symmetric_difference(
     # For text columns, gfo gives None rather than np.nan for missing values.
     if not PANDAS_GTE_30:
         for column in exp_gdf.select_dtypes(include="O").columns:
-            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})
+            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})  # ty: ignore[invalid-argument-type]
     if gridsize != 0.0:
         exp_gdf.geometry = shapely.set_precision(exp_gdf.geometry, grid_size=gridsize)
     # Remove rows where geometry is empty or None
@@ -2333,7 +2334,7 @@ def test_union(
     # For text columns, gfo gives None rather than np.nan for missing values.
     if not PANDAS_GTE_30:
         for column in exp_gdf.select_dtypes(include="O").columns:
-            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})
+            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})  # ty: ignore[invalid-argument-type]
     if gridsize != 0.0:
         exp_gdf.geometry = shapely.set_precision(exp_gdf.geometry, grid_size=gridsize)
     if explodecollections:
@@ -2407,7 +2408,7 @@ def test_union_circles(tmp_path, suffix, epsg):
     # For text columns, gfo gives None rather than np.nan for missing values.
     if not PANDAS_GTE_30:
         for column in exp_gdf.select_dtypes(include="O").columns:
-            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})
+            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})  # ty: ignore[invalid-argument-type]
 
     assert_geodataframe_equal(
         output_gdf,
@@ -2466,7 +2467,7 @@ def test_union_circles(tmp_path, suffix, epsg):
     # For text columns, gfo gives None rather than np.nan for missing values.
     if not PANDAS_GTE_30:
         for column in exp_gdf.select_dtypes(include="O").columns:
-            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})
+            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})  # ty: ignore[invalid-argument-type]
 
     assert_geodataframe_equal(
         output_gdf,
