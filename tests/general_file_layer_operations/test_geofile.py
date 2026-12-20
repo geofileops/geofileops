@@ -3055,7 +3055,7 @@ def test_to_file_index(tmp_path, points_gdf, suffix, engine_setter):  # noqa: AR
         expected_cols = driver_col[:] if len(other_cols) == 0 else []
 
         if index_is_used:
-            expected_cols += index_cols  # ty: ignore[unsupported-operator]
+            expected_cols += [str(col) for col in index_cols]
         expected_cols += [*other_cols, "geometry"]
         assert list(df_check.columns) == expected_cols
 

@@ -25,6 +25,13 @@ logger = logging.getLogger(__name__)
 _MEMORY_SAMPLE_INTERVAL_SECONDS = 0.1
 
 
+def current_function_name() -> str:
+    """Return the name of the function this is called in."""
+    frame = inspect.currentframe()
+    assert frame is not None and frame.f_back is not None
+    return frame.f_back.f_code.co_name
+
+
 def run_benchmarks(
     benchmarks_subdir: str = "benchmarks",
     results_subdir: str = "results_vector_ops",

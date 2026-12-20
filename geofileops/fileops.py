@@ -2613,15 +2613,13 @@ def _to_file_pyogrio(
 
     # Now we can write
     # If there is no geometry column in the input, never create a spatial index.
-    if isinstance(gdf, gpd.GeoDataFrame) is False or (
-        isinstance(gdf, gpd.GeoDataFrame) and "geometry" not in gdf.columns
-    ):
+    if isinstance(gdf, gpd.GeoDataFrame) and "geometry" in gdf.columns:
+        kwargs["engine"] = "pyogrio"
+        gdf.to_file(str(path), **kwargs)
+    else:
         # If geometry column should be written, specifying SPATIAL INDEX is not allowed.
         kwargs.pop("SPATIAL_INDEX", None)
         pyogrio.write_dataframe(gdf, str(path), **kwargs)
-    else:
-        kwargs["engine"] = "pyogrio"
-        gdf.to_file(str(path), **kwargs)  # ty: ignore[not-callable]
 
 
 def get_crs(

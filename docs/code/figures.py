@@ -37,10 +37,10 @@ def add_origin(
     ax.annotate(str(xy), xy=xy, ha="center", textcoords="offset points", xytext=(0, 8))
 
 
-def set_limits(ax: Axes, x0: float, xN: float, y0: float, yN: float) -> None:
+def set_limits(ax: Axes, x0: int, xN: int, y0: int, yN: int) -> None:
     """Set axis limits and ticks for a plot."""
     ax.set_xlim(x0, xN)
-    ax.set_xticks(range(x0, xN + 1))  # ty: ignore[invalid-argument-type]
+    ax.set_xticks(range(x0, xN + 1))
     ax.set_ylim(y0, yN)
-    ax.set_yticks(range(y0, yN + 1))  # ty: ignore[invalid-argument-type]
+    ax.set_yticks(range(y0, yN + 1))
     ax.set_aspect("equal")
