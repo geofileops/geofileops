@@ -157,7 +157,7 @@ def test_set_journal_mode_rejects_invalid_mode(tmp_path):
     sqlite3.connect(database_path).close()
 
     with pytest.raises(ValueError, match="Invalid journal mode"):
-        sqlite_util.set_journal_mode(database_path, "wal; DROP TABLE test")
+        sqlite_util.set_journal_mode(database_path, "wal; DROP TABLE test")  # ty: ignore[invalid-argument-type]
 
 
 @pytest.mark.parametrize(
