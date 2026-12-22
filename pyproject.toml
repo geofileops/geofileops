@@ -2,12 +2,11 @@
 exclude = ["local_ignore"]
 ignore = ["*"]
 
-[tool.mypy]
+[tool.ty.src]
 exclude = ["local_ignore"]
 
-[[tool.mypy.overrides]]
-module = "cloudpickle.*,fiona.*,geopandas.*,matplotlib.*,osgeo.*,osgeo_utils.*,pyarrow.*,pygeos.*,pyogrio.*,psutil.*,setuptools.*,simplification.*,shapely.*,topojson.*"
-ignore_missing_imports = true
+[tool.ty.analysis]
+allowed-unresolved-imports = ["cloudpickle.**", "fiona.**", "geopandas.**", "matplotlib.**", "osgeo.**", "osgeo_utils.**", "pyarrow.**", "pyogrio.**", "psutil.**", "setuptools.**", "simplification.**", "shapely.**", "topojson.**"]
 
 [tool.pytest.ini_options]
 log_level = "DEBUG"
@@ -25,6 +24,7 @@ filterwarnings = [
     "ignore: Non-conformant content for record 0 in column",
     "ignore: Non-conformant content for record 1 in column",
     "ignore: Using GFO_IO_ENGINE=fiona is deprecated",
+    "ignore:'crs' was not provided.*:UserWarning",
 ]
 
 [tool.ruff]

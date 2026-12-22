@@ -9,7 +9,7 @@ import warnings
 from collections.abc import Iterable
 from datetime import date, datetime
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Union
+from typing import TYPE_CHECKING, Any, Literal, Union, get_args
 
 import shapely
 from pygeoops import GeometryType
@@ -66,7 +66,7 @@ def spatialite_version_info() -> dict[str, str]:
         raise RuntimeError(f"Error {ex} executing {sql}") from ex
     finally:
         conn.close()
-        conn = None  # type: ignore[assignment]
+        conn = None
 
     if not spatialite_version:  # pragma: no cover
         warnings.warn(
@@ -197,7 +197,7 @@ def add_gpkg_ogr_contents(
         # If no existing connection was passed, close the connection
         if not isinstance(database, sqlite3.Connection):
             conn.close()
-            conn = None  # type: ignore[assignment]
+            conn = None
 
 
 def connect(
@@ -231,10 +231,59 @@ def connect(
 
     except Exception:  # pragma: no cover
         conn.close()
-        conn = None  # type: ignore[assignment]
+        conn = None
         raise
 
     return conn
+
+
+def get_journal_mode(path: Union[Path, "os.PathLike[Any]"]) -> str:
+    """Return the journal mode of an existing SQLite database file.
+
+    Args:
+        path (PathLike): the path to the database file.
+
+    Returns:
+        str: the journal mode (always uppercase).
+    """
+    conn = connect(path, use_spatialite=False)
+    try:
+        result = conn.execute("PRAGMA journal_mode;").fetchone()
+        assert result is not None
+        return str(result[0]).upper()
+    finally:
+        conn.close()
+
+
+def set_journal_mode(
+    path: Union[Path, "os.PathLike[Any]"],
+    journal_mode: Literal["DELETE", "TRUNCATE", "PERSIST", "MEMORY", "WAL", "OFF"],
+) -> str:
+    """Set an existing SQLite database's journal mode and return the effective mode.
+
+    SQLite may keep the existing mode if it cannot apply the requested one.
+
+    Args:
+        path (PathLike): the path to the database file.
+        journal_mode (str): the requested journal mode (case insensitive).
+
+    Returns:
+        str: the effective journal mode after setting it (always uppercase).
+    """
+    valid_modes = get_args(set_journal_mode.__annotations__["journal_mode"])
+    if journal_mode.upper() not in valid_modes:
+        raise ValueError(
+            f"Invalid journal mode: {journal_mode}. "
+            f"Expected one of {', '.join(valid_modes)}."
+        )
+
+    conn = connect(path, use_spatialite=False)
+    try:
+        result = conn.execute(f"PRAGMA journal_mode={journal_mode};").fetchone()
+        assert result is not None
+        return str(result[0]).upper()
+    finally:
+        conn.close()
 
 
 def create_new_spatialdb(
@@ -350,11 +399,11 @@ def create_new_spatialdb(
 
     except ValueError:
         conn.close()
-        conn = None  # type: ignore[assignment]
+        conn = None
         raise
     except Exception as ex:  # pragma: no cover
         conn.close()
-        conn = None  # type: ignore[assignment]
+        conn = None
         raise RuntimeError(f"Error creating spatial db {path} executing {sql}") from ex
 
     return conn
@@ -391,7 +440,7 @@ def get_column_types(database: Path, table: str) -> dict[str, str]:
 
     finally:
         conn.close()
-        conn = None  # type: ignore[assignment]
+        conn = None
 
     return column_types
 
@@ -695,7 +744,7 @@ def copy_table(
         raise RuntimeError(f"Error {ex} executing {sql}") from ex
     finally:
         conn.close()
-        conn = None  # type: ignore[assignment]
+        conn = None
 
 
 def create_table_as_sql(
@@ -1072,7 +1121,7 @@ def get_gpkg_content(
         # If no existing connection was passed, close the connection
         if not isinstance(database, sqlite3.Connection):
             conn.close()
-            conn = None  # type: ignore[assignment]
+            conn = None
 
     return info
 
@@ -1118,7 +1167,7 @@ def get_gpkg_contents(
         # If no existing connection was passed, close the connection
         if not isinstance(database, sqlite3.Connection):
             conn.close()
-            conn = None  # type: ignore[assignment]
+            conn = None
 
     return contents_dict
 
@@ -1173,7 +1222,7 @@ def get_gpkg_geometry_column_info(
         # If no existing connection was passed, close the connection
         if not isinstance(database, sqlite3.Connection):
             conn.close()
-            conn = None  # type: ignore[assignment]
+            conn = None
 
     return column_info
 
@@ -1201,7 +1250,7 @@ def get_gpkg_ogr_contents(path: Path) -> dict[str, dict]:
         raise RuntimeError(f"Error executing {sql}") from ex
     finally:
         conn.close()
-        conn = None  # type: ignore[assignment]
+        conn = None
 
     return contents_dict
 
@@ -1227,7 +1276,7 @@ def get_tables(path: Path) -> list[str]:
         raise RuntimeError(f"Error executing {sql}") from ex
     finally:
         conn.close()
-        conn = None  # type: ignore[assignment]
+        conn = None
 
     return tables
 
@@ -1287,7 +1336,7 @@ def get_gpkg_total_bounds(
         # If no existing connection was passed, close the connection
         if not isinstance(database, sqlite3.Connection):
             conn.close()
-            conn = None  # type: ignore[assignment]
+            conn = None
 
     return total_bounds
 
@@ -1320,7 +1369,7 @@ def test_data_integrity(path: Path, use_spatialite: bool = True) -> None:
         raise RuntimeError(f"Error executing {sql}") from ex
     finally:
         conn.close()
-        conn = None  # type: ignore[assignment]
+        conn = None
 
 
 def set_performance_options(

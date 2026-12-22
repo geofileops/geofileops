@@ -1,6 +1,4 @@
-"""
-Tests for functionalities in ogr_util.
-"""
+"""Tests for functionalities in sqlite_util."""
 
 import logging
 import os
@@ -143,6 +141,25 @@ def test_connect(use_spatialite):
         conn.close()
 
 
+def test_get_and_set_journal_mode(tmp_path):
+    """Get and change the journal mode of an SQLite database file."""
+    database_path = tmp_path / "test.sqlite"
+    sqlite3.connect(database_path).close()
+
+    assert sqlite_util.get_journal_mode(database_path) == "DELETE"
+    assert sqlite_util.set_journal_mode(database_path, "WAL") == "WAL"
+    assert sqlite_util.get_journal_mode(database_path) == "WAL"
+
+
+def test_set_journal_mode_rejects_invalid_mode(tmp_path):
+    """Reject journal modes that are not valid SQLite PRAGMA values."""
+    database_path = tmp_path / "test.sqlite"
+    sqlite3.connect(database_path).close()
+
+    with pytest.raises(ValueError, match="Invalid journal mode"):
+        sqlite_util.set_journal_mode(database_path, "wal; DROP TABLE test")  # ty: ignore[invalid-argument-type]
+
+
 @pytest.mark.parametrize(
     "sqlite_tmpdir_mode, use_gfo_tmpdir",
     [
@@ -206,6 +223,7 @@ def test_sqlite_temp_file_location(tmp_path, sqlite_tmpdir_mode, use_gfo_tmpdir)
         if sqlite_tmpdir_mode == "set" and use_gfo_tmpdir and sys.platform == "win32":
             expected_dir = sqlite_tmpdir
         elif sqlite_tmpdir_mode == "unset" and use_gfo_tmpdir:
+            assert gfo_tmpdir is not None
             expected_dir = Path(gfo_tmpdir)
         else:
             expected_dir = None
@@ -238,6 +256,7 @@ def test_sqlite_temp_file_location(tmp_path, sqlite_tmpdir_mode, use_gfo_tmpdir)
             )
             subprocess_env["GFO_TEST_OPERATION_DIR"] = str(operation_tmp_dir)
             if use_gfo_tmpdir and sqlite_tmpdir_mode == "empty":
+                assert gfo_tmpdir is not None
                 subprocess_env["GFO_TEST_GFO_DIR"] = gfo_tmpdir
 
             # Starting from SQLite 3.54.0, sqlite uses an anonymous temporary file for
@@ -747,8 +766,8 @@ def test_create_table_as_sql_single_input(tmp_path):
 
     # Prepare expected result
     expected_gdf = fileops.read_file(input_path, columns=["HFDTLT"])
-    expected_gdf.geometry = expected_gdf.geometry.buffer(
-        distance, resolution=resolution
+    expected_gdf.geometry = shapely.buffer(
+        expected_gdf.geometry.array, distance, quad_segs=resolution
     )
 
     sql_stmt = f"""
@@ -759,7 +778,7 @@ def test_create_table_as_sql_single_input(tmp_path):
     sqlite_util.create_table_as_sql(
         input_databases={"input": input_path},
         output_path=output_path,
-        output_layer=None,
+        output_layer="output",
         output_geometrytype=None,
         output_crs=31370,
         sql_stmt=sql_stmt,
@@ -782,6 +801,7 @@ def test_get_gpkg_content():
     content_info = sqlite_util.get_gpkg_content(input_path, layer)
     assert content_info["table_name"] == layer
     assert content_info["data_type"] == "features"
+    assert layer_info.crs is not None
     assert content_info["srs_id"] == layer_info.crs.to_epsg()
     assert round(content_info["min_x"]) == round(layer_info.total_bounds[0])
     assert round(content_info["min_y"]) == round(layer_info.total_bounds[1])
@@ -797,11 +817,12 @@ def test_get_gpkg_contents(database_connection):
     input_path = test_helper.get_testfile(testfile="polygon-parcel")
     database = sqlite_util.connect(input_path) if database_connection else input_path
 
-    gpkg_contents = sqlite_util.get_gpkg_contents(database=database)
-
-    if database_connection:
-        database.close()
-        database = None
+    try:
+        gpkg_contents = sqlite_util.get_gpkg_contents(database=database)
+    finally:
+        if isinstance(database, sqlite3.Connection):
+            database.close()
+            database = None
 
     # Check results
     layer = gfo.get_only_layer(input_path)
@@ -811,6 +832,7 @@ def test_get_gpkg_contents(database_connection):
     content_info = gpkg_contents[layer]
     assert content_info["table_name"] == layer
     assert content_info["data_type"] == "features"
+    assert layer_info.crs is not None
     assert content_info["srs_id"] == layer_info.crs.to_epsg()
     assert round(content_info["min_x"]) == round(layer_info.total_bounds[0])
     assert round(content_info["min_y"]) == round(layer_info.total_bounds[1])
@@ -825,13 +847,14 @@ def test_get_gpkg_geometry_column_info(database_connection):
     layer = gfo.get_only_layer(input_path)
     database = sqlite_util.connect(input_path) if database_connection else input_path
 
-    geometry_column_info = sqlite_util.get_gpkg_geometry_column_info(
-        database=database, table_name=layer
-    )
-
-    if database_connection:
-        database.close()
-        database = None
+    try:
+        geometry_column_info = sqlite_util.get_gpkg_geometry_column_info(
+            database=database, table_name=layer
+        )
+    finally:
+        if isinstance(database, sqlite3.Connection):
+            database.close()
+            database = None
 
     # Check result
     layer_info = gfo.get_layerinfo(input_path)
@@ -849,6 +872,7 @@ def test_get_gpkg_total_bounds(empty):
     if empty:
         assert total_bounds is None
     else:
+        assert total_bounds is not None
         for idx, value in enumerate(total_bounds):
             assert round(value) == round(layer_info.total_bounds[idx])
 
@@ -857,20 +881,23 @@ def test_load_spatialite():
     test_path = test_helper.get_testfile("polygon-parcel")
     conn = sqlite3.connect(test_path)
 
-    sqlite_util.load_spatialite(conn, enable_gpkg_mode=True)
+    try:
+        sqlite_util.load_spatialite(conn, enable_gpkg_mode=True)
 
-    # Verify if spatialite extension is loaded by checking versions
-    sql = "SELECT spatialite_version(), geos_version()"
-    spatialite_version, geos_version = conn.execute(sql).fetchone()
+        # Verify if spatialite extension is loaded by checking versions
+        sql = "SELECT spatialite_version(), geos_version()"
+        spatialite_version, geos_version = conn.execute(sql).fetchone()
 
-    assert spatialite_version is not None
-    assert geos_version is not None
+        assert spatialite_version is not None
+        assert geos_version is not None
 
-    # Verify if GPKG mode is enabled
-    sql = "SELECT GetGpkgMode();"
-    gpkg_mode = conn.execute(sql).fetchone()[0]
+        # Verify if GPKG mode is enabled
+        sql = "SELECT GetGpkgMode();"
+        gpkg_mode = conn.execute(sql).fetchone()[0]
 
-    assert gpkg_mode == 1
+        assert gpkg_mode == 1
+    finally:
+        conn.close()
 
 
 def test_load_spatialite_gpkgmode_failed():
@@ -881,7 +908,10 @@ def test_load_spatialite_gpkgmode_failed():
     test_path = test_helper.get_testfile("polygon-parcel", suffix=".sqlite")
     conn = sqlite3.connect(test_path)
 
-    with pytest.raises(
-        RuntimeError, match="Failed to enable GPKG mode in mod_spatialite"
-    ):
-        sqlite_util.load_spatialite(conn, enable_gpkg_mode=True)
+    try:
+        with pytest.raises(
+            RuntimeError, match="Failed to enable GPKG mode in mod_spatialite"
+        ):
+            sqlite_util.load_spatialite(conn, enable_gpkg_mode=True)
+    finally:
+        conn.close()

@@ -8,6 +8,7 @@ import tempfile
 import urllib.request
 import zipfile
 from pathlib import Path
+from typing import cast
 
 import geopandas as gpd
 import pyproj
@@ -53,10 +54,16 @@ class TestFile(enum.Enum):
         "agriprc_2019.gpkg",
         "agri parcels (~500k poly)",
     )
+    SEALED_2019 = (
+        3,
+        "https://www.landbouwvlaanderen.be/bestanden/gis/AI_verharding_2019_1.zip",
+        "sealedsurfaces_2019.gpkg",
+        "Sealed surfaces 2019",
+    )
 
     def __init__(
         self,
-        value: tuple[int, str, str, str],
+        value: int,
         url: str,
         filename: str,
         descr: str | None,
@@ -91,7 +98,7 @@ class TestFile(enum.Enum):
             f"TestFile {self.name} contains {testfile_info.featurecount} rows."
         )
         count_kilo = f"{int(testfile_info.featurecount / 1000)}k"
-        description = f"agri parcels ({count_kilo} polys)"
+        description = f"{self.descr} ({count_kilo} polys)"
 
         return (testfile_path, description)
 
@@ -362,7 +369,7 @@ def _create_complex_poly(
     )
     assert len(shapely.get_parts(poly_complex)) == 1
 
-    return poly_complex
+    return cast("shapely.Polygon", poly_complex)
 
 
 def _download_samplefile(url: str, dst_name: str, dst_dir: Path | None = None) -> Path:
