@@ -4,18 +4,18 @@
 
 ### Deprecations and compatibility notes
 
-- Removed support for pygeos. Only shapely >= 2 is supported now.
+- Removed support for pygeos. Only shapely >= 2 is supported now (#859).
 
 ## 0.12.0 (2026-10-14)
 
 ### Deprecations and compatibility notes
 
-- Limit the number of positional arguments to maximum 5 (#843)
-- In `get_layerstyles`, return a list of dataclasses instead of as DataFrame (#833)
-- For `copy`, the default value of `keep_permissions` is now `False` (#838)
+- Limit the number of positional arguments to maximum 5 (#843).
+- In `get_layerstyles`, return a list of dataclasses instead of as DataFrame (#833).
+- For `copy`, the default value of `keep_permissions` is now `False` (#838).
 - For `move`, if moving the file while keeping permissions and metadata fails, the
   default behaviour is now that the file is moved without retaining them. This behaviour
-  can be chosen using the new `on_keep_permissions_error` parameter. (#838)
+  can be chosen using the new `on_keep_permissions_error` parameter (#838).
 
 ### Improvements
 
