@@ -557,29 +557,38 @@ def _single_layer_vector_operation(
     """Execute a sql query template on the input layer.
 
     Args:
-        input_path: _description_
-        output_path: _description_
-        sql_template: _description_
+        input_path: the input file
+        output_path: the file to write the result to
+        sql_template: the sql template to execute on the input layer. Placeholders like
+            {input_layer}, {geometrycolumn} and {batch_filter} are filled in.
         geom_selected: True if a geometry column is selected in the sql_template. False
             if no geometry column is selected. None if it is unclear.
-        operation_name: _description_
-        input_layer: _description_
-        output_layer: _description_
-        columns: _description_
-        explodecollections: _description_
-        force_output_geometrytype: _description_
-        gridsize: _description_
-        keep_empty_geoms: _description_
-        where_post: _description_
-        sql_dialect: _description_
+        operation_name: the operation name, used to get clearer errors.
+        input_layer: the layer name or the LayerInfo of the input file
+        output_layer: the layer name of the output file. If None, the output_path stem
+            is used.
+        columns: list of columns to retain. If None, all standard columns are retained.
+        explodecollections: True to output only simple geometries. Defaults to False.
+        force_output_geometrytype: The output geometry type to force. If None, a
+            best-effort guess is made.
+        gridsize: the size of the grid the coordinates of the output will be rounded to.
+            Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
+        keep_empty_geoms: True to keep rows with empty/null geometries in the output.
+            Defaults to False.
+        where_post: SQL filter to apply after all other processing. It should be in
+            sqlite syntax. Defaults to None.
+        sql_dialect: the sql dialect to use. Possible values are "SQLITE" and "OGRSQL".
+            If None, the default dialect is used.
         preserve_fid: Whether to preserve the fid column if possible.
         gpkg_needed: True if the input needs to be converted to a GeoPackage.
         nb_parallel: the number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`.
-        batchsize: _description_
-        force: _description_
+        batchsize: indicative number of rows to process per batch. A smaller batch size,
+            possibly in combination with a smaller ``nb_parallel``, will reduce the
+            memory usage. Defaults to -1: (try to) determine optimal size automatically.
+        force: overwrite existing output file(s). Defaults to False.
         tmp_basedir: The directory to create the temporary directory in for this
             operation call. If None, it is created in the default geofileops temporary
             directory. Useful to keep all temporary files for an operation that uses
@@ -587,10 +596,11 @@ def _single_layer_vector_operation(
         batch_filter_column: The column to use for batching.
 
     Raises:
-        ValueError: _description_
-        ValueError: _description_
-        ValueError: _description_
-        Exception: _description_
+        ValueError: if output_path equals input_path, if force_output_geometrytype is
+            unsupported, or if multiple batches are needed but sql_template has no
+            {batch_filter} placeholder.
+        FileNotFoundError: if input_path is not found.
+        RuntimeError: if executing a batch fails.
     """
     # Init
     start_time = datetime.now()
@@ -1391,7 +1401,9 @@ def _subdivide_layer(
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: _description_. Defaults to -1.
+        batchsize: indicative number of rows to process per batch. A smaller batch size,
+            possibly in combination with a smaller ``nb_parallel``, will reduce the
+            memory usage. Defaults to -1: (try to) determine optimal size automatically.
         operation_prefix: Prefix to use in logging,... Defaults to "".
         tmp_basedir: The directory to create the temporary directory in for this
             operation call. If None, it is created in the default geofileops temporary
