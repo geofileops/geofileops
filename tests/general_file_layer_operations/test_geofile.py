@@ -6,7 +6,7 @@ import shutil
 from contextlib import nullcontext
 from itertools import product
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 
 import geopandas as gpd
 import numpy as np
@@ -2883,9 +2883,7 @@ def test_to_file_fid_append_to(tmp_path, engine_setter):  # noqa: ARG001
     )
 
     # Prepare expected result
-    expected_gdf = cast(
-        "gpd.GeoDataFrame", pd.concat([test1_gdf, test2_gdf]).set_index("fid")
-    )
+    expected_gdf = pd.concat([test1_gdf, test2_gdf]).set_index("fid")
     # Now check result
     written_gdf = gfo.read_file(output_path, fid_as_index=True)
     assert_geodataframe_equal(written_gdf, expected_gdf)

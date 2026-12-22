@@ -23,7 +23,7 @@ def generate_reports(results_path: Path, output_dir: Path) -> None:
     benchmark_df = pd.read_csv(results_path)
 
     def format_run_details(run_details: object) -> str:
-        if run_details is None or pd.isna(run_details):  # ty: ignore[no-matching-overload]
+        if run_details is None or pd.isna(run_details):
             return ""
         if isinstance(run_details, str):
             run_details = ast.literal_eval(run_details)

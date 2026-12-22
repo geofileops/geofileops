@@ -542,9 +542,9 @@ def assert_geodataframe_equal(
         left = left.copy()
         right = right.copy()
         for column in text_columns:
-            left[column] = left[column].astype(object).where(left[column].notna(), None)  # ty: ignore[invalid-argument-type]
+            left[column] = left[column].astype(object).where(left[column].notna(), None)
             right[column] = (
-                right[column].astype(object).where(right[column].notna(), None)  # ty: ignore[invalid-argument-type]
+                right[column].astype(object).where(right[column].notna(), None)
             )
 
     gpd_testing.assert_geodataframe_equal(

@@ -1089,7 +1089,7 @@ def _apply_geooperation(
         data_gdf = data_gdf.explode(ignore_index=True)
 
     # Set empty geometries to None
-    data_gdf.loc[data_gdf.geometry.is_empty, data_gdf.geometry.name] = None  # ty: ignore[invalid-assignment]
+    data_gdf.loc[data_gdf.geometry.is_empty, data_gdf.geometry.name] = None
 
     if not keep_empty_geoms:
         # Remove rows where geometry is None

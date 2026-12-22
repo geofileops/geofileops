@@ -598,7 +598,7 @@ def test_identity(tmp_path, suffix, epsg, gridsize, subdivide_coords, fid_column
     # For text columns, gfo gives None rather than np.nan for missing values.
     if not PANDAS_GTE_30:
         for column in exp_gdf.select_dtypes(include="O").columns:
-            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})  # ty: ignore[invalid-argument-type]
+            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})
     if gridsize != 0.0:
         exp_gdf.geometry = shapely.set_precision(exp_gdf.geometry, grid_size=gridsize)
     # Remove rows where geometry is empty or None
@@ -1044,7 +1044,7 @@ def test_intersection_self(tmp_path, subdivide, include_duplicates, fid_column):
     if subdivide:
         input1_gdf = gfo.read_file(input1_path)
         max_coords = shapely.get_num_coordinates(input1_gdf.geometry).max().item()
-        subdivide_coords = max_coords / 3
+        subdivide_coords = max_coords // 3
     else:
         subdivide_coords = 7500
 
@@ -1180,13 +1180,13 @@ def test_intersection_subdivide(
     input2_max_coords = shapely.get_num_coordinates(input2_gdf.geometry).max().item()
 
     if subdivide1 and subdivide2:
-        subdivide_coords = min(input1_max_coords, input2_max_coords) / 3
+        subdivide_coords = min(input1_max_coords, input2_max_coords) // 3
     elif subdivide1:
-        subdivide_coords = input1_max_coords / 3
+        subdivide_coords = input1_max_coords // 3
         # Make sure subdivide_coords won't trigger subdividing input2 as well
         assert subdivide_coords > input2_max_coords
     elif subdivide2:
-        subdivide_coords = input2_max_coords / 3
+        subdivide_coords = input2_max_coords // 3
         # Make sure subdivide_coords won't trigger subdividing input1 as well
         assert subdivide_coords > input1_max_coords
 
@@ -2145,7 +2145,7 @@ def test_symmetric_difference(
     # For text columns, gfo gives None rather than np.nan for missing values.
     if not PANDAS_GTE_30:
         for column in exp_gdf.select_dtypes(include="O").columns:
-            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})  # ty: ignore[invalid-argument-type]
+            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})
     if gridsize != 0.0:
         exp_gdf.geometry = shapely.set_precision(exp_gdf.geometry, grid_size=gridsize)
     # Remove rows where geometry is empty or None
@@ -2334,7 +2334,7 @@ def test_union(
     # For text columns, gfo gives None rather than np.nan for missing values.
     if not PANDAS_GTE_30:
         for column in exp_gdf.select_dtypes(include="O").columns:
-            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})  # ty: ignore[invalid-argument-type]
+            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})
     if gridsize != 0.0:
         exp_gdf.geometry = shapely.set_precision(exp_gdf.geometry, grid_size=gridsize)
     if explodecollections:
@@ -2408,7 +2408,7 @@ def test_union_circles(tmp_path, suffix, epsg):
     # For text columns, gfo gives None rather than np.nan for missing values.
     if not PANDAS_GTE_30:
         for column in exp_gdf.select_dtypes(include="O").columns:
-            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})  # ty: ignore[invalid-argument-type]
+            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})
 
     assert_geodataframe_equal(
         output_gdf,
@@ -2467,7 +2467,7 @@ def test_union_circles(tmp_path, suffix, epsg):
     # For text columns, gfo gives None rather than np.nan for missing values.
     if not PANDAS_GTE_30:
         for column in exp_gdf.select_dtypes(include="O").columns:
-            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})  # ty: ignore[invalid-argument-type]
+            exp_gdf[column] = exp_gdf[column].replace({np.nan: None})
 
     assert_geodataframe_equal(
         output_gdf,

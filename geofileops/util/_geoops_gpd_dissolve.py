@@ -8,7 +8,7 @@ import sqlite3
 import time
 import uuid
 import warnings
-from collections.abc import Iterable
+from collections.abc import Hashable, Iterable
 from concurrent import futures
 from datetime import datetime
 from pathlib import Path
@@ -740,7 +740,9 @@ def dissolve(  # noqa: D417
         )
 
 
-def _dissolve_group_key(row: pd.Series, groupby_columns: list[str] | None) -> tuple:
+def _dissolve_group_key(
+    row: dict[Hashable, Any], groupby_columns: list[str] | None
+) -> tuple:
     key = []
     for column in groupby_columns or []:
         value = row[column]
@@ -1198,7 +1200,7 @@ def _dissolve_polygons(
                         input_path,
                         input_gdf[dissolved_id_column].dropna().astype(str).unique(),
                     )
-                    for _, row in input_gdf.iterrows():
+                    for _, row in input_gdf.to_dict("index").items():
                         group_key = _dissolve_group_key(row, groupby_columns)
                         source_fids = source_fids_by_dissolved_id.get(
                             str(row[dissolved_id_column]), set()
@@ -1207,7 +1209,7 @@ def _dissolve_polygons(
                             source_fids
                         )
                 else:
-                    for source_fid, row in input_gdf.iterrows():
+                    for source_fid, row in input_gdf.to_dict("index").items():
                         group_key = _dissolve_group_key(row, groupby_columns)
                         source_fids_by_group.setdefault(group_key, set()).add(
                             int(cast("Any", source_fid))
@@ -1264,7 +1266,7 @@ def _dissolve_polygons(
     if dissolved_id_column is not None:
         dissolved_ids = [uuid.uuid4().hex for _ in range(len(diss_gdf))]
         diss_gdf[dissolved_id_column] = dissolved_ids
-        for _, row in diss_gdf.iterrows():
+        for _, row in diss_gdf.to_dict("index").items():
             dissolved_id = row[dissolved_id_column]
             group_key = _dissolve_group_key(row, groupby_columns)
             output_source_fids_by_dissolved_id[dissolved_id] = source_fids_by_group[
@@ -1312,7 +1314,7 @@ def _dissolve_polygons(
 
     # Set empty geometries to None
     assert isinstance(diss_gdf.geometry, gpd.GeoSeries)
-    diss_gdf.loc[diss_gdf.geometry.is_empty, diss_gdf.geometry.name] = None  # ty: ignore[invalid-assignment]
+    diss_gdf.loc[diss_gdf.geometry.is_empty, diss_gdf.geometry.name] = None
 
     if not keep_empty_geoms:
         # Remove rows where geom is None
