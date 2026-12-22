@@ -187,13 +187,12 @@ def delete_duplicate_geometries(  # noqa: D417
     For the other arguments, check out the corresponding function in geoops.py.
 
     Args:
-        operation_prefix (str, optional): A prefix to add to the operation name for
-            logging. Defaults to "".
-        tmp_basedir (Optional[Path], optional): The directory to create the temporary
-            directory in for this operation call. If None, it is created in the default
-            geofileops temporary directory. Useful to keep all temporary files for an
-            operation that uses multiple steps in one temporary directory.
-            Defaults to None.
+        operation_prefix: A prefix to add to the operation name for logging. Defaults to
+            "".
+        tmp_basedir: The directory to create the temporary directory in for this
+            operation call. If None, it is created in the default geofileops temporary
+            directory. Useful to keep all temporary files for an operation that uses
+            multiple steps in one temporary directory. Defaults to None.
     """
     operation_name = f"{operation_prefix}delete_duplicate_geometries"
 
@@ -558,35 +557,34 @@ def _single_layer_vector_operation(
     """Execute a sql query template on the input layer.
 
     Args:
-        input_path (Path): _description_
-        output_path (Path): _description_
-        sql_template (str): _description_
-        geom_selected (Optional[bool]): True if a geometry column is selected in the
-            sql_template. False if no geometry column is selected. None if it is
-            unclear.
-        operation_name (str): _description_
-        input_layer (str or Layerinfo, optional): _description_
-        output_layer (Optional[str]): _description_
-        columns (Optional[List[str]]): _description_
-        explodecollections (bool): _description_
-        force_output_geometrytype (Optional[GeometryType]): _description_
-        gridsize (float): _description_
-        keep_empty_geoms (bool): _description_
-        where_post (Optional[str]): _description_
-        sql_dialect (Optional[Literal["SQLITE", "OGRSQL"]]): _description_
-        preserve_fid (Optional[bool]): Whether to preserve the fid column if possible.
-        gpkg_needed (bool): True if the input needs to be converted to a GeoPackage.
-        nb_parallel (int | None): the number of parallel workers to use.
-            If None, the preference set in the nb_parallel configuration option is used,
-            which defaults to the number of CPU cores available. For more information,
-            see :func:`options.set_nb_parallel`.
-        batchsize (int): _description_
-        force (bool): _description_
-        tmp_basedir (Optional[Path]): The directory to create the temporary
-            directory in for this operation call. If None, it is created in the default
-            geofileops temporary directory. Useful to keep all temporary files for an
-            operation that uses multiple steps in one temporary directory.
-        batch_filter_column (str): The column to use for batching.
+        input_path: _description_
+        output_path: _description_
+        sql_template: _description_
+        geom_selected: True if a geometry column is selected in the sql_template. False
+            if no geometry column is selected. None if it is unclear.
+        operation_name: _description_
+        input_layer: _description_
+        output_layer: _description_
+        columns: _description_
+        explodecollections: _description_
+        force_output_geometrytype: _description_
+        gridsize: _description_
+        keep_empty_geoms: _description_
+        where_post: _description_
+        sql_dialect: _description_
+        preserve_fid: Whether to preserve the fid column if possible.
+        gpkg_needed: True if the input needs to be converted to a GeoPackage.
+        nb_parallel: the number of parallel workers to use. If None, the preference set
+            in the nb_parallel configuration option is used, which defaults to the
+            number of CPU cores available. For more information, see
+            :func:`options.set_nb_parallel`.
+        batchsize: _description_
+        force: _description_
+        tmp_basedir: The directory to create the temporary directory in for this
+            operation call. If None, it is created in the default geofileops temporary
+            directory. Useful to keep all temporary files for an operation that uses
+            multiple steps in one temporary directory.
+        batch_filter_column: The column to use for batching.
 
     Raises:
         ValueError: _description_
@@ -1094,26 +1092,25 @@ def difference(  # noqa: D417
     For the other arguments, check out the corresponding function in geoops.py.
 
     Args:
-        input_columns_prefix (str): Prefix to add to the columns of the input1 layer.
-        output_with_spatial_index (Optional[bool], optional): Controls whether the
-            output file is created with a spatial index. True to create one, False not
-            to create one, None to apply the GDAL standard behaviour. Defaults to None.
-        operation_prefix (str, optional): When this function is called from a compounded
-            spatial operation, the name of this operation can be specified to show
-            clearer progress messages,... Defaults to "".
-        tmp_basedir (Optional[Path], optional): The directory to create the temporary
-            directory in for this operation call. If None, it is created in the default
-            geofileops temporary directory. Useful to keep all temporary files for an
-            operation that uses multiple steps in one temporary directory.
+        input_columns_prefix: Prefix to add to the columns of the input1 layer.
+        output_with_spatial_index: Controls whether the output file is created with a
+            spatial index. True to create one, False not to create one, None to apply
+            the GDAL standard behaviour. Defaults to None.
+        operation_prefix: When this function is called from a compounded spatial
+            operation, the name of this operation can be specified to show clearer
+            progress messages,... Defaults to "".
+        tmp_basedir: The directory to create the temporary directory in for this
+            operation call. If None, it is created in the default geofileops temporary
+            directory. Useful to keep all temporary files for an operation that uses
+            multiple steps in one temporary directory. Defaults to None.
+        input1_subdivided_path: If a Path to a file, the subdivided version of input1
+            can be found here. If a Path to root (Path("/")), input1 was tested, but it
+            does not need subdividing. If None, input1 still needs to be subdivided.
             Defaults to None.
-        input1_subdivided_path (Path | None, optional): If a Path to a file,
-            the subdivided version of input1 can be found here. If a Path to root
-            (Path("/")), input1 was tested, but it does not need subdividing. If None,
-            input1 still needs to be subdivided. Defaults to None.
-        input2_subdivided_path (Path | None, optional): If a Path to a file,
-            the subdivided version of input1 can be found here. If a Path to root
-            (Path("/")), input2 was tested, but it does not need subdividing. If None,
-            input2 still needs to be subdivided. Defaults to None.
+        input2_subdivided_path: If a Path to a file, the subdivided version of input1
+            can be found here. If a Path to root (Path("/")), input2 was tested, but it
+            does not need subdividing. If None, input2 still needs to be subdivided.
+            Defaults to None.
     """
     # Because there might be extra preparation of the input2 layer before going ahead
     # with the real calculation, do some additional init + checks here...
@@ -1383,26 +1380,26 @@ def _subdivide_layer(
     output file.
 
     Args:
-        path (Path): path to the input file.
-        layer (str, LayerInfo): layer in the file to be subdivided.
-        output_path (Path): the path to create the subdivided file in. If the directory
-            doesn't exist yet, it is created.
-        subdivide_coords (int): number of coordinates to aim for. A layer is subdivided
-            if it has at least 1 geometry with > `subdivide_coords` * 2 coordinates.
-        keep_fid (bool): True to retain the fid column in the output file.
-        nb_parallel (int | None, optional): the number of parallel workers to use.
-            If None, the preference set in the nb_parallel configuration option is used,
-            which defaults to the number of CPU cores available. For more information,
-            see :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize (int, optional): _description_. Defaults to -1.
-        operation_prefix (str, optional): Prefix to use in logging,... Defaults to "".
-        tmp_basedir (Optional[Path], optional): The directory to create the temporary
-            directory in for this operation call. If None, it is created in the default
-            geofileops temporary directory. Useful to keep all temporary files for an
-            operation that uses multiple steps in one temporary directory.
+        path: path to the input file.
+        layer: layer in the file to be subdivided.
+        output_path: the path to create the subdivided file in. If the directory doesn't
+            exist yet, it is created.
+        subdivide_coords: number of coordinates to aim for. A layer is subdivided if it
+            has at least 1 geometry with > `subdivide_coords` * 2 coordinates.
+        keep_fid: True to retain the fid column in the output file.
+        nb_parallel: the number of parallel workers to use. If None, the preference set
+            in the nb_parallel configuration option is used, which defaults to the
+            number of CPU cores available. For more information, see
+            :func:`options.set_nb_parallel`. Defaults to None.
+        batchsize: _description_. Defaults to -1.
+        operation_prefix: Prefix to use in logging,... Defaults to "".
+        tmp_basedir: The directory to create the temporary directory in for this
+            operation call. If None, it is created in the default geofileops temporary
+            directory. Useful to keep all temporary files for an operation that uses
+            multiple steps in one temporary directory.
 
     Returns:
-        Optional[Path]: path to the result or None if it didn't need subdivision.
+        path to the result or None if it didn't need subdivision.
     """
     if subdivide_coords <= 0:
         return None
@@ -1461,12 +1458,12 @@ def _has_complex_geoms(path: Path, layer: LayerInfo, max_coords: int) -> bool:
     have more than `max_coords` coordinates.
 
     Parameters:
-        path (Path): The path to the data file.
-        layer (LayerInfo): The layer information.
-        max_coords (int): The number of coordinates to check against.
+        path: The path to the data file.
+        layer: The layer information.
+        max_coords: The number of coordinates to check against.
 
     Returns:
-        bool: True if the layer has complex geometries, False otherwise.
+        True if the layer has complex geometries, False otherwise.
     """
     start = datetime.now()
 
@@ -1847,25 +1844,24 @@ def intersection(  # noqa: D417
     For the other arguments, check out the corresponding function in geoops.py.
 
     Args:
-        output_with_spatial_index (Optional[bool], optional): Controls whether the
-            output file is created with a spatial index. True to create one, False not
-            to create one, None to apply the GDAL standard behaviour. Defaults to None.
-        operation_prefix (str, optional): When this function is called from a compounded
-            spatial operation, the name of this operation can be specified to show
-            clearer progress messages,... Defaults to "".
-        tmp_basedir (Optional[Path], optional): The directory to create the temporary
-            directory in for this operation call. If None, it is created in the default
-            geofileops temporary directory. Useful to keep all temporary files for an
-            operation that uses multiple steps in one temporary directory.
+        output_with_spatial_index: Controls whether the output file is created with a
+            spatial index. True to create one, False not to create one, None to apply
+            the GDAL standard behaviour. Defaults to None.
+        operation_prefix: When this function is called from a compounded spatial
+            operation, the name of this operation can be specified to show clearer
+            progress messages,... Defaults to "".
+        tmp_basedir: The directory to create the temporary directory in for this
+            operation call. If None, it is created in the default geofileops temporary
+            directory. Useful to keep all temporary files for an operation that uses
+            multiple steps in one temporary directory. Defaults to None.
+        input1_subdivided_path: If a Path to a file, the subdivided version of input1
+            can be found here. If a Path to root (Path("/")), input1 was tested, but it
+            does not need subdividing. If None, input1 still needs to be subdivided.
             Defaults to None.
-        input1_subdivided_path (Path | None, optional): If a Path to a file,
-            the subdivided version of input1 can be found here. If a Path to root
-            (Path("/")), input1 was tested, but it does not need subdividing. If None,
-            input1 still needs to be subdivided. Defaults to None.
-        input2_subdivided_path (Path | None, optional): If a Path to a file,
-            the subdivided version of input1 can be found here. If a Path to root
-            (Path("/")), input2 was tested, but it does not need subdividing. If None,
-            input2 still needs to be subdivided. Defaults to None.
+        input2_subdivided_path: If a Path to a file, the subdivided version of input1
+            can be found here. If a Path to root (Path("/")), input2 was tested, but it
+            does not need subdividing. If None, input2 still needs to be subdivided.
+            Defaults to None.
     """
     # Because there might be extra preparation of the input layers before going ahead
     # with the real calculation, do some additional init + checks here...
@@ -2370,20 +2366,19 @@ def _prepare_filter_by_location_params(
     """Deduct the parameters needed to form an SQL statement for a custom spatial query.
 
     Args:
-        query (str): the spatial relations query that should be filtered on.
-        geom1 (str): the 1st geom in the spatial_relations_column.
-        geom2 (str): the 2nd geom in the spatial_relations_column.
-        subquery_alias (str): the alias tha will be used for the subquery to filter on.
+        query: the spatial relations query that should be filtered on.
+        geom1: the 1st geom in the spatial_relations_column.
+        geom2: the 2nd geom in the spatial_relations_column.
+        subquery_alias: the alias tha will be used for the subquery to filter on.
             Defaults to "sub_filter".
-        avoid_disjoint (bool): avoid that the query evaluates disjoint features to True.
-            If it does, "intersects is True" is added to the input query.
-        subdivided (bool): when true the (compare) layer was subdivided.
-            Defaults to False
-        optimize_simple_queries (bool): True to optimize simple spatial queries to use
+        avoid_disjoint: avoid that the query evaluates disjoint features to True. If it
+            does, "intersects is True" is added to the input query.
+        subdivided: when true the (compare) layer was subdivided. Defaults to False
+        optimize_simple_queries: True to optimize simple spatial queries to use
             dedicated spatialite functions.
 
     Returns:
-        Tuple[str, str, bool]: returns a tuple with the following values:
+        returns a tuple with the following values:
             - spatial_relations_column: the string to use as column to filter on
             - spatial_relations_filter: the string to use as filter
             - layer2_groupby: the group by clause to use if layer2 is subdivided
@@ -3345,67 +3340,62 @@ def _two_layer_vector_operation(
     """Executes an operation that needs 2 input files.
 
     Args:
-        input1_path (str): the file to export features from
-        input2_path (str): the file to check intersections with
-        output_path (str): output file
-                input1_layer (str, optional): input layer name. Optional if the
-            file only contains one layer. Defaults to None.
-        operation_name (str): name of the operation to be used in logging.
-        sql_template (str): the SELECT sql statement to be executed.
-        input1_layer (str or LayerInfo): input1 layer name or LayerInfo.
-        input1_columns (List[str]): list of columns to retain. If None, all
-            standard columns are retained. In addition to standard columns, it is also
-            possible to specify "fid", a unique index available in all input files. Note
-            that the "fid" will be aliased even if input1_columns_prefix is "", eg. to
-            "fid_1".
-        input1_columns_prefix (str): prefix to use in the column aliases.
-        input2_layer (str or LayerInfo): input2 layer name or info.
-        input2_columns (List[str]): columns to select. If None is specified,
-            all columns are selected. As explained for input1_columns, it is also
-            possible to specify "fid".
-        input2_columns_prefix (str): prefix to use in the column aliases.
-        output_layer (str): [description]. Defaults to None.
-        explodecollections (bool, optional): Explode collecions in output.
-            Defaults to False.
-        force_output_geometrytype (GeometryType or str, optional): Defaults to None.
-            If "KEEP_INPUT", the geometry type of the input1_layer is used.
-        gridsize (float, optional): the size of the grid the coordinates of the ouput
-            will be rounded to. Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change
-            the precision. Defaults to 0.0.
-        remove_slivers (bool, optional): True to remove sliver geometries from the
-            output using the tolerance configured via GFO_SLIVER_TOLERANCE. Meant to be
-            activated for overlay operations only.
-        where_post (str, optional): sql filter to apply after all other processing,
-            including e.g. explodecollections. It should be in sqlite syntax and
+        input1_path: the file to export features from
+        input2_path: the file to check intersections with
+        output_path: output file input1_layer (str, optional): input layer name.
+                Optional if the file only contains one layer. Defaults to None.
+        operation_name: name of the operation to be used in logging.
+        sql_template: the SELECT sql statement to be executed.
+        input1_layer: input1 layer name or LayerInfo.
+        input1_columns: list of columns to retain. If None, all standard columns are
+            retained. In addition to standard columns, it is also possible to specify
+            "fid", a unique index available in all input files. Note that the "fid" will
+            be aliased even if input1_columns_prefix is "", eg. to "fid_1".
+        input1_columns_prefix: prefix to use in the column aliases.
+        input2_layer: input2 layer name or info.
+        input2_columns: columns to select. If None is specified, all columns are
+            selected. As explained for input1_columns, it is also possible to specify
+            "fid".
+        input2_columns_prefix: prefix to use in the column aliases.
+        output_layer: [description]. Defaults to None.
+        explodecollections: Explode collecions in output. Defaults to False.
+        force_output_geometrytype: Defaults to None. If "KEEP_INPUT", the geometry type
+            of the input1_layer is used.
+        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+            Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
+            Defaults to 0.0.
+        remove_slivers: True to remove sliver geometries from the output using the
+            tolerance configured via GFO_SLIVER_TOLERANCE. Meant to be activated for
+            overlay operations only.
+        where_post: sql filter to apply after all other processing, including e.g.
+            explodecollections. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel (int | None): the number of parallel workers to use.
-            If None, the preference set in the nb_parallel configuration option is used,
-            which defaults to the number of CPU cores available. For more information,
-            see :func:`options.set_nb_parallel`.
-        batchsize (int, optional): indicative number of rows to process per
-            batch. A smaller batch size, possibly in combination with a
-            smaller nb_parallel, will reduce the memory usage.
-            Defaults to -1: (try to) determine optimal size automatically.
-        force (bool, optional): [description]. Defaults to False.
-        column_types (dict, optional): an optional dictionary with columns with their
-            types. If a dict is passed, the column types specified in it combined with
-            the lists of columns in input1_columns and input2_columns should contain all
-            columns to be created in the output layer. If None, the output columns are
-            determined using the sql_stmt, which can be slow for slow queries.
-        input1_subdivided_path (Path, optional): subdivided version of input1.
-        input2_subdivided_path (Path, optional): subdivided version of input2.
-        use_ogr (bool, optional): If True, ogr is used to do the processing,
-            In this case different input files (input1_path, input2_path) are
-            NOT supported. If False, sqlite3 is used directly.
-            Defaults to False.
-        output_with_spatial_index (bool, optional): True to create output file with
-            spatial index. None to use the GDAL default. Defaults to None.
-        tmp_basedir (Optional[Path]): The directory to create the temporary directory in
-            for this operation execution. If None, it is created in the default
-            geofileops temporary directory. Useful to keep all temporary files for an
-            operation that uses multiple steps in one temporary directory.
-            The temporary directory created and its contents will be removed after the
-            operation if ConfigOptions.remove_temp_files is not False!
+        nb_parallel: the number of parallel workers to use. If None, the preference set
+            in the nb_parallel configuration option is used, which defaults to the
+            number of CPU cores available. For more information, see
+            :func:`options.set_nb_parallel`.
+        batchsize: indicative number of rows to process per batch. A smaller batch size,
+            possibly in combination with a smaller nb_parallel, will reduce the memory
+            usage. Defaults to -1: (try to) determine optimal size automatically.
+        force: [description]. Defaults to False.
+        column_types: an optional dictionary with columns with their types. If a dict is
+            passed, the column types specified in it combined with the lists of columns
+            in input1_columns and input2_columns should contain all columns to be
+            created in the output layer. If None, the output columns are determined
+            using the sql_stmt, which can be slow for slow queries.
+        input1_subdivided_path: subdivided version of input1.
+        input2_subdivided_path: subdivided version of input2.
+        use_ogr: If True, ogr is used to do the processing, In this case different input
+            files (input1_path, input2_path) are NOT supported. If False, sqlite3 is
+            used directly. Defaults to False.
+        output_with_spatial_index: True to create output file with spatial index. None
+            to use the GDAL default. Defaults to None.
+        tmp_basedir: The directory to create the temporary directory in for this
+            operation execution. If None, it is created in the default geofileops
+            temporary directory. Useful to keep all temporary files for an operation
+            that uses multiple steps in one temporary directory. The temporary directory
+            created and its contents will be removed after the operation if
+            ConfigOptions.remove_temp_files is not False!
 
     Raises:
         ValueError: [description]
@@ -4047,12 +4037,12 @@ def _get_reduceprecision_ext(
     this snippet.
 
     Args:
-        table_alias (str): the table alias to use in the sql snippet
-        gridsize (float): the gridsize to use
-        geometry_column (str, optional): the geometry column to use.
+        table_alias: the table alias to use in the sql snippet
+        gridsize: the gridsize to use
+        geometry_column: the geometry column to use.
 
     Returns:
-        str: the sql snippet to reduce the precision of a geometry column
+        the sql snippet to reduce the precision of a geometry column
     """
     # Prepare `table_alias` for use in sql snippet
     if table_alias is None:
@@ -4092,19 +4082,19 @@ def _get_sliver_where(
     output.
 
     Args:
-        table_alias (str): the table alias to use in the sql snippet
-        geometry_column (str, optional): the geometry column to use.
-        sliver_tolerance (float): the sliver tolerance to use. If the tolerance is
-            negative, abs(tolerance) is actually used but the where clause is inverted
-            so only slivers are retained in the output. A value of 0.0 is not allowed.
-        use_avg_width_prefilter (bool, optional): if True, use the average width
-            prefilter to speed up the sliver detection. Defaults to True.
+        table_alias: the table alias to use in the sql snippet
+        geometry_column: the geometry column to use.
+        sliver_tolerance: the sliver tolerance to use. If the tolerance is negative,
+            abs(tolerance) is actually used but the where clause is inverted so only
+            slivers are retained in the output. A value of 0.0 is not allowed.
+        use_avg_width_prefilter: if True, use the average width prefilter to speed up
+            the sliver detection. Defaults to True.
 
     Raises:
         ValueError: if sliver_tolerance is 0.0
 
     Returns:
-        str: the sql where clause to be used to filter away sliver geometries.
+        the sql where clause to be used to filter away sliver geometries.
     """
     # If sliver_tolerance is negative, keep the slivers instead of removing them.
     if sliver_tolerance == 0.0:
@@ -4230,12 +4220,12 @@ def _convert_to_spatialite_based(
     both GPKG, or both SQLite.
 
     Args:
-        input1_path (Path): path to the 1st input
-        input1_layer (LayerInfo): the layer info of the 1st input file
-        tmp_dir (Path): the temporary directory to use
-        unzip_gpkg (bool): if True, zipped gpkg files will be unzipped
-        input2_path (Optional[Path]): path to the 2nd input file
-        input2_layer (Optional[LayerInfo]): the layer info of the 2nd input file
+        input1_path: path to the 1st input
+        input1_layer: the layer info of the 1st input file
+        tmp_dir: the temporary directory to use
+        unzip_gpkg: if True, zipped gpkg files will be unzipped
+        input2_path: path to the 2nd input file
+        input2_layer: the layer info of the 2nd input file
 
     Returns:
         the input1_path, input1_layer, input2_path, input2_layer
@@ -4330,11 +4320,11 @@ def _finalize_output(
     """Finalize the output file: create spatial index, zip, move to final location.
 
     Args:
-        output_tmp_path (Path): path to the temporary output file
-        output_path (Path): path to the final output file
-        output_layer (Optional[str]): the layer name of the output file
-        output_with_spatial_index (Optional[bool]): if True, create spatial index.
-            If None, the default for the output file type will be used.
+        output_tmp_path: path to the temporary output file
+        output_path: path to the final output file
+        output_layer: the layer name of the output file
+        output_with_spatial_index: if True, create spatial index. If None, the default
+            for the output file type will be used.
     """
     if output_tmp_path.exists():
         # First make sure the tmp file is in the right format
@@ -4551,19 +4541,19 @@ def _determine_nb_batches(
     """Determine an optimal number of batches and parallel workers.
 
     Args:
-        nb_rows_input_layer (int): number of input rows
-        nb_parallel (int | None): the number of parallel workers to use.
-            If None, the preference set in the nb_parallel configuration option is used,
-            which defaults to the number of CPU cores available. For more information,
-            see :func:`options.set_nb_parallel`.
-        batchsize (int): recommended number of rows per batch
-        is_twolayer_operation (bool): True if optimization for a two layer operation,
-            False if it involves a single layer operation.
-        cpu_count (int, optional): the number of CPU's available. If None, this is
-            determined automatically if needed.
+        nb_rows_input_layer: number of input rows
+        nb_parallel: the number of parallel workers to use. If None, the preference set
+            in the nb_parallel configuration option is used, which defaults to the
+            number of CPU cores available. For more information, see
+            :func:`options.set_nb_parallel`.
+        batchsize: recommended number of rows per batch
+        is_twolayer_operation: True if optimization for a two layer operation, False if
+            it involves a single layer operation.
+        cpu_count: the number of CPU's available. If None, this is determined
+            automatically if needed.
 
     Returns:
-        Tuple[int, int]: Tuple of (nb_parallel, nb_batches)
+        Tuple of (nb_parallel, nb_batches)
     """
     # If no or 1 input rows or if 1 parallel worker is asked
     # Remark: especially for 'select' operation, if nb_parallel is 1 nb_batches should
@@ -4647,11 +4637,10 @@ def dissolve_singlethread(  # noqa: D417
     :py:func:`geofileops.dissolve`.
 
     Args:
-        tmp_basedir (Optional[Path], optional): The directory to create the temporary
-            directory in for this operation call. If None, it is created in the default
-            geofileops temporary directory. Useful to keep all temporary files for an
-            operation that uses multiple steps in one temporary directory.
-            Defaults to None.
+        tmp_basedir: The directory to create the temporary directory in for this
+            operation call. If None, it is created in the default geofileops temporary
+            directory. Useful to keep all temporary files for an operation that uses
+            multiple steps in one temporary directory. Defaults to None.
     """
     if _io_util.output_exists(path=output_path, remove_if_exists=force):
         return

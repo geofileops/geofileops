@@ -86,14 +86,14 @@ class GeofileType(enum.Enum):
         """Expand options in the GeofileType() constructor.
 
         Args:
-            value (Union[str, int, Driver, Path]):
+            value:
                 * case insensitive lookup based on suffix
                 * case insensitive lookup based on path
                 * case insensitive lookup based on driver name
                 * GeofileType: create the same GeometryType as the one passed in
 
         Returns:
-            [GeofileType]: The corresponding GeometryType.
+            The corresponding GeometryType.
         """
 
         def get_geofiletype_for_suffix(suffix: str) -> GeofileType:
@@ -163,14 +163,14 @@ class GeofileInfo:
     """A data object containing meta-information about a geofile.
 
     Attributes:
-        driver (str): the relevant gdal driver for the file.
+        driver: the relevant gdal driver for the file.
     """
 
     def __init__(self, path: Union[str, "os.PathLike[Any]"]) -> None:
         """Constructor of Layerinfo.
 
         Args:
-            path (Path): the path to the file.
+            path: the path to the file.
         """
         self.path = path
         self.driver = get_driver(path=path)
@@ -229,10 +229,10 @@ def get_driver(path: Union[str, "os.PathLike[Any]"]) -> str:
     """Get the gdal driver name for the file specified.
 
     Args:
-        path (PathLike): The file path. |GDAL_vsi| paths are also supported.
+        path: The file path. |GDAL_vsi| paths are also supported.
 
     Returns:
-        str: The OGR driver name.
+        The OGR driver name.
 
     .. |GDAL_vsi| raw:: html
 
@@ -321,9 +321,9 @@ def get_geofileinfo(path: Union[str, "os.PathLike[Any]"]) -> GeofileInfo:
     the future.
 
     Args:
-        path (Union[str, PathLike): the path to the file.
+        path: the path to the file.
 
     Returns:
-        GeofileInfo: _description_
+        the information about the geofile.
     """
     return GeofileInfo(path=path)

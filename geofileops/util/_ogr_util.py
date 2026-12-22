@@ -72,7 +72,7 @@ def spatialite_version_info() -> dict[str, str]:
         RuntimeError: if a runtime dependency is not available.
 
     Returns:
-        Dict[str, str]: a dict with the version of the runtime dependencies.
+        a dict with the version of the runtime dependencies.
     """
     datasource = None
     try:
@@ -148,11 +148,10 @@ def read_cpl_log(path: Path) -> tuple[list[str], list[str]]:
     """Reads a cpl_log file and returns a list with log lines and errors.
 
     Args:
-        path (Path): the file path to the cpl_log file.
+        path: the file path to the cpl_log file.
 
     Returns:
-        Tuple[List[str], List[str]]: tuple with a list of all log lines and a list of
-            errors.
+        tuple with a list of all log lines and a list of errors.
     """
     if not path.exists() or path.stat().st_size == 0:
         return ([], [])
@@ -251,13 +250,13 @@ def StartTransaction(datasource: gdal.Dataset | None) -> bool:
     """Starts a transaction on an open datasource.
 
     Args:
-        datasource (gdal.Dataset | None): the datasource to start the transaction on.
+        datasource: the datasource to start the transaction on.
 
     Raises:
         ValueError: if datasource is None.
 
     Returns:
-        bool: True if the transaction was started successfully.
+        True if the transaction was started successfully.
     """
     if datasource is None:
         raise ValueError("datasource is None")
@@ -272,11 +271,11 @@ def CommitTransaction(datasource: gdal.Dataset | None) -> bool:
     """Commits a transaction on an open datasource.
 
     Args:
-        datasource (gdal.Dataset): the datasource to commit the transaction on. If None,
-            no commit is executed.
+        datasource: the datasource to commit the transaction on. If None, no commit is
+            executed.
 
     Returns:
-        bool: True if the transaction was committed successfully.
+        True if the transaction was committed successfully.
     """
     if datasource is None:
         return False
@@ -291,11 +290,11 @@ def RollbackTransaction(datasource: gdal.Dataset | None) -> bool:
     """Rolls back a transaction on an open datasource.
 
     Args:
-        datasource (gdal.Dataset): the datasource to roll back the transaction on. If
-            None, no rollback is executed.
+        datasource: the datasource to roll back the transaction on. If None, no rollback
+            is executed.
 
     Returns:
-        bool: True if the transaction was rolled back successfully.
+        True if the transaction was rolled back successfully.
     """
     if datasource is None:
         return False
@@ -803,12 +802,11 @@ def _validate_file(
         is sometimes present.
 
     Args:
-        path (PathLike): the file to check.
-        layer (Optional[str]): the output layer name.
-        input_has_geometry_attribute (bool): True if the input file has a geometry
-            attribute column.
-        input_has_geom_attribute (bool): True if the input file has a geom attribute
+        path: the file to check.
+        layer: the output layer name.
+        input_has_geometry_attribute: True if the input file has a geometry attribute
             column.
+        input_has_geom_attribute: True if the input file has a geom attribute column.
 
     Returns:
         Returns True if the file is valid (now), False if it is not valid and could not
@@ -931,13 +929,13 @@ def _prepare_gdal_options(options: dict, split_by_option_type: bool = False) -> 
             - convert all values to str
 
     Args:
-        options (dict): options to pass to gdal.
-        split_by_option_type (optional, bool): True to split the options in a
-            seperate dict per option type. Defaults to False.
+        options: options to pass to gdal.
+        split_by_option_type: True to split the options in a seperate dict per option
+            type. Defaults to False.
 
     Returns:
-        dict: prepared options. If split_by_option_type: a dict of dicts for each
-            occuring option type.
+        prepared options. If split_by_option_type: a dict of dicts for each occuring
+            option type.
     """
     # Init prepared options with all existing option types
     option_types = [
@@ -989,7 +987,7 @@ class set_config_options:
     """Context manager to set config options.
 
     Args:
-        config_options (dict): dict with config options to set.
+        config_options: dict with config options to set.
             `Eg. { "OGR_SQLITE_CACHE", 128 }`
     """
 

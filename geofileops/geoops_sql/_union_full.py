@@ -325,13 +325,12 @@ def _get_union_full_attr_sql_stmt(
     The file should include a "union_fid" column to group on.
 
     Args:
-        union_multirow_path (Path): path to the union file with multiple rows per
-            intersection
-        intersections_as (str): type of union_full_self
-        columns (List[str]): list of columns to aggregate
+        union_multirow_path: path to the union file with multiple rows per intersection
+        intersections_as: type of union_full_self
+        columns: list of columns to aggregate
 
     Returns:
-        str: sql statement
+        sql statement
     """
     if intersections_as == "LISTS":
         if len(columns) > 0:
