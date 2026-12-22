@@ -8,12 +8,11 @@ import pyogrio
 import pyproj  # noqa: F401
 
 from geofileops import _compat
-from geofileops.util import _ogr_util
-
 from geofileops.fileops import *  # noqa: F403
 from geofileops.geoops import *  # noqa: F403
 from geofileops.helpers._options import ConfigOptions as options  # noqa: F401
 from geofileops.helpers.layerstyles import *  # noqa: F403
+from geofileops.util import _ogr_util
 from geofileops.util._general_util import TempEnv  # noqa: F401
 from geofileops.util._geofileinfo import get_driver  # noqa: F401
 
