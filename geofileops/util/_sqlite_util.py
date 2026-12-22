@@ -66,7 +66,7 @@ def spatialite_version_info() -> dict[str, str]:
         raise RuntimeError(f"Error {ex} executing {sql}") from ex
     finally:
         conn.close()
-        conn = None  # type: ignore[assignment]
+        conn = None
 
     if not spatialite_version:  # pragma: no cover
         warnings.warn(
@@ -197,7 +197,7 @@ def add_gpkg_ogr_contents(
         # If no existing connection was passed, close the connection
         if not isinstance(database, sqlite3.Connection):
             conn.close()
-            conn = None  # type: ignore[assignment]
+            conn = None
 
 
 def connect(
@@ -231,7 +231,7 @@ def connect(
 
     except Exception:  # pragma: no cover
         conn.close()
-        conn = None  # type: ignore[assignment]
+        conn = None
         raise
 
     return conn
@@ -399,11 +399,11 @@ def create_new_spatialdb(
 
     except ValueError:
         conn.close()
-        conn = None  # type: ignore[assignment]
+        conn = None
         raise
     except Exception as ex:  # pragma: no cover
         conn.close()
-        conn = None  # type: ignore[assignment]
+        conn = None
         raise RuntimeError(f"Error creating spatial db {path} executing {sql}") from ex
 
     return conn
@@ -440,7 +440,7 @@ def get_column_types(database: Path, table: str) -> dict[str, str]:
 
     finally:
         conn.close()
-        conn = None  # type: ignore[assignment]
+        conn = None
 
     return column_types
 
@@ -744,7 +744,7 @@ def copy_table(
         raise RuntimeError(f"Error {ex} executing {sql}") from ex
     finally:
         conn.close()
-        conn = None  # type: ignore[assignment]
+        conn = None
 
 
 def create_table_as_sql(
@@ -1121,7 +1121,7 @@ def get_gpkg_content(
         # If no existing connection was passed, close the connection
         if not isinstance(database, sqlite3.Connection):
             conn.close()
-            conn = None  # type: ignore[assignment]
+            conn = None
 
     return info
 
@@ -1167,7 +1167,7 @@ def get_gpkg_contents(
         # If no existing connection was passed, close the connection
         if not isinstance(database, sqlite3.Connection):
             conn.close()
-            conn = None  # type: ignore[assignment]
+            conn = None
 
     return contents_dict
 
@@ -1222,7 +1222,7 @@ def get_gpkg_geometry_column_info(
         # If no existing connection was passed, close the connection
         if not isinstance(database, sqlite3.Connection):
             conn.close()
-            conn = None  # type: ignore[assignment]
+            conn = None
 
     return column_info
 
@@ -1250,7 +1250,7 @@ def get_gpkg_ogr_contents(path: Path) -> dict[str, dict]:
         raise RuntimeError(f"Error executing {sql}") from ex
     finally:
         conn.close()
-        conn = None  # type: ignore[assignment]
+        conn = None
 
     return contents_dict
 
@@ -1276,7 +1276,7 @@ def get_tables(path: Path) -> list[str]:
         raise RuntimeError(f"Error executing {sql}") from ex
     finally:
         conn.close()
-        conn = None  # type: ignore[assignment]
+        conn = None
 
     return tables
 
@@ -1336,7 +1336,7 @@ def get_gpkg_total_bounds(
         # If no existing connection was passed, close the connection
         if not isinstance(database, sqlite3.Connection):
             conn.close()
-            conn = None  # type: ignore[assignment]
+            conn = None
 
     return total_bounds
 
@@ -1369,7 +1369,7 @@ def test_data_integrity(path: Path, use_spatialite: bool = True) -> None:
         raise RuntimeError(f"Error executing {sql}") from ex
     finally:
         conn.close()
-        conn = None  # type: ignore[assignment]
+        conn = None
 
 
 def set_performance_options(
