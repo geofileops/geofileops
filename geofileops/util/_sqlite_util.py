@@ -758,7 +758,7 @@ def create_table_as_sql(
     column_datatypes: dict | None = None,
     profile: SqliteProfile = SqliteProfile.DEFAULT,
 ) -> None:
-    """Execute sql statement and save the result in the output file.
+    """Execute SQL statement and save the result in the output file.
 
     Args:
         input_databases: Dict with the database name(s) and path(s) to the input

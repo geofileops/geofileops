@@ -320,7 +320,7 @@ def _get_union_full_attr_sql_stmt(
     intersections_as: UnionFullSelfTypes | str,
     columns: list[str],
 ) -> str:
-    """Create a sql statement to aggregate attributes based on a multi-row-union file.
+    """Create a SQL statement to aggregate attributes based on a multi-row-union file.
 
     The file should include a "union_fid" column to group on.
 

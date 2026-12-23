@@ -1,4 +1,4 @@
-"""Tests for operations that are executed using a sql statement on two layers."""
+"""Tests for operations that are executed using a SQL statement on two layers."""
 
 import math
 import os

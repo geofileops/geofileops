@@ -1,4 +1,4 @@
-"""Module containing the implementation of Geofile operations using a sql statement."""
+"""Module containing the implementation of Geofile operations using a SQL statement."""
 
 import json
 import logging
@@ -554,12 +554,12 @@ def _single_layer_vector_operation(
     tmp_basedir: Path | None,
     batch_filter_column: str = "rowid",
 ) -> None:
-    """Execute a sql query template on the input layer.
+    """Execute a SQL query template on the input layer.
 
     Args:
         input_path: The input file
         output_path: The file to write the result to
-        sql_template: The sql template to execute on the input layer. Placeholders like
+        sql_template: The SQL template to execute on the input layer. Placeholders like
             {input_layer}, {geometrycolumn} and {batch_filter} are filled in.
         geom_selected: True if a geometry column is selected in the sql_template. False
             if no geometry column is selected. None if it is unclear.
@@ -577,7 +577,7 @@ def _single_layer_vector_operation(
             Defaults to False.
         where_post: SQL filter to apply after all other processing. It should be in
             sqlite syntax. Defaults to None.
-        sql_dialect: The sql dialect to use. Possible values are "SQLITE" and "OGRSQL".
+        sql_dialect: The SQL dialect to use. Possible values are "SQLITE" and "OGRSQL".
             If None, the default dialect is used.
         preserve_fid: Whether to preserve the fid column if possible.
         gpkg_needed: True if the input needs to be converted to a GeoPackage.
@@ -3357,7 +3357,7 @@ def _two_layer_vector_operation(
         output_path: Output file input1_layer (str, optional): input layer name.
                 Optional if the file only contains one layer. Defaults to None.
         operation_name: Name of the operation to be used in logging.
-        sql_template: The SELECT sql statement to be executed.
+        sql_template: The SELECT SQL statement to be executed.
         input1_layer: Input1 layer name or LayerInfo.
         input1_columns: List of columns to retain. If None, all standard columns are
             retained. In addition to standard columns, it is also possible to specify
@@ -4045,18 +4045,18 @@ def _check_crs(input1_layer: LayerInfo, input2_layer: LayerInfo | None) -> int:
 def _get_reduceprecision_ext(
     table_alias: str | None, gridsize: float, geometry_column: str
 ) -> str:
-    """Get the sql snippet to reduce the precision of a geometry column.
+    """Get the SQL snippet to reduce the precision of a geometry column.
 
     The standard ST_ReducePrecision function has some shortcommings which are fixed by
     this snippet.
 
     Args:
-        table_alias: The table alias to use in the sql snippet
+        table_alias: The table alias to use in the SQL snippet
         gridsize: The gridsize to use
         geometry_column: The geometry column to use.
 
     Returns:
-        The sql snippet to reduce the precision of a geometry column
+        The SQL snippet to reduce the precision of a geometry column
     """
     # Prepare `table_alias` for use in sql snippet
     if table_alias is None:
@@ -4089,14 +4089,14 @@ def _get_sliver_where(
     sliver_tolerance: float,
     use_avg_width_prefilter: bool = True,
 ) -> str:
-    """Get the sql snippet to filter sliver geometries.
+    """Get the SQL snippet to filter sliver geometries.
 
     If `sliver_tolerance` is positive, the filter will remove slivers from the output.
     If `sliver_tolerance` is negative, the filter will retain only slivers in the
     output.
 
     Args:
-        table_alias: The table alias to use in the sql snippet
+        table_alias: The table alias to use in the SQL snippet
         geometry_column: The geometry column to use.
         sliver_tolerance: The sliver tolerance to use. If the tolerance is negative,
             abs(tolerance) is actually used but the where clause is inverted so only
@@ -4108,7 +4108,7 @@ def _get_sliver_where(
         ValueError: If sliver_tolerance is 0.0
 
     Returns:
-        The sql where clause to be used to filter away sliver geometries.
+        The SQL where clause to be used to filter away sliver geometries.
     """
     # If sliver_tolerance is negative, keep the slivers instead of removing them.
     if sliver_tolerance == 0.0:

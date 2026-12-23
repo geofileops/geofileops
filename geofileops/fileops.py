@@ -1677,7 +1677,7 @@ def read_file(
             this is slow, so using e.g. a where filter instead is recommended. Defaults
             to None, then all rows are returned.
         where: Where clause to filter features in layer by attribute values. If the
-            datasource natively supports sql, its specific SQL dialect should be used
+            datasource natively supports SQL, its specific SQL dialect should be used
             (eg. SQLite and GeoPackage: "SQLITE", PostgreSQL). If it doesn't, the
             |OGRSQL WHERE| syntax should be used. Note that it is not possible to
             overrule the SQL dialect, this is only possible when you use the SQL

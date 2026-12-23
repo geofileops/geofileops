@@ -1,5 +1,5 @@
 """
-Tests for operations that are executed using a sql statement on one layer.
+Tests for operations that are executed using a SQL statement on one layer.
 """
 
 import math
@@ -636,7 +636,7 @@ def test_select_star(tmp_path, suffix, explodecollections):
     ],
 )
 def test_sliver_filtering(tmp_path, descr, geometry, sliver_tol, is_sliver):
-    """Test sliver filtering in sql operations.
+    """Test sliver filtering in SQL operations.
 
     If the sliver tolerance is positive, slivers should be removed from the output.
     If the sliver tolerance is negative, only slivers should be retained in the output.

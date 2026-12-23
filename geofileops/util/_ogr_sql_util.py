@@ -1,11 +1,11 @@
-"""Module with utilities to format sql statements meant for use with ogr."""
+"""Module with utilities to format SQL statements meant for use with ogr."""
 
 import copy
 from collections.abc import Iterable
 
 
 class ColumnFormatter:
-    """Format strings with the columns for use in sql statements.
+    """Format strings with the columns for use in SQL statements.
 
     There are some specific hacks that are related to specific behaviours of ogr, mainly
     regarding the handling of the special "fid" column.
@@ -21,7 +21,7 @@ class ColumnFormatter:
         table_alias: str = "",
         column_alias_prefix: str = "",
     ) -> None:
-        """Format strings with column names for use in sql statements.
+        """Format strings with column names for use in SQL statements.
 
         Args:
             columns_asked: The column names to read from the file. If None, all
@@ -87,7 +87,7 @@ class ColumnFormatter:
         Useful if the "fid" special column needs some extra treatment:
             - if the fid_column name as reported by gdal is "", this means that the file
               format doesn't actually save the fid (eg. shapefile) but uses a row number
-              in the file. When using sql in sql_dialect "SQLITE", "rowid" is the
+              in the file. When using SQL in sql_dialect "SQLITE", "rowid" is the
               equivalent.
             - if the fid_column name as reported by gdal is "fid", ogr will treat the
               selected column as "fid" in the destination file as well, even if an alias
