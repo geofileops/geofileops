@@ -199,7 +199,8 @@
 - Improve performance of `export_by_location` and `join_by_location` for simple queries
   (#548).
 - Add support for `query=""` in `export_by_location` (#597).
-- Add support for GDAL VSI handlers in paths in most general file/layer operations (#669).
+- Add support for GDAL VSI handlers in paths in most general file/layer operations
+  (#669).
 - Add basic support for ".gpkg.zip" and ".shp.zip" files in most general file/layer
   operations (#673).
 - Add support to rename columns and layers with only a difference in casing
@@ -257,7 +258,8 @@
   default behaviour regarding spatial index creation of GDAL will be followed. E.g.
   default a spatial index for "GPKG", but no index for "ESRI Shapefile". (#511).
 - The default filter clause for `export_by_location` is now "intersects is True" while
-  in previous versions it was "intersects is True and touches is False", to be in line with `join_by_location`, other libraries and use for non-polygon data. (#508).
+  in previous versions it was "intersects is True and touches is False", to be in line
+  with `join_by_location`, other libraries and use for non-polygon data. (#508).
 - When `join_by_location` was applied, a column "spatial_relation" with the spatial
   relation between the geometries was added. This is no longer the case. (#475).
 
@@ -320,17 +322,19 @@
 
 - Add support to read/add/remove embedded layer styles in GPKG (#263).
 - Add `gridsize` parameter to most spatial operations (#261, #407, #413).
-- Add `keep_empty_geoms` and `where_post` parameters to many single layer spatial operations
-  (#262, #398).
+- Add `keep_empty_geoms` and `where_post` parameters to many single layer spatial
+  operations (#262, #398).
 - Add `where_post` parameter to many two layer spatial operations (#312).
-- Add `columns`, `sql` and `where` parameters to `copy_layer` and `append_to` (#311, #432).
+- Add `columns`, `sql` and `where` parameters to `copy_layer` and `append_to`
+  (#311, #432).
 - Add `dissolve_within_distance` operation (#409).
 - Add support for lang+ algorithm in `simplify` (#334).
 - Add support to use `select` and `select_two_layers` on attribute tables (= tables
   without geometry column) and/or have an attribute table as result (#322, #379).
 - Add support to process all file types supported by GDAL in most general file and layer
   operations, e.g. `get_layerinfo`, `read_file`,... (#402).
-- Add support for files with Z/M dimensions in the general file and layer operations (#369).
+- Add support for files with Z/M dimensions in the general file and layer operations
+  (#369).
 - Add support for SpatiaLite 5.1 in `join_nearest` (#412).
 - Improve performance of `makevalid` and `isvalid` (#258).
 - Improve performance of `intersection`, 30% faster for typical data, up to 4x faster
@@ -511,10 +515,13 @@ The main improvements in this version are the geo operations `gfo.clip` and
 
 ### Improvements
 
-- Add `gfo.clip` geo operation, more info [here](https://geofileops.readthedocs.io/en/latest/api/geofileops.clip.html) (#4).
-- Add `gfo.symmetric_difference` geo operation, more info [here](https://geofileops.readthedocs.io/en/latest/api/geofileops.symmetric_difference.html) (#85).
+- Add `gfo.clip` geo operation, more info
+  [here](https://geofileops.readthedocs.io/en/latest/api/geofileops.clip.html) (#4).
+- Add `gfo.symmetric_difference` geo operation, more info
+  [here](https://geofileops.readthedocs.io/en/latest/api/geofileops.symmetric_difference.html) (#85).
 - Add support for all relevant spatial operations to `join_by_location` (#79).
-- In `gfo.dissolve`, support aggregations on a `groupby` column and None data in aggregation columns (#130).
+- In `gfo.dissolve`, support aggregations on a `groupby` column and None data in
+  aggregation columns (#130).
 - Add support to reproject to `gfo.convert` (#89).
 - Add function `gfo.drop_column` (#92).
 - Add detailed column info in `gfo.get_layerinfo` (#110).
@@ -558,8 +565,10 @@ The main new features in this version are the simplified API, a new geo operatio
 
 ### Improvements
 
-- Add `apply` geo operation. Info on how to use it can be found [here](https://geofileops.readthedocs.io/en/latest/api/geofileops.apply.html#geofileops.apply) (#41).
-- Add support for different aggregations on columns in `dissolve` operation. Info on how to use it can be found [here](https://geofileops.readthedocs.io/en/latest/api/geofileops.dissolve.html#geofileops.dissolve) (#3).
+- Add `apply` geo operation. Info on how to use it can be found
+  [here](https://geofileops.readthedocs.io/en/latest/api/geofileops.apply.html#geofileops.apply) (#41).
+- Add support for different aggregations on columns in `dissolve` operation. Info on
+  how to use it can be found [here](https://geofileops.readthedocs.io/en/latest/api/geofileops.dissolve.html#geofileops.dissolve) (#3).
 - Simplify API by removing the separation in geofile versus geofileops (#52).
 - Improve type annotations and documentation.
 - Increase test coverage, including tests on latlon files which weren't available yet
@@ -571,7 +580,8 @@ The main new features in this version are the simplified API, a new geo operatio
 
 ### Bugs fixed
 
-- In the two-layer operations, in some cases columns could get "lost" in the output file (#67).
+- In the two-layer operations, in some cases columns could get "lost" in the output
+  file (#67).
 
 ### Deprecations and compatibility notes
 
@@ -585,9 +595,12 @@ The main new features in this version are the simplified API, a new geo operatio
 - The following functions are deprecated. A "FutureWarning" is shown now, in a future
   version these functions will be removed:
     - `gfo.get_driver(path)` can be replaced by `GeofileType(Path(path)).ogrdriver`.
-    - `get_driver_for_ext(file_ext: str)` can be replaced by `GeofileType(file_ext).ogrdriver`.
-    - `gfo.to_multi_type(geometrytypename: str)` can be replaced by `GeometryType(geometrytypename).to_multitype`.
-    - `gfo.to_generaltypeid(geometrytypename: str)` can be replaced by `GeometryType(geometrytypename).to_primitivetype.value`.
+    - `get_driver_for_ext(file_ext: str)` can be replaced by
+      `GeofileType(file_ext).ogrdriver`.
+    - `gfo.to_multi_type(geometrytypename: str)` can be replaced by
+      `GeometryType(geometrytypename).to_multitype`.
+    - `gfo.to_generaltypeid(geometrytypename: str)` can be replaced by
+      `GeometryType(geometrytypename).to_primitivetype.value`.
 
 ## 0.3.1 (2022-02-02)
 
