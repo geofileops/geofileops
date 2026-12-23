@@ -152,7 +152,7 @@ def enable_directory_compression(
     Raises:
         ValueError: If a string algorithm is used on Windows or an unsupported
             algorithm is specified.
-        OSError or subprocess.CalledProcessError: if Windows compression setup fails.
+        OSError or subprocess.CalledProcessError: If Windows compression setup fails.
     """
     if compression is None:
         return True

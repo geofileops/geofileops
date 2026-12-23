@@ -988,7 +988,7 @@ class set_config_options:
 
     Args:
         config_options: Dict with config options to set.
-            `Eg. { "OGR_SQLITE_CACHE", 128 }`
+            `Eg. { "OGR_SQLITE_CACHE", 128 }`.
     """
 
     def __init__(self, config_options: dict) -> None:

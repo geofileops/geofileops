@@ -424,8 +424,8 @@ def apply(
     the fid will be preserved. In other cases this will typically not be the case.
 
     Args:
-        input_path: The input file
-        output_path: The file to write the result to
+        input_path: The input file.
+        output_path: The file to write the result to.
         func: Lambda function to apply to the geometry column.
         only_geom_input: If True, only the geometry column is available. If False, the
             entire row is input. Remark: when False, the operation is 50% slower.
@@ -548,8 +548,8 @@ def apply_vectorized(
     .. versionadded:: 0.10.0
 
     Args:
-        input_path: The input file
-        output_path: The file to write the result to
+        input_path: The input file.
+        output_path: The file to write the result to.
         func: Vectorized lambda function to apply to the geometry column. Vectorized
             means here that the function should accept a shapely geometry array as input
             and will return a shapely geometry for each item in the input array.
@@ -657,8 +657,8 @@ def buffer(
     the fid will be preserved. In other cases this will typically not be the case.
 
     Args:
-        input_path: The input file
-        output_path: The file to write the result to
+        input_path: The input file.
+        output_path: The file to write the result to.
         distance: The buffer size to apply. In projected coordinate systems this is
             typically in meter, in geodetic systems this is typically in degrees.
         quadrantsegments: The number of points a quadrant needs to be approximated with
@@ -861,8 +861,8 @@ def clip_by_geometry(
     the fid will be preserved. In other cases this will typically not be the case.
 
     Args:
-        input_path: The input file
-        output_path: The file to write the result to
+        input_path: The input file.
+        output_path: The file to write the result to.
         clip_geometry: The bounds or WKT geometry to clip with.
         input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
@@ -916,8 +916,8 @@ def convexhull(
     the fid will be preserved. In other cases this will typically not be the case.
 
     Args:
-        input_path: The input file
-        output_path: The file to write the result to
+        input_path: The input file.
+        output_path: The file to write the result to.
         input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
         output_layer: Output layer name. If None, the ``output_path`` stem is used.
@@ -1000,8 +1000,8 @@ def delete_duplicate_geometries(
     the fid will be preserved. In other cases this will typically not be the case.
 
     Args:
-        input_path: The input file
-        output_path: The file to write the result to
+        input_path: The input file.
+        output_path: The file to write the result to.
         input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
         output_layer: Output layer name. If None, the ``output_path`` stem is used.
@@ -1137,8 +1137,8 @@ def dissolve(
     never crossed.
 
     Args:
-        input_path: The input file
-        output_path: The file to write the result to
+        input_path: The input file.
+        output_path: The file to write the result to.
         explodecollections: True to output only simple geometries. If False, this can
             result in huge geometries for large files, especially if no
             ``groupby_columns`` are specified.
@@ -1253,8 +1253,8 @@ def export_by_bounds(
     the fid will be preserved. In other cases this will typically not be the case.
 
     Args:
-        input_path: The input file
-        output_path: The file to write the result to
+        input_path: The input file.
+        output_path: The file to write the result to.
         bounds: The bounds to filter on.
         input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
@@ -1610,9 +1610,9 @@ def select(
     The result is written to the output file specified.
 
     Args:
-        input_path: The input file
-        output_path: The file to write the result to
-        sql_stmt: The SELECT SQL statement to execute
+        input_path: The input file.
+        output_path: The file to write the result to.
+        sql_stmt: The SELECT SQL statement to execute.
         sql_dialect: The SQL dialect to use. If None, the default SQL dialect of the
             underlying source is used. Defaults to "SQLITE".
         input_layer: Input layer name. If None, ``input_path`` should contain only one
@@ -1626,7 +1626,7 @@ def select(
         explodecollections: True to convert all multi-geometries to singular ones.
             Defaults to False.
         force_output_geometrytype: The output geometry type to force. Defaults to None,
-            and then the geometry type of the input is used
+            and then the geometry type of the input is used.
         gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
@@ -1778,8 +1778,8 @@ def simplify(
     the fid will be preserved. In other cases this will typically not be the case.
 
     Args:
-        input_path: The input file
-        output_path: The file to write the result to
+        input_path: The input file.
+        output_path: The file to write the result to.
         tolerance: Tolerance to use for the simplification. Depends on the ``algorithm``
             specified. In projected coordinate systems this tolerance will typically be
             in meter, in geodetic systems this is typically in degrees.
@@ -1922,7 +1922,7 @@ def clip(
     Args:
         input_path: The file to clip.
         clip_path: The file with the geometries to clip with.
-        output_path: The file to write the result to
+        output_path: The file to write the result to.
         input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
         input_columns: List of columns to retain. If None, all standard columns are
@@ -2309,9 +2309,9 @@ def export_by_location(
         - QGIS: extract by location
 
     Args:
-        input_to_select_from_path: The 1st input file
-        input_to_compare_with_path: The 2nd input file
-        output_path: The file to write the result to
+        input_to_select_from_path: The 1st input file.
+        input_to_compare_with_path: The 2nd input file.
+        output_path: The file to write the result to.
         spatial_relations_query: A query that specifies the spatial relations to match
             between the 2 layers. Defaults to "intersects is True".
         min_area_intersect: Minimum area of the intersection. Defaults to None.
@@ -2413,10 +2413,10 @@ def export_by_distance(
     any features in ``input_to_compare_with_path``.
 
     Args:
-        input_to_select_from_path: The 1st input file
-        input_to_compare_with_path: The 2nd input file
-        output_path: The file to write the result to
-        max_distance: Maximum distance
+        input_to_select_from_path: The 1st input file.
+        input_to_compare_with_path: The 2nd input file.
+        output_path: The file to write the result to.
+        max_distance: Maximum distance.
         input1_layer: 1st input layer name. If None, ``input_to_select_from_path``
             should contain only one layer. Defaults to None.
         input1_columns: List of columns to retain. If None, all standard columns are
@@ -2538,7 +2538,7 @@ def identity(
         input1_path: The 1st input file.
         input2_path: The 2nd input file. If None, the 1st input layer is used for both
             inputs but interactions between the same rows in this layer will be ignored.
-        output_path: The file to write the result to
+        output_path: The file to write the result to.
         input1_layer: 1st input layer name. If None, ``input1_path`` should contain only
             one layer. Defaults to None.
         input1_columns: List of columns to retain. If None, all standard columns are
@@ -2788,11 +2788,11 @@ def intersection(
         - GeoPandas: overlay(how="intersection")
 
     Args:
-        input1_path: The 1st input file
+        input1_path: The 1st input file.
         input2_path: The 2nd input file. If None, the 1st input layer is used for both
             inputs but intersections between the same rows in this layer will be omitted
             from the result.
-        output_path: The file to write the result to
+        output_path: The file to write the result to.
         input1_layer: 1st input layer name. If None, ``input1_path`` should contain only
             one layer. Defaults to None.
         input1_columns: List of columns to retain. If None, all standard columns are
@@ -2919,9 +2919,9 @@ def join(
     .. versionadded:: 0.11.0
 
     Args:
-        input1_path: The 1st input file
-        input2_path: The 2nd input file
-        output_path: The file to write the result to
+        input1_path: The 1st input file.
+        input2_path: The 2nd input file.
+        output_path: The file to write the result to.
         input1_on: Column(s) in the 1st input layer to join on.
         input2_on: Column(s) in the 2nd input layer to join on.
         join_type: Type of join: "INNER" or "LEFT". Defaults to "INNER".
@@ -3044,9 +3044,9 @@ def join_by_location(
         - QGIS: join attributes by location
 
     Args:
-        input1_path: The 1st input file
-        input2_path: The 2nd input file
-        output_path: The file to write the result to
+        input1_path: The 1st input file.
+        input2_path: The 2nd input file.
+        output_path: The file to write the result to.
         spatial_relations_query: A query that specifies the spatial relations to match
             between the 2 layers. Defaults to "intersects is True".
         discard_nonmatching: True to only keep rows that match with the
@@ -3169,7 +3169,7 @@ def join_nearest(  # noqa: PLR0917
     Args:
         input1_path: The input file to join to nb_nearest features.
         input2_path: The file where nb_nearest features are looked for.
-        output_path: The file to write the result to
+        output_path: The file to write the result to.
         nb_nearest: The number of nearest features from input 2 to join to input1.
         distance: Maximum distance to search for the nearest items. If ``expand`` is
             True, this is the initial search distance, which will be gradually expanded
@@ -3531,7 +3531,7 @@ def symmetric_difference(
         input1_path: The 1st input file.
         input2_path: The 2nd input file. If None, the 1st input layer is used for both
           inputs but interactions between the same rows in this layer will be ignored.
-        output_path: The file to write the result to
+        output_path: The file to write the result to.
         input1_layer: 1st input layer name. If None, ``input1_path`` should contain only
             one layer. Defaults to None.
         input1_columns: List of columns to retain. If None, all standard columns are
@@ -3693,7 +3693,7 @@ def union(
         input1_path: The 1st input file.
         input2_path: The 2nd input file. If None, the 1st input layer is used for both
             inputs but interactions between the same rows in this layer will be ignored.
-        output_path: The file to write the result to
+        output_path: The file to write the result to.
         input1_layer: 1st input layer name. If None, ``input1_path`` should contain only
             one layer. Defaults to None.
         input1_columns: List of columns to retain. If None, all standard columns are
@@ -3844,7 +3844,7 @@ def union_full_self(
 
     Args:
         input_path: The input file.
-        output_path: The file to write the result to
+        output_path: The file to write the result to.
         intersections_as: Determines the way intersecting features in the input layer
             are treated in the output. Possible
             options are:

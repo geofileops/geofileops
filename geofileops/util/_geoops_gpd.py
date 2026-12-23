@@ -125,7 +125,7 @@ def _determine_nb_batches(
     """Determines recommended parallelization params.
 
     Args:
-        nb_rows_total: The total number of rows that will be processed
+        nb_rows_total: The total number of rows that will be processed.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
@@ -138,7 +138,7 @@ def _determine_nb_batches(
             to None.
 
     Returns:
-        Tuple of (nb_parallel, nb_batches)
+        Tuple of (nb_parallel, nb_batches).
     """
     # If 0 or 1 rows to process, one batch
     if nb_rows_total <= 1:
@@ -737,8 +737,8 @@ def _apply_geooperation_to_layer(
             input for the lambda function. If false, the row is the input.
 
     Args:
-        input_path: The input file
-        output_path: The file to write the result to
+        input_path: The input file.
+        output_path: The file to write the result to.
         operation: The geo operation to apply.
         operation_params: The parameters for the geo operation. Defaults to None.
         input_layer: Input layer name. If None, ``input_path`` should contain only one

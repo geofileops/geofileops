@@ -175,7 +175,7 @@ def set_precision(
     occur if input geometries are not.
 
     Args:
-        geometry: Geometry or array_like
+        geometry: Geometry or array_like.
         grid_size: Precision grid size. If 0, will use double precision (will not modify
             geometry if precision grid size was not previously set). If this value is
             more precise than input geometry, the input geometry will not be modified.
@@ -274,8 +274,8 @@ def subdivide(
     Check out commits in https://github.com/geofileops/geofileops/pull/433
 
     Args:
-        geom: The geometry to subdivide
-        num_coords_max: The maximum number of coordinates per geometry
+        geom: The geometry to subdivide.
+        num_coords_max: The maximum number of coordinates per geometry.
 
     Returns:
         The subdivided geometry as a GeometryCollection or None if the input was None.
@@ -330,11 +330,11 @@ def subdivide_vectorized(
     """Subdivide the input geometries into smaller parts.
 
     Args:
-        geom: The geometries to subdivide
-        num_coords_max: Maximum number of coordinates per geometry
+        geom: The geometries to subdivide.
+        num_coords_max: Maximum number of coordinates per geometry.
 
     Returns:
-        The subdivided geometries as GeometryCollections
+        The subdivided geometries as GeometryCollections.
     """
     if geom is None:
         return None

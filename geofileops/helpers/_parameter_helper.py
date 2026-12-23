@@ -112,17 +112,17 @@ def validate_params_single_layer(
     """Validate the input parameters, return the layer names.
 
     Args:
-        input_path: Path to the input file
-        output_path: Path to the output file
-        input_layer: The layer name or the LayerInfo of the input file
-        output_layer: The layer name of the output file
+        input_path: Path to the input file.
+        output_path: Path to the output file.
+        input_layer: The layer name or the LayerInfo of the input file.
+        output_layer: The layer name of the output file.
         operation_name: The operation name, used to get clearer errors.
 
     Raises:
         ValueError: When an invalid parameter was passed.
 
     Returns:
-        A tuple with the layers: input_layer, output_layer
+        A tuple with the layers: input_layer, output_layer.
     """
     if output_path == input_path:
         raise ValueError(f"{operation_name}: output_path must not equal input_path")
@@ -154,19 +154,19 @@ def validate_params_two_layers(
     """Validate the input parameters, return the layer names.
 
     Args:
-        input1_path: Path to the 1st input file
-        input2_path: Path to the 2nd input file
-        output_path: Path to the output file
-        input1_layer: The layer name or the LayerInfo of the 1st input file
-        input2_layer: The layer name or the LayerInfo of the 2nd input file
-        output_layer: The layer name of the output file
+        input1_path: Path to the 1st input file.
+        input2_path: Path to the 2nd input file.
+        output_path: Path to the output file.
+        input1_layer: The layer name or the LayerInfo of the 1st input file.
+        input2_layer: The layer name or the LayerInfo of the 2nd input file.
+        output_layer: The layer name of the output file.
         operation_name: The operation name, used to get clearer errors.
 
     Raises:
         ValueError: When an invalid parameter was passed.
 
     Returns:
-        A tuple with the layers: input1_layer, input2_layer, output_layer
+        A tuple with the layers: input1_layer, input2_layer, output_layer.
     """
     if output_path in (input1_path, input2_path):
         raise ValueError(

@@ -557,14 +557,14 @@ def _single_layer_vector_operation(
     """Execute a SQL query template on the input layer.
 
     Args:
-        input_path: The input file
-        output_path: The file to write the result to
+        input_path: The input file.
+        output_path: The file to write the result to.
         sql_template: The SQL template to execute on the input layer. Placeholders like
             {input_layer}, {geometrycolumn} and {batch_filter} are filled in.
         geom_selected: True if a geometry column is selected in the sql_template. False
             if no geometry column is selected. None if it is unclear.
         operation_name: The operation name, used to get clearer errors.
-        input_layer: The layer name or the LayerInfo of the input file
+        input_layer: The layer name or the LayerInfo of the input file.
         output_layer: The layer name of the output file. If None, the output_path stem
             is used.
         columns: List of columns to retain. If None, all standard columns are retained.
@@ -2385,7 +2385,7 @@ def _prepare_filter_by_location_params(
             Defaults to "sub_filter".
         avoid_disjoint: Avoid that the query evaluates disjoint features to True. If it
             does, "intersects is True" is added to the input query.
-        subdivided: When true the (compare) layer was subdivided. Defaults to False
+        subdivided: When true the (compare) layer was subdivided. Defaults to False.
         optimize_simple_queries: True to optimize simple spatial queries to use
             dedicated spatialite functions.
 
@@ -3352,8 +3352,8 @@ def _two_layer_vector_operation(
     """Executes an operation that needs 2 input files.
 
     Args:
-        input1_path: The file to export features from
-        input2_path: The file to check intersections with
+        input1_path: The file to export features from.
+        input2_path: The file to check intersections with.
         output_path: Output file input1_layer (str, optional): input layer name.
                 Optional if the file only contains one layer. Defaults to None.
         operation_name: Name of the operation to be used in logging.
@@ -4051,12 +4051,12 @@ def _get_reduceprecision_ext(
     this snippet.
 
     Args:
-        table_alias: The table alias to use in the SQL snippet
-        gridsize: The gridsize to use
+        table_alias: The table alias to use in the SQL snippet.
+        gridsize: The gridsize to use.
         geometry_column: The geometry column to use.
 
     Returns:
-        The SQL snippet to reduce the precision of a geometry column
+        The SQL snippet to reduce the precision of a geometry column.
     """
     # Prepare `table_alias` for use in sql snippet
     if table_alias is None:
@@ -4096,7 +4096,7 @@ def _get_sliver_where(
     output.
 
     Args:
-        table_alias: The table alias to use in the SQL snippet
+        table_alias: The table alias to use in the SQL snippet.
         geometry_column: The geometry column to use.
         sliver_tolerance: The sliver tolerance to use. If the tolerance is negative,
             abs(tolerance) is actually used but the where clause is inverted so only
@@ -4105,7 +4105,7 @@ def _get_sliver_where(
             the sliver detection. Defaults to True.
 
     Raises:
-        ValueError: If sliver_tolerance is 0.0
+        ValueError: If sliver_tolerance is 0.0.
 
     Returns:
         The SQL where clause to be used to filter away sliver geometries.
@@ -4234,15 +4234,15 @@ def _convert_to_spatialite_based(
     both GPKG, or both SQLite.
 
     Args:
-        input1_path: Path to the 1st input
-        input1_layer: The layer info of the 1st input file
-        tmp_dir: The temporary directory to use
-        unzip_gpkg: If True, zipped gpkg files will be unzipped
-        input2_path: Path to the 2nd input file
-        input2_layer: The layer info of the 2nd input file
+        input1_path: Path to the 1st input.
+        input1_layer: The layer info of the 1st input file.
+        tmp_dir: The temporary directory to use.
+        unzip_gpkg: If True, zipped gpkg files will be unzipped.
+        input2_path: Path to the 2nd input file.
+        input2_layer: The layer info of the 2nd input file.
 
     Returns:
-        The input1_path, input1_layer, input2_path, input2_layer
+        The input1_path, input1_layer, input2_path, input2_layer.
     """
     # If input1 and/or input2 are a zipped gpkg, unzip.
     if unzip_gpkg:
@@ -4334,9 +4334,9 @@ def _finalize_output(
     """Finalize the output file: create spatial index, zip, move to final location.
 
     Args:
-        output_tmp_path: Path to the temporary output file
-        output_path: Path to the final output file
-        output_layer: The layer name of the output file
+        output_tmp_path: Path to the temporary output file.
+        output_path: Path to the final output file.
+        output_layer: The layer name of the output file.
         output_with_spatial_index: If True, create spatial index. If None, the default
             for the output file type will be used.
     """
@@ -4555,19 +4555,19 @@ def _determine_nb_batches(
     """Determine an optimal number of batches and parallel workers.
 
     Args:
-        nb_rows_input_layer: Number of input rows
+        nb_rows_input_layer: Number of input rows.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`.
-        batchsize: Recommended number of rows per batch
+        batchsize: Recommended number of rows per batch.
         is_twolayer_operation: True if optimization for a two layer operation, False if
             it involves a single layer operation.
         cpu_count: The number of CPU's available. If None, this is determined
             automatically if needed.
 
     Returns:
-        Tuple of (nb_parallel, nb_batches)
+        Tuple of (nb_parallel, nb_batches).
     """
     # If no or 1 input rows or if 1 parallel worker is asked
     # Remark: especially for 'select' operation, if nb_parallel is 1 nb_batches should

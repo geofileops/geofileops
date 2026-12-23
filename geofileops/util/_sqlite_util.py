@@ -31,7 +31,7 @@ class EmptyResultError(Exception):
     """Exception raised when the SQL statement disn't return any rows.
 
     Attributes:
-        message: Exception message
+        message: Exception message.
     """
 
     def __init__(self, message: str) -> None:
@@ -1409,7 +1409,7 @@ def load_spatialite(conn: sqlite3.Connection, enable_gpkg_mode: bool) -> None:
     """Load mod_spatialite for an existing sqlite connection.
 
     Args:
-        conn: Sqlite connection
+        conn: Sqlite connection.
         enable_gpkg_mode: True if the database is a GeoPackage and GeoPackage mode
             should be activated.
     """

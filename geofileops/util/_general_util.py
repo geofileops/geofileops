@@ -17,7 +17,7 @@ class MissingRuntimeDependencyError(RuntimeError):
     """Exception raised when a geofileops runtime dependency is missing.
 
     Attributes:
-        message: Exception message
+        message: Exception message.
     """
 
     def __init__(self, message: str) -> None:

@@ -125,7 +125,7 @@ def listlayers(
         Exception: An error occured opening or reading the file.
 
     Returns:
-        The list of layers
+        The list of layers.
 
     .. |GDAL_vsi| raw:: html
 
@@ -464,7 +464,7 @@ def get_only_layer(path: Union[str, "os.PathLike[Any]"]) -> str:
         ValueError: An invalid parameter value was passed.
 
     Returns:
-        The layer name
+        The layer name.
 
     .. |GDAL_vsi| raw:: html
 
@@ -1524,7 +1524,7 @@ def update_column(
 
     Args:
         path: Path to the geofile.
-        name: Name for the new column
+        name: Name for the new column.
         expression: SQL expression to use to update the column value. It should be in
             SQLite syntax and |spatialite_reference_link| functions can be used.
             Defaults to None.
@@ -2194,8 +2194,8 @@ def read_file_sql(
     """DEPRECATED: Reads a file using an SQL statement.
 
     Args:
-        path: Path to the file to read from
-        sql_stmt: SQL statement to use
+        path: Path to the file to read from.
+        sql_stmt: SQL statement to use.
         sql_dialect: SQL dialect used. Defaults to 'SQLITE'.
         layer: The layer to read. If no layer is specified, reads the only layer in the
             file or throws an Exception.
@@ -2754,7 +2754,7 @@ def cmp(
         path2: Path to the second file. |GDAL_vsi| paths are not supported.
 
     Returns:
-        True if the files are identical
+        True if the files are identical.
 
     .. |GDAL_vsi| raw:: html
 
@@ -2849,8 +2849,8 @@ def move(
     it fails, behaviour depends on the value of `on_keep_permissions_error`.
 
     Args:
-        src: The file to move
-        dst: The location to move the file(s) to
+        src: The file to move.
+        dst: The location to move the file(s) to.
         on_keep_permissions_error: What to do if keeping permissions fails.
             Options are:
 
@@ -2919,7 +2919,7 @@ def remove(path: Union[str, "os.PathLike[Any]"], missing_ok: bool = False) -> No
     If .lock files are present, they are removed as well.
 
     Args:
-        path: The file to remove
+        path: The file to remove.
         missing_ok: True not to give an error if the file to be removed doesn't exist.
             Defaults to False.
     """
@@ -3521,9 +3521,9 @@ def _determine_access_mode(
     with the `write_mode` and `force` parameters.
 
     Args:
-        dst: The destination file
-        dst_layer: The destination layer name
-        write_mode: The write mode
+        dst: The destination file.
+        dst_layer: The destination layer name.
+        write_mode: The write mode.
         force: True to force (re)creation of the file/layer.
 
     Returns:
