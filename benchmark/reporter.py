@@ -218,7 +218,7 @@ def save_chart(
         output_path: The path to write the chart to.
         yscale: Y scale to use.
         y_value_formatter: A formatter for the y axes and labels. Examples:
-    
+
               - {0:.2%} for a percentage.
               - {0:.2f} for a float with two decimals.
             Defaults to None.

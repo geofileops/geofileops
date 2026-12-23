@@ -3852,7 +3852,7 @@ def _two_layer_vector_operation(
                     gfo.move(tmp_partial_output_path, tmp_output_path)
 
                     if tmp_output_path.suffix.lower() == ".gpkg":
-                        # If the output file is a geopackage, make sure
+                        # If the output file is a GeoPackage, make sure
                         # gpkg_ogr_contents exists
                         _sqlite_util.add_gpkg_ogr_contents(
                             database=tmp_output_path,

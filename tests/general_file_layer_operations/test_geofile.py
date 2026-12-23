@@ -1911,7 +1911,7 @@ def test_listlayers_one_layer(suffix, only_spatial_layers, expected):
 
 
 def test_listlayers_two_layers():
-    """Test listlayers on geopackage with 2 layers."""
+    """Test listlayers on GeoPackage with 2 layers."""
     src = test_helper.get_testfile("polygon-twolayers")
     layers = gfo.listlayers(str(src))
     assert "parcels" in layers
@@ -2773,11 +2773,11 @@ def test_to_file_append_different_columns(tmp_path, engine_setter):
 
 
 def test_to_file_attribute_table_gpkg(tmp_path, engine_setter):  # noqa: ARG001
-    """Test writing a DataFrame without geometry to a geopackage."""
+    """Test writing a DataFrame without geometry to a GeoPackage."""
     # Prepare test data
     test_path = test_helper.get_testfile("polygon-parcel", dst_dir=tmp_path)
 
-    # Test writing a DataFrame to geopackage
+    # Test writing a DataFrame to GeoPackage
     test_gdf = gfo.read_file(test_path)
     test_df = test_gdf.drop(columns="geometry")
     assert isinstance(test_df, pd.DataFrame)
@@ -3240,7 +3240,7 @@ def test_remove(tmp_path, suffix):
 
 
 @pytest.mark.parametrize("suffix", SUFFIXES_GEOOPS)
-@pytest.mark.skipif(not GDAL_GTE_311, reason="sozip requires gdal>=3.11")
+@pytest.mark.skipif(not GDAL_GTE_311, reason="sozip requires GDAL>=3.11")
 def test_zip_geofile(tmp_path, suffix):
     input_path = test_helper.get_testfile("polygon-parcel", suffix=suffix)
 

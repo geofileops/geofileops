@@ -3418,7 +3418,7 @@ def zip_geofile(
         output_path: The output zip file.
     """
     if not GDAL_GTE_311:
-        raise RuntimeError("sozip requires gdal>=3.11")
+        raise RuntimeError("sozip requires GDAL>=3.11")
 
     # For some file types, extra files need to be included
     input_info = _geofileinfo.get_geofileinfo(input_path)

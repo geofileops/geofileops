@@ -412,7 +412,7 @@ def dissolve(  # noqa: D417
             # If there is a result...
             if output_tmp_path.exists():
                 # If aggregation columns are specified, copy them to the temp output
-                # geopackage for easy joining later
+                # GeoPackage for easy joining later
                 if agg_columns is not None:
                     _copy_aggregation_attributes(
                         input_path=input_path,

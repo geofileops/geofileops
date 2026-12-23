@@ -98,6 +98,6 @@ def test_nested_collections(ogr_type):
         assert test_gdf.geometry[0].wkt == collection.wkt
     elif ogr_type == "WKB":
         # Due to a worse bug in SpatiaLite the wkb version is parsed to a POINT.
-        pytest.xfail("Spatialite: Multi-geom in WKB GeometryCollection becomes Point")
+        pytest.xfail("SpatiaLite: Multi-geom in WKB GeometryCollection becomes Point")
         assert test_gdf.geometry[0].wkt == "GEOMETRYCOLLECTION (POINT (0 0))"
         assert test_gdf.geometry[0].wkt == collection.wkt

@@ -101,7 +101,7 @@ def add_gpkg_ogr_contents(
     layer: str | None,
     force_update: bool = False,
 ) -> None:
-    """Add a layer to the gpkg_ogr_contents table in a geopackage.
+    """Add a layer to the gpkg_ogr_contents table in a GeoPackage.
 
     If the table doesn't exist yet, it will be created.
 
@@ -205,7 +205,7 @@ def connect(
 ) -> sqlite3.Connection:
     """Connect to an existing SpatiaLite database file.
 
-    SpatiaLite is loaded by default, and if the file is a geopackage, geopackage mode
+    SpatiaLite is loaded by default, and if the file is a GeoPackage, GeoPackage mode
     is enabled.
 
     Args:
@@ -331,7 +331,7 @@ def create_new_spatialdb(
     conn = sqlite3.connect(path)
     sql = None
     try:
-        # Load SpatiaLite extension. Enabling geopackage mode is only possible after the
+        # Load SpatiaLite extension. Enabling GeoPackage mode is only possible after the
         # typical GPKG metadata tables are created.
         load_spatialite(conn, enable_gpkg_mode=False)
 
@@ -379,7 +379,7 @@ def create_new_spatialdb(
             sql = "PRAGMA user_version=10400;"
             conn.execute(sql)
 
-            # Now we can enable geopackage mode
+            # Now we can enable GeoPackage mode
             sql = "SELECT EnableGpkgMode();"
             conn.execute(sql)
 
@@ -1055,7 +1055,7 @@ def get_gpkg_content(
     table_name: str,
     db_name: str = "main",
 ) -> dict[str, Any]:
-    """Get the content info of a specific table of a geopackage.
+    """Get the content info of a specific table of a GeoPackage.
 
     This function retrieves the following metadata from the `gpkg_contents` table for
     the specified table:
@@ -1075,7 +1075,7 @@ def get_gpkg_content(
         - srs_id: Spatial Reference System Identifier.
 
     Args:
-        database: File path or connection to the geopackage. If a connection is passed,
+        database: File path or connection to the GeoPackage. If a connection is passed,
             it is not closed by this function.
         table_name: Name of the table to get the contents for.
         db_name: Name of the database to use in case of an attached database. Defaults
@@ -1123,15 +1123,15 @@ def get_gpkg_contents(
     database: Union[Path, "os.PathLike[Any]", sqlite3.Connection],
     database_name: str = "main",
 ) -> dict[str, dict]:
-    """Get the contents of the gpkg_contents table of a geopackage.
+    """Get the contents of the gpkg_contents table of a GeoPackage.
 
     Args:
-        database: File path or connection to the geopackage.
+        database: File path or connection to the GeoPackage.
         database_name: Name of the database to use in case of an attached database.
             Defaults to "main".
 
     Returns:
-        The contents of the geopackage.
+        The contents of the GeoPackage.
 
     """
     if isinstance(database, sqlite3.Connection):
@@ -1170,7 +1170,7 @@ def get_gpkg_geometry_column_info(
     table_name: str,
     db_name: str = "main",
 ) -> dict[str, Any]:
-    """Get information about the geometry column of a specific table in a geopackage.
+    """Get information about the geometry column of a specific table in a GeoPackage.
 
     This function retrieves the following metadata from the `gpkg_geometry_columns`
     table for the specified table:
@@ -1181,7 +1181,7 @@ def get_gpkg_geometry_column_info(
         - m: Whether the geometry has M (measure) values.
 
     Args:
-        database: File path or connection to the geopackage.
+        database: File path or connection to the GeoPackage.
         table_name: Name of the table to get the geometry columns for.
         db_name: Name of the database to use in case of an attached database. Defaults
             to "main".
@@ -1221,13 +1221,13 @@ def get_gpkg_geometry_column_info(
 
 
 def get_gpkg_ogr_contents(path: Path) -> dict[str, dict]:
-    """Get the contents of the gpkg_ogr_contents table of a geopackage.
+    """Get the contents of the gpkg_ogr_contents table of a GeoPackage.
 
     Args:
-        path: File path to the geopackage.
+        path: File path to the GeoPackage.
 
     Returns:
-        The contents of the geopackage.
+        The contents of the GeoPackage.
     """
     # Connect to database file, we don't need SpatiaLite here
     conn = sqlite3.connect(path)
@@ -1280,10 +1280,10 @@ def get_gpkg_total_bounds(
     geometry_column: str | None = None,
     db_name: str = "main",
 ) -> tuple[float, float, float, float] | None:
-    """Get the total bounds of all layers in the geopackage.
+    """Get the total bounds of all layers in the GeoPackage.
 
     Args:
-        database: File path to the geopackage.
+        database: File path to the GeoPackage.
         table_name: The table to get the total bounds of.
         geometry_column: Name of the geometry column. Defaults to "geom".
         db_name: Name of the database to use in case of an attached database. Defaults

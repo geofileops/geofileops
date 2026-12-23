@@ -108,7 +108,7 @@ class GeofileType(enum.Enum):
                 driver = geofiletype_info.ogrdriver
                 if driver is not None and driver == ogrdriver:
                     return GeofileType[geofiletype]
-            raise ValueError(f"Unknown ogr driver {ogrdriver}")
+            raise ValueError(f"Unknown OGR driver {ogrdriver}")
 
         if value is None:
             return None
