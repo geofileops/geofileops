@@ -161,7 +161,7 @@ def _listlayers(datasource: gdal.Dataset, only_spatial_layers: bool) -> list[str
     responsibility of the calling function!
 
     Args:
-        datasource: The gdal DataSet to get the layers from.
+        datasource: The GDAL DataSet to get the layers from.
         only_spatial_layers: True to only list spatial layers.
 
     Returns:
@@ -182,7 +182,7 @@ class ColumnInfo:
 
     Attributes:
         name: The name of the column.
-        gdal_type: The type of the column according to gdal.
+        gdal_type: The type of the column according to GDAL.
         width: The width of the column, if specified.
     """
 
@@ -197,7 +197,7 @@ class ColumnInfo:
 
         Args:
             name: The column name.
-            gdal_type: The gdal type of the column.
+            gdal_type: The GDAL type of the column.
             width: The width of the column, if applicable.
             precision: The precision of the column, if applicable.
         """
@@ -328,7 +328,7 @@ def get_layerinfo(
             only one layer in the geofile.
         raise_on_nogeom: True to raise if the layer doesn't have a geometry column. If
             False, the returned LayerInfo.geometrycolumn will be None. Defaults to True.
-        datasource: The already opened gdal dataset found on `path`. This can be used to
+        datasource: The already opened GDAL dataset found on `path`. This can be used to
             avoid opening and closing the file many times. If specified, the datasource
             will not be closed! Defaults to None.
 
@@ -489,7 +489,7 @@ def get_only_layer(path: Union[str, "os.PathLike[Any]"]) -> str:
 
 
 def _get_layer(datasource: gdal.Dataset, layer: str | LayerInfo | None) -> ogr.Layer:
-    """Get the gdal layer specified in the datasource.
+    """Get the GDAL layer specified in the datasource.
 
     If layer is None and there is only one layer in the datasource, this layer is
     returned. If there are multiple layers, an exception is thrown.
@@ -498,7 +498,7 @@ def _get_layer(datasource: gdal.Dataset, layer: str | LayerInfo | None) -> ogr.L
     responsibility of the calling function!
 
     Args:
-        datasource: The gdal DataSet to get the only layer from.
+        datasource: The GDAL DataSet to get the only layer from.
         layer: The layer to get. If not specified, and there is only one layer in the
             file, this layer is used. Otherwise exception.
 
@@ -521,13 +521,13 @@ def _get_layer(datasource: gdal.Dataset, layer: str | LayerInfo | None) -> ogr.L
 
 
 def _get_only_layer(datasource: gdal.Dataset) -> ogr.Layer:
-    """Get the gdal layer for datasource that only contains one layer.
+    """Get the GDAL layer for datasource that only contains one layer.
 
     Remark: the datasource won't be opened nor closed in this function, this is the
     responsibility of the calling function!
 
     Args:
-        datasource: The gdal DataSet to get the only layer from.
+        datasource: The GDAL DataSet to get the only layer from.
 
     Raises:
         ValueError: If no or > 1 layers are found in the datasource.
@@ -713,7 +713,7 @@ def has_spatial_index(
         layer: The layer. Defaults to None.
         no_geom_ok: If True and the file doesn't have a geometry column, don't throw an
             error. Defaults to False.
-        datasource: The already opened gdal dataset found on `path`. This can be used to
+        datasource: The already opened GDAL dataset found on `path`. This can be used to
             avoid opening and closing the file many times. If specified, the datasource
             will not be closed! Defaults to None.
 
@@ -786,7 +786,7 @@ def remove_spatial_index(
         path: The file path.
         layer: The layer. If not specified, and there is only one layer in the file,
             this layer is used. Otherwise exception.
-        datasource: The already opened gdal dataset (in update mode!) found on `path`.
+        datasource: The already opened GDAL dataset (in update mode!) found on `path`.
             This can be used to avoid opening and closing the file many times. If
             specified, the datasource will not be closed! Defaults to None.
 
@@ -2269,7 +2269,7 @@ def to_file(
             MultiIndex, or has a non-integer data type. If False, no index is written.
             Defaults to None.
         create_spatial_index: True to force creation of spatial index, False to avoid
-            creation. None leads to the default behaviour of gdal. Defaults to None.
+            creation. None leads to the default behaviour of GDAL. Defaults to None.
         **kwargs: All additional parameters will be passed on to the io-engine used
             ("pyogrio" or "fiona").
 
@@ -3206,18 +3206,18 @@ def copy_layer(
             to convert all geometries to multigeometries or CONVERT_TO_LINEAR to convert
             CURVE geometries to linear. Defaults to None.
         create_spatial_index: True to create a spatial index on the destination
-            file/layer. If None, the default behaviour by gdal for that file type is
+            file/layer. If None, the default behaviour by GDAL for that file type is
             respected. If the LAYER_CREATION.SPATIAL_INDEX parameter is specified in
             options, create_spatial_index is ignored. Defaults to None.
         transaction_size: Transaction size. Defaults to 50000.
         preserve_fid: True to make an extra effort to preserve fid's of the source layer
             to the destination layer. False not to do any effort. None to use the
-            default behaviour of gdal, that already preserves in some cases. Some file
+            default behaviour of GDAL, that already preserves in some cases. Some file
             formats don't explicitly store the fid (e.g. shapefile), so they will never
             be able to preserve fids. Defaults to None.
         dst_dimensions: Force the dimensions of the destination layer to the value
             specified. Valid values: "XY", "XYZ", "XYM" or "XYZM". Defaults to None.
-        options: Options to pass to gdal. Defaults to None.
+        options: Options to pass to GDAL. Defaults to None.
         append: True to append to the destination layer if it already exists. Defaults
             to False.
 
@@ -3624,13 +3624,13 @@ def _vsi_exists(path: Union[str, "os.PathLike[Any]"]) -> bool:
 def _launder_column_names(columns: Iterable) -> list[tuple[str, str]]:
     """Launders the column names passed to comply with shapefile restrictions.
 
-    Rationale: normally gdal launders them if needed, but when you append
+    Rationale: normally GDAL launders them if needed, but when you append
     multiple files to a shapefile with columns that need to be laundered
     they are not matched and so are appended with NULL values for these
     columns. Normally the -relaxedFieldNameMatch parameter in ogr2ogr
     should fix this, but it seems that this isn't supported for shapefiles.
 
-    Laundering is based on this text from the gdal shapefile driver
+    Laundering is based on this text from the GDAL shapefile driver
     documentation:
 
     Shapefile feature attributes are stored in an associated .dbf file, and

@@ -2731,7 +2731,7 @@ def test_to_file_append(tmp_path, suffix, engine_setter):  # noqa: ARG001
 
 @pytest.mark.parametrize("suffix", SUFFIXES_FILEOPS)
 def test_to_file_copy_append(suffix, engine_setter):
-    """Test appending to a file after copying the file first using gdal.VectorTranslate.
+    """Test appending to a file after copying it first using `gdal.VectorTranslate`.
 
     First, a file is created by using `copy_file` to a new file, then the same file is
     appended to by using `to_file` with the `append=True` parameter.

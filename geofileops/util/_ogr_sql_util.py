@@ -1,4 +1,4 @@
-"""Module with utilities to format SQL statements meant for use with ogr."""
+"""Module with utilities to format SQL statements meant for use with OGR."""
 
 import copy
 from collections.abc import Iterable
@@ -7,7 +7,7 @@ from collections.abc import Iterable
 class ColumnFormatter:
     """Format strings with the columns for use in SQL statements.
 
-    There are some specific hacks that are related to specific behaviours of ogr, mainly
+    There are some specific hacks that are related to specific behaviours of OGR, mainly
     regarding the handling of the special "fid" column.
     """
 
@@ -31,7 +31,7 @@ class ColumnFormatter:
                 column_alias_prefix is "", eg. to "fid_1".
             columns_in_layer: The column names of the columns available in the layer
                 that is being read from.
-            fid_column: FID column name as reported by the gdal GetFIDColumn() function.
+            fid_column: FID column name as reported by the GDAL GetFIDColumn() function.
                 For file types that don't store the fid this is "".
             table_alias: Table alias to be used. Defaults to "": no table alias.
             column_alias_prefix: Prefix to use for column aliases. Defaults to "": no
@@ -85,16 +85,16 @@ class ColumnFormatter:
         """Fix the fid columns.
 
         Useful if the "fid" special column needs some extra treatment:
-            - if the fid_column name as reported by gdal is "", this means that the file
+            - if the fid_column name as reported by GDAL is "", this means that the file
               format doesn't actually save the fid (eg. shapefile) but uses a row number
               in the file. When using SQL in sql_dialect "SQLITE", "rowid" is the
               equivalent.
-            - if the fid_column name as reported by gdal is "fid", ogr will treat the
+            - if the fid_column name as reported by GDAL is "fid", OGR will treat the
               selected column as "fid" in the destination file as well, even if an alias
-              is specified. To stop ogr from doing this, putting a CAST(... AS INT)
-              around it prevents ogr from recognizing it.
+              is specified. To stop OGR from doing this, putting a CAST(... AS INT)
+              around it prevents OGR from recognizing it.
               Remark: the ogr2ogr -unsetFid switch didn't help.
-            - if the fid_column name as reported by gdal is some other string, "fid"
+            - if the fid_column name as reported by GDAL is some other string, "fid"
               just needs to be replaced by the fid_column value.
         """
         columns = list(columns)

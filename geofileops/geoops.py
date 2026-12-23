@@ -2024,7 +2024,7 @@ def concat(
         explodecollections: True to explode geometry collections into separate features.
             Defaults to False.
         create_spatial_index: True to create a spatial index on the output file/layer.
-            If None, the default behaviour by gdal for that file type is respected.
+            If None, the default behaviour by GDAL for that file type is respected.
             Defaults to None.
         force: True to overwrite the output file if it already exists.
     """

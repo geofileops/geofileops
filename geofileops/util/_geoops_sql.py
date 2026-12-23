@@ -3398,7 +3398,7 @@ def _two_layer_vector_operation(
             using the sql_stmt, which can be slow for slow queries.
         input1_subdivided_path: Subdivided version of input1.
         input2_subdivided_path: Subdivided version of input2.
-        use_ogr: If True, ogr is used to do the processing, In this case different input
+        use_ogr: If True, OGR is used to do the processing, In this case different input
             files (input1_path, input2_path) are NOT supported. If False, sqlite3 is
             used directly. Defaults to False.
         output_with_spatial_index: True to create output file with spatial index. None

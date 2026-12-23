@@ -141,7 +141,7 @@ class GeofileType(enum.Enum):
 
     @property
     def ogrdriver(self) -> str:
-        """Returns the ogr driver for this GeofileType."""
+        """Returns the OGR driver for this GeofileType."""
         return geofiletypes[self.name].ogrdriver
 
     @property
@@ -163,7 +163,7 @@ class GeofileInfo:
     """A data object containing meta-information about a geofile.
 
     Attributes:
-        driver: The relevant gdal driver for the file.
+        driver: The relevant GDAL driver for the file.
     """
 
     def __init__(self, path: Union[str, "os.PathLike[Any]"]) -> None:
@@ -226,7 +226,7 @@ class GeofileInfo:
 
 
 def get_driver(path: Union[str, "os.PathLike[Any]"]) -> str:
-    """Get the gdal driver name for the file specified.
+    """Get the GDAL driver name for the file specified.
 
     Args:
         path: The file path. |GDAL_vsi| paths are also supported.

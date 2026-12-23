@@ -1,4 +1,4 @@
-"""Module containing utilities regarding the usage of ogr/gdal functionalities."""
+"""Module containing utilities regarding the usage of OGR/GDAL functionalities."""
 
 import logging
 import os
@@ -29,7 +29,7 @@ logger = logging.getLogger(__name__)
 
 
 class GDALError(Exception):
-    """Error with extra gdal info."""
+    """Error with extra GDAL info."""
 
     def __init__(
         self,
@@ -64,7 +64,7 @@ class GDALError(Exception):
 
 
 def spatialite_version_info() -> dict[str, str]:
-    """Returns the versions of the spatialite module used in gdal.
+    """Returns the versions of the spatialite module used in GDAL.
 
     Versions returned: spatialite_version, geos_version.
 
@@ -914,7 +914,7 @@ def _validate_file(
 
 
 def _prepare_gdal_options(options: dict, split_by_option_type: bool = False) -> dict:
-    """Prepares the options so they are ready to pass on to gdal.
+    """Prepares the options so they are ready to pass on to GDAL.
 
         - Uppercase the option key
         - Check if the option types are one of the supported ones:
@@ -929,7 +929,7 @@ def _prepare_gdal_options(options: dict, split_by_option_type: bool = False) -> 
             - convert all values to str
 
     Args:
-        options: Options to pass to gdal.
+        options: Options to pass to GDAL.
         split_by_option_type: True to split the options in a seperate dict per option
             type. Defaults to False.
 
