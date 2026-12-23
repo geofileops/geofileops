@@ -1,6 +1,4 @@
-"""
-Tests for functionalities in ogr_util.
-"""
+"""Tests for functionalities in ogr_util."""
 
 import pytest
 import shapely.geometry as sh_geom

@@ -1,6 +1,4 @@
-"""
-Tests for functionalities in geofiletype.
-"""
+"""Tests for functionalities in geofiletype."""
 
 from pathlib import Path
 

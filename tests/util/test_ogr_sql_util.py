@@ -1,6 +1,4 @@
-"""
-Tests for functionalities in sql_util.
-"""
+"""Tests for functionalities in sql_util."""
 
 from collections.abc import Iterable
 
