@@ -1,6 +1,4 @@
-"""
-Tests for operations using only gdal.
-"""
+"""Tests for operations using only GDAL."""
 
 import sys
 

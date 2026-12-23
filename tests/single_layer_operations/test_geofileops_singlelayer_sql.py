@@ -1,6 +1,4 @@
-"""
-Tests for operations that are executed using a SQL statement on one layer.
-"""
+"""Tests for operations that are executed using a SQL statement on one layer."""
 
 import math
 
