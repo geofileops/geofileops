@@ -82,7 +82,7 @@ def test_columns_quoted(columns, exp_quoted):
             ["test2", "test3", "test1"],
             "table_alias1",
             "l1_",
-            "ogc_fid",  # Actual fid column named "ogc_fid", eg. sqlite
+            "ogc_fid",  # Actual fid column named "ogc_fid", eg. SQLite
             ',"ogc_fid", "test1"',
             ',table_alias1."ogc_fid", table_alias1."test1"',
             ',table_alias1."ogc_fid" "l1_fid", table_alias1."test1" "l1_test1"',

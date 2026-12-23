@@ -63,7 +63,7 @@ def buffer(
     batchsize: int = -1,
     force: bool = False,
 ) -> None:
-    # Init + prepare sql template for this operation
+    # Init + prepare SQL template for this operation
     # ----------------------------------------------
     operation = f"ST_Buffer({{geometrycolumn}}, {distance}, {quadrantsegments})"
 
@@ -129,7 +129,7 @@ def convexhull(
     batchsize: int = -1,
     force: bool = False,
 ) -> None:
-    # Init + prepare sql template for this operation
+    # Init + prepare SQL template for this operation
     sql_template = """
         SELECT ST_ConvexHull({geometrycolumn}) AS {geometrycolumn}
                 {columns_to_select_str}
@@ -196,7 +196,7 @@ def delete_duplicate_geometries(  # noqa: D417
     """
     operation_name = f"{operation_prefix}delete_duplicate_geometries"
 
-    # Prepare sql template for this operation
+    # Prepare SQL template for this operation
     if priority_column is None:
         priority_column = "rowid"
     priority_order = "ASC" if priority_ascending else "DESC"
@@ -264,7 +264,7 @@ def isvalid(
     batchsize: int = -1,
     force: bool = False,
 ) -> bool:
-    # Prepare sql template for this operation
+    # Prepare SQL template for this operation
     sql_template = """
         SELECT ST_IsValidDetail({geometrycolumn}) AS {geometrycolumn}
               ,ST_IsValid({geometrycolumn}) AS isvalid
@@ -306,7 +306,7 @@ def isvalid(
             # Empty result, so everything was valid: remove output file
             gfo.remove(output_path)
 
-    # If output is sqlite based, check if all data can be read
+    # If output is SQLite based, check if all data can be read
     logger = logging.getLogger("geofileops.isvalid")
     if validate_attribute_data:
         try:
@@ -361,7 +361,7 @@ def makevalid(
         force_output_geometrytype = GeometryType[force_output_geometrytype]
     assert force_output_geometrytype is not None
 
-    # Init + prepare sql template for this operation
+    # Init + prepare SQL template for this operation
     # ----------------------------------------------
     # Only apply makevalid if the geometry is truly invalid, this is faster.
     # GEOSMakeValid crashes with EMPTY input, so check this first.
@@ -495,7 +495,7 @@ def simplify(
     batchsize: int = -1,
     force: bool = False,
 ) -> None:
-    # Init + prepare sql template for this operation
+    # Init + prepare SQL template for this operation
     # ----------------------------------------------
     sql_template = f"""
         SELECT ST_SimplifyPreserveTopology({{geometrycolumn}}, {tolerance}
@@ -576,7 +576,7 @@ def _single_layer_vector_operation(
         keep_empty_geoms: True to keep rows with empty/null geometries in the output.
             Defaults to False.
         where_post: SQL filter to apply after all other processing. It should be in
-            sqlite syntax. Defaults to None.
+            SQLite syntax. Defaults to None.
         sql_dialect: The SQL dialect to use. Possible values are "SQLITE" and "OGRSQL".
             If None, the default dialect is used.
         preserve_fid: Whether to preserve the fid column if possible.
@@ -645,7 +645,7 @@ def _single_layer_vector_operation(
 
     # Calculate
     with _general_helper.create_gfo_tmp_dir(operation_name, tmp_basedir) as tmp_dir:
-        # If gridsize != 0.0 or if geom_selected is None we need an sqlite file to be
+        # If gridsize != 0.0 or if geom_selected is None we need an SQLite file to be
         # able to determine the columns later on.
         if gridsize != 0.0 or geom_selected is None or gpkg_needed:
             input_path, input_layer, _, _ = _convert_to_spatialite_based(
@@ -770,7 +770,7 @@ def _single_layer_vector_operation(
             where_post = None
 
         # When null geometries are being kept, we need to make sure the geom in the
-        # first row is not NULL because of a bug in gdal, so add ORDER BY as last step.
+        # first row is not NULL because of a bug in GDAL, so add ORDER BY as last step.
         #   -> https://github.com/geofileops/geofileops/issues/308
         if geom_selected and keep_empty_geoms:
             sql_template = f"""
@@ -1006,7 +1006,7 @@ def clip(
         if clip_subdivided_path is not None:
             clip_path = clip_subdivided_path
 
-        # Prepare sql template for this operation
+        # Prepare SQL template for this operation
         # Remarks:
         # - ST_intersection(geometry , NULL) gives NULL as result
         # - use "LIMIT -1 OFFSET 0" to avoid the subquery flattening. Flattening e.g.
@@ -1209,7 +1209,7 @@ def difference(  # noqa: D417
             input2_path = input2_subdivided_path
             input2_layer = gfo.get_layerinfo(input2_path, input2_layer.name)
 
-        # Prepare sql template for this operation
+        # Prepare SQL template for this operation
         # - WHERE geom IS NOT NULL to avoid rows with a NULL geom, they give issues in
         #   later operations
         # - use "LIMIT -1 OFFSET 0" to avoid the subquery flattening. Flattening e.g.
@@ -1230,7 +1230,7 @@ def difference(  # noqa: D417
         #   whether the subquery is finding a row (no match with spatial index) or if
         #   the difference results in an empty/NULL geometry.
         # - Old comment: tried to return EMPTY GEOMETRY from GFO_Difference_Collection,
-        #   but it didn't work to use spatialite's ST_IsEmpty(geom) = 0 to filter on
+        #   but it didn't work to use SpatiaLite's ST_IsEmpty(geom) = 0 to filter on
         #   this, probably because ST_GeomFromWKB doesn't seem to support empty
         #   polygons.
         input1_layer_rtree = "rtree_{input1_layer}_{input1_geometrycolumn}"
@@ -1589,7 +1589,7 @@ def export_by_location(
 
     start_time = datetime.now()
 
-    # Prepare sql template for this operation
+    # Prepare SQL template for this operation
     input2_layer_rtree = "rtree_{input2_layer}_{input2_geometrycolumn}"
 
     # Subdivide the 2nd layer if applicable to speed up further processing.
@@ -1772,7 +1772,7 @@ def export_by_distance(
     batchsize: int = -1,
     force: bool = False,
 ) -> None:
-    # Prepare sql template for this operation
+    # Prepare SQL template for this operation
     input1_layer_rtree = "rtree_{input1_layer}_{input1_geometrycolumn}"
     input2_layer_rtree = "rtree_{input2_layer}_{input2_geometrycolumn}"
     sql_template = f"""
@@ -1964,7 +1964,7 @@ def intersection(  # noqa: D417
                 else:
                     where_clause_self = "layer1_subdiv.fid_1 < layer2_subdiv.fid_1"
 
-        # Prepare sql template for this operation
+        # Prepare SQL template for this operation
         #
         # Remarks:
         # - ST_Intersects is fine, but ST_Touches slows down. Especially when the data
@@ -2016,7 +2016,7 @@ def intersection(  # noqa: D417
             # the different partial intersections.
 
             # Depending on which input layers were actually subdivided, we need to
-            # adjust the sql
+            # adjust the SQL
             if input1_subdivided_path is None:
                 # input1 layer was not subdivided, so use the original input1 layer
                 input1_subdiv_databasename = "{input1_databasename}"
@@ -2166,7 +2166,7 @@ def join(
     else:
         raise ValueError(f"Unsupported join_type '{join_type}'")
 
-    # Prepare sql template for this operation
+    # Prepare SQL template for this operation
     sql_template = f"""
         SELECT layer1.{{input1_geometrycolumn}} as geom
                 {{layer1_columns_prefix_alias_str}}
@@ -2230,7 +2230,7 @@ def join_by_location(
     operation_prefix: str = "",
     tmp_basedir: Path | None = None,
 ) -> None:
-    # Prepare sql template for this operation
+    # Prepare SQL template for this operation
     operation_name = f"{operation_prefix}join_by_location"
 
     # Prepare intersection area columns/filter
@@ -2268,9 +2268,9 @@ def join_by_location(
         query=spatial_relations_query, avoid_disjoint=True
     )
 
-    # Prepare sql template
+    # Prepare SQL template
     #
-    # Remark: use "LIMIT -1 OFFSET 0" to avoid that the sqlite query optimizer
+    # Remark: use "LIMIT -1 OFFSET 0" to avoid that the SQLite query optimizer
     #     "flattens" the subquery, as that makes checking the spatial
     #     relations (using ST_RelateMatch) very slow!
     input1_layer_rtree = "rtree_{input1_layer}_{input1_geometrycolumn}"
@@ -2387,7 +2387,7 @@ def _prepare_filter_by_location_params(
             does, "intersects is True" is added to the input query.
         subdivided: When true the (compare) layer was subdivided. Defaults to False.
         optimize_simple_queries: True to optimize simple spatial queries to use
-            dedicated spatialite functions.
+            dedicated SpatiaLite functions.
 
     Returns:
         Returns a tuple with the following values:
@@ -2639,7 +2639,7 @@ def join_nearest(
     expand_int = 1 if expand else False
 
     # Prepare input files
-    # To use knn index, the input layers need to be in sqlite file format
+    # To use knn index, the input layers need to be in SQLite file format
     # (not a .gpkg!), so prepare this
     with _general_helper.create_gfo_tmp_dir("join_nearest") as tmp_dir:
         if input1_path == input2_path and gfo.get_driver(input1_path) == "SQLite":
@@ -2649,7 +2649,7 @@ def join_nearest(
             input2_tmp_path = input2_path
             input2_tmp_layer = input2_layer
         else:
-            # Put input2 layer in sqlite gfo...
+            # Put input2 layer in SQLite gfo...
             input1_tmp_path = tmp_dir / "both_input_layers.sqlite"
             input1_tmp_layer = "input1_layer"
             gfo.copy_layer(
@@ -2660,7 +2660,7 @@ def join_nearest(
                 preserve_fid=True,
             )
 
-            # Add input2 layer to sqlite gfo...
+            # Add input2 layer to SQLite gfo...
             input2_tmp_path = input1_tmp_path
             input2_tmp_layer = "input2_layer"
             gfo.copy_layer(
@@ -3371,17 +3371,17 @@ def _two_layer_vector_operation(
         input2_columns_prefix: Prefix to use in the column aliases.
         output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        explodecollections: Explode collecions in output. Defaults to False.
+        explodecollections: Explode collections in output. Defaults to False.
         force_output_geometrytype: Defaults to None. If "KEEP_INPUT", the geometry type
             of the input1_layer is used.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         remove_slivers: True to remove sliver geometries from the output using the
             tolerance configured via GFO_SLIVER_TOLERANCE. Meant to be activated for
             overlay operations only.
         where_post: SQL filter to apply after all other processing, including e.g.
-            explodecollections. It should be in sqlite syntax and
+            explodecollections. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -3416,7 +3416,7 @@ def _two_layer_vector_operation(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     # Init
@@ -3471,7 +3471,7 @@ def _two_layer_vector_operation(
     if output_with_spatial_index is None:
         output_with_spatial_index = GeofileInfo(output_path).default_spatial_index
 
-    # Check if spatialite is properly installed to execute this query
+    # Check if SpatiaLite is properly installed to execute this query
     _sqlite_util.spatialite_version_info()
 
     # Init layer info
@@ -3932,7 +3932,7 @@ def _determine_column_types(
     column_types_tmp = {}
     column_types_from_sql = False
     if input_column_types is None or force_output_geometrytype is None:
-        # Determine the columns and types based on the sql statement
+        # Determine the columns and types based on the SQL statement
         # Use first batch_filter to improve performance
         sql_stmt = sql_template.format(
             batch_filter=processing_params.batches[0]["batch_filter"]
@@ -3969,8 +3969,8 @@ def _determine_column_types(
     )
     for column, alias in columns_aliases:
         if column_types_from_sql and alias not in column_types_tmp:
-            # If the types were determined from the sql, only overrule types for
-            # columns that were actually found in the sql.
+            # If the types were determined from the SQL, only overrule types for
+            # columns that were actually found in the SQL.
             continue
         column_types_tmp[alias] = input1_column_types[column.lower()]
 
@@ -3981,8 +3981,8 @@ def _determine_column_types(
     )
     for column, alias in columns_aliases:
         if column_types_from_sql and alias not in column_types_tmp:
-            # If the types were determined from the sql, only overrule types for
-            # columns that were actually found in the sql.
+            # If the types were determined from the SQL, only overrule types for
+            # columns that were actually found in the SQL.
             continue
         column_types_tmp[alias] = input2_column_types[column.lower()]
 
@@ -4058,7 +4058,7 @@ def _get_reduceprecision_ext(
     Returns:
         The SQL snippet to reduce the precision of a geometry column.
     """
-    # Prepare `table_alias` for use in sql snippet
+    # Prepare `table_alias` for use in SQL snippet
     if table_alias is None:
         table_alias = ""
     elif table_alias != "":
@@ -4126,7 +4126,7 @@ def _get_sliver_where(
         geometry_column=geometry_column,
     )
 
-    # Prepare `table_alias` for use in sql snippet
+    # Prepare `table_alias` for use in SQL snippet
     if table_alias is None:
         table_alias = ""
     elif table_alias != "":
@@ -4203,7 +4203,7 @@ def _calculate_two_layers(
             )
             gfo.remove(output_tmp_path)
     else:
-        # Use ogr to run the query
+        # Use OGR to run the query
         #   * input2 path (= using attach) doesn't seem to work at time of writing
         if len(input_databases) != 1:
             raise ValueError("use_ogr=True only supports one input file")
@@ -4230,7 +4230,7 @@ def _convert_to_spatialite_based(
 ) -> tuple[Path, LayerInfo, Path | None, LayerInfo | None]:
     """Prepare input files for the calculation.
 
-    The input files should be spatialite based, and should be of the same type: either
+    The input files should be SpatiaLite based, and should be of the same type: either
     both GPKG, or both SQLite.
 
     Args:
@@ -4260,20 +4260,20 @@ def _convert_to_spatialite_based(
     if input2_path is not None and input2_layer is None:
         raise ValueError("input2_layer should be specified if input2_path is given")
 
-    # If input1 is spatialite based and compatible with input2, no conversion.
+    # If input1 is SpatiaLite based and compatible with input2, no conversion.
     if input1_info.is_spatialite_based and (
         input1_info.driver == "GPKG"
         or input2_info is None
         or input2_info.driver == input2_info.driver
     ):
         if input1_info.driver == "GPKG":
-            # HasSpatialindex doesn't work for spatialite files.
+            # HasSpatialindex doesn't work for SpatiaLite files.
             gfo.create_spatial_index(
                 input1_path, input1_layer, exist_ok=True, no_geom_ok=True
             )
     else:
-        # input1 is not spatialite compatible, so convert it.
-        # If input2 is "Sqlite", convert input1 to SQLite as well.
+        # input1 is not SpatiaLite compatible, so convert it.
+        # If input2 is "SQLite", convert input1 to SQLite as well.
         suffix = ".gpkg"
         if input2_info is not None and input2_info.driver == "SQLite":
             suffix = ".sqlite"
@@ -4294,13 +4294,13 @@ def _convert_to_spatialite_based(
     if input2_path is not None and input2_info is not None:
         if input2_info.is_spatialite_based and input2_info.driver == input1_info.driver:
             if input2_info.driver == "GPKG":
-                # HasSpatialindex doesn't work for spatialite files.
+                # HasSpatialindex doesn't work for SpatiaLite files.
                 gfo.create_spatial_index(
                     input2_path, input2_layer, exist_ok=True, no_geom_ok=True
                 )
         else:
-            # input2 is not spatialite compatible, so convert it.
-            # If input1 is "Sqlite", convert input2 to SQLite as well.
+            # input2 is not SpatiaLite compatible, so convert it.
+            # If input1 is "SQLite", convert input2 to SQLite as well.
             suffix = ".gpkg"
             if input1_info is not None and input1_info.driver == "SQLite":
                 suffix = ".sqlite"
@@ -4788,7 +4788,7 @@ def dissolve_singlethread(  # noqa: D417
                     f'AS "{agg_column["as"]}"'
                 )
 
-    # Now prepare the sql statement
+    # Now prepare the SQL statement
     # Remark: calculating the area in the enclosing selects halves the processing time
 
     # The operation to run on the geometry
@@ -4800,7 +4800,7 @@ def dissolve_singlethread(  # noqa: D417
     if input_layer.geometrytype.to_primitivetype == PrimitiveType.LINESTRING:
         operation = f"ST_LineMerge({operation})"
 
-    # If the output file results in no rows gdal needs force_output_geometrytype to be
+    # If the output file results in no rows GDAL needs force_output_geometrytype to be
     # able to create an empty output file with the right geometry type.
     if explodecollections:
         force_output_geometrytype = input_layer.geometrytype.to_singletype
@@ -4813,7 +4813,7 @@ def dissolve_singlethread(  # noqa: D417
             geometrycolumn=operation, gridsize=gridsize
         )
 
-    # Now the sql query can be assembled
+    # Now the SQL query can be assembled
     sql_stmt = f"""
         SELECT {operation} AS geom
               {groupby_columns_for_select_str}
@@ -4848,7 +4848,7 @@ def dissolve_singlethread(  # noqa: D417
         where_post = None
 
     # When null geometries are being kept, we need to make sure the geom in the
-    # first row is not NULL because of a bug in gdal, so add ORDER BY as last step.
+    # first row is not NULL because of a bug in GDAL, so add ORDER BY as last step.
     #   -> https://github.com/geofileops/geofileops/issues/308
     if keep_empty_geoms:
         sql_stmt = f"""
@@ -4913,7 +4913,7 @@ def dissolve_singlethread(  # noqa: D417
 
 def _format_apply_gridsize_operation(geometrycolumn: str, gridsize: float) -> str:
     # It is not possible to return the original geometry if error stays after
-    # makevalid, because spatialite functions return NULL for failures as well as
+    # makevalid, because SpatiaLite functions return NULL for failures as well as
     # when the result is correctly NULL, so not possible to make the distinction.
     # ST_ReducePrecision seems to crash on EMPTY geometry, so check ST_IsEmpty not
     # being 0 (result can be -1, 0 or 1).

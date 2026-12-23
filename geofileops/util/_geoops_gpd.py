@@ -750,13 +750,13 @@ def _apply_geooperation_to_layer(
             the geooperation. Defaults to False.
         force_output_geometrytype: The output geometry type to force. If None, a
             best-effort guess is made. Defaults to None.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         keep_empty_geoms: True to keep rows with empty/null geometries in the output.
             Defaults to False.
         where_post: SQL filter to apply after all other processing, including e.g.
-            explodecollections. It should be in sqlite syntax and
+            explodecollections. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -781,7 +781,7 @@ def _apply_geooperation_to_layer(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     # Init
@@ -874,7 +874,7 @@ def _apply_geooperation_to_layer(
 
                 # Remark: this temp file doesn't need spatial index
                 # Remark: because force_output_geometrytype for GeoDataFrame
-                # operations is (a lot) more limited than gdal-based, the gdal version
+                # operations is (a lot) more limited than GDAL-based, the GDAL version
                 # is used later on when the results are merged to the result file.
                 future = calculate_pool.submit(
                     _apply_geooperation,
@@ -1067,7 +1067,7 @@ def _apply_geooperation(
             raise ValueError(f"operation not supported: {operation}")
 
     # If there is an fid column in the dataset, rename it, because the fid column is a
-    # "special case" in gdal that should not be written.
+    # "special case" in GDAL that should not be written.
     columns_lower_lookup = {column.lower(): column for column in data_gdf.columns}
     if "fid" in columns_lower_lookup:
         fid_column = columns_lower_lookup["fid"]

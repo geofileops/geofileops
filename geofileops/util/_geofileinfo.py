@@ -120,7 +120,7 @@ class GeofileType(enum.Enum):
                 # If it start with a point, it is a suffix
                 return get_geofiletype_for_suffix(value)
             else:
-                # it's probably an ogr driver
+                # it's probably an OGR driver
                 return get_geofiletype_for_ogrdriver(value)
         elif isinstance(value, GeofileType):
             # If a GeofileType is passed in, return same GeofileType.
@@ -136,7 +136,7 @@ class GeofileType(enum.Enum):
 
     @property
     def is_spatialite_based(self) -> bool:
-        """Returns True if this GeofileType is based on spatialite."""
+        """Returns True if this GeofileType is based on SpatiaLite."""
         return geofiletypes[self.name].is_spatialite_based
 
     @property
@@ -191,7 +191,7 @@ class GeofileInfo:
 
     @property
     def is_spatialite_based(self) -> bool:
-        """Returns True if file driver is based on spatialite."""
+        """Returns True if file driver is based on SpatiaLite."""
         if self.geofiletype_info is not None:
             return self.geofiletype_info.is_spatialite_based
         else:

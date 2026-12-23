@@ -122,7 +122,7 @@ def listlayers(
 
     Raises:
         FileNotFoundError: If the file is not found.
-        Exception: An error occured opening or reading the file.
+        Exception: An error occurred opening or reading the file.
 
     Returns:
         The list of layers.
@@ -628,8 +628,8 @@ def create_spatial_index(
         layer: The layer. If not specified, and there is only one layer in the file,
             this layer is used. Otherwise exception.
         cache_size_mb: Cache memory in MB that can be used while creating spatial index
-            for spatialite files (.gpkg or .sqlite). If None, the default cache_size
-            from sqlite is used. Defaults to 128.
+            for SpatiaLite files (.gpkg or .sqlite). If None, the default cache_size
+            from SQLite is used. Defaults to 128.
         exist_ok: If True and the index already exists, don't throw an error. Defaults
             to False.
         force_rebuild: True to force rebuild even if index already exists. Defaults to
@@ -1038,7 +1038,7 @@ def add_column(
 
     Examples:
         A typical example is to add a column with the area of the geometry to the layer.
-        This uses the `ST_Area` function from spatialite (|spatialite_reference_link|):
+        This uses the `ST_Area` function from SpatiaLite (|spatialite_reference_link|):
 
         .. code-block:: python
 
@@ -1073,11 +1073,11 @@ def add_column(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     .. |gpkg_specs_datatypes| raw:: html
 
-        <a href="https://www.geopackage.org/spec/#:~:text=Table%201.%20GeoPackage%20Data%20Types" target="_blank">Geopackage specification</a>
+        <a href="https://www.geopackage.org/spec/#:~:text=Table%201.%20GeoPackage%20Data%20Types" target="_blank">GeoPackage specification</a>
 
     """  # noqa: E501
     # Init
@@ -1254,7 +1254,7 @@ def add_columns(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     # Validate input parameters
@@ -1542,7 +1542,7 @@ def update_column(
 
     Examples:
         A typical example is to update an "area" column after doing an operation on the
-        geometry. This uses the `ST_Area` function from spatialite
+        geometry. This uses the `ST_Area` function from SpatiaLite
         (|spatialite_reference_link|):
 
         .. code-block:: python
@@ -1574,7 +1574,7 @@ def update_column(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     # Init
@@ -1628,7 +1628,7 @@ def read_file(
 
     The file format is detected based on the filepath extension.
 
-    If ``sql_stmt`` is specified, the sqlite query can contain following placeholders
+    If ``sql_stmt`` is specified, the SQLite query can contain following placeholders
     that will be automatically replaced for you:
 
       * {geometrycolumn}: the column where the primary geometry is stored.
@@ -1673,7 +1673,7 @@ def read_file(
             Defaults to None.
         bbox: Return only geometries intersecting this bbox. Defaults to None, then all
             rows are read.
-        rows: Return only the rows specified. For many file formats (e.g. Geopackage)
+        rows: Return only the rows specified. For many file formats (e.g. GeoPackage)
             this is slow, so using e.g. a where filter instead is recommended. Defaults
             to None, then all rows are returned.
         where: Where clause to filter features in layer by attribute values. If the
@@ -1686,7 +1686,7 @@ def read_file(
         sql_stmt: SQL statement to use. Only supported with "pyogrio" engine.
         sql_dialect: SQL dialect used. Options are None, "SQLITE" or "OGRSQL". If None,
             for data sources with explicit SQL support the statement is processed by the
-            default SQL engine (e.g. for Geopackage and Spatialite this is "SQLITE").
+            default SQL engine (e.g. for GeoPackage and SpatiaLite this is "SQLITE").
             For data sources without native SQL support (e.g. .shp), the "OGRSQL"
             dialect is the default. If the "SQLITE" dialect is specified,
             |spatialite_reference_link| functions can also be used. Defaults to None.
@@ -1709,7 +1709,7 @@ def read_file(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     .. |GDAL_vsi| raw:: html
 
@@ -1876,8 +1876,8 @@ def _read_file_base_fiona(
     tmp_fid_path = None
     try:
         if fid_as_index:
-            # Make a copy/copy input file to geopackage,
-            # as we will add an fid/rowd column
+            # Make a copy/copy input file to GeoPackage,
+            # as we will add an fid/rowid column
             tmp_fid_path = Path(tempfile.mkdtemp()) / f"{Path(path).stem}.gpkg"
             path_info = _geofileinfo.get_geofileinfo(path)
             if path_info.driver == "GPKG":
@@ -2031,7 +2031,7 @@ def _read_file_base_pyogrio(
                 if column.upper() in columns_upper_lookup
             }
 
-        # If no sql + no layer specified, there should be only one layer in the file.
+        # If no SQL + no layer specified, there should be only one layer in the file.
         if layer is None:
             layer = get_only_layer(path)
 
@@ -2418,7 +2418,7 @@ def _to_file_fiona(
 
     # No the file can actually be written
     # -----------------------------------
-    # Fiona doesn't support the output geometrytype parameter as used in gdal, so as a
+    # Fiona doesn't support the output geometrytype parameter as used in GDAL, so as a
     # lightweight implementation just set force
     def write_to_file(
         gdf: gpd.GeoDataFrame,
@@ -2499,7 +2499,7 @@ def _to_file_fiona(
                         **kwargs,
                     )
                 except Exception as ex:
-                    # If sqlite output file locked, also retry
+                    # If SQLite output file locked, also retry
                     if path_info.is_spatialite_based and str(ex) not in [
                         "database is locked",
                         "attempt to write a readonly database",
@@ -3112,7 +3112,7 @@ def copy_layer(
         - add a layer to an existing file as a new layer (`write_mode="add_layer"`)
         - append a layer to an existing layer (`write_mode="append"`)
 
-    If an `sql_stmt` is specified, the sqlite query can contain following placeholders
+    If an `sql_stmt` is specified, the SQLite query can contain following placeholders
     that will be automatically replaced for you:
 
       * {geometrycolumn}: the column where the primary geometry is stored.
@@ -3188,14 +3188,14 @@ def copy_layer(
             all input files. Note that the "fid" will be aliased eg. to "fid_1".
             Defaults to None.
         where: Only append the rows from src that comply to the filter specified.
-            Applied before ``explodecollections``. Filter should be in sqlite SQL WHERE
+            Applied before ``explodecollections``. Filter should be in SQLite SQL WHERE
             syntax and |spatialite_reference_link| functions can be used. If where
             contains the {geometrycolumn} placeholder, it is filled out with the
             geometry column name of the src file. Defaults to None.
         sql_stmt: SQL statement to use. Only supported with "pyogrio" engine.
         sql_dialect: SQL dialect used. Options are None, "SQLITE" or "OGRSQL". If None,
             for data sources with explicit SQL support the statement is processed by the
-            default SQL engine (e.g. for Geopackage and Spatialite this is "SQLITE").
+            default SQL engine (e.g. for GeoPackage and SpatiaLite this is "SQLITE").
             For data sources without native SQL support (e.g. .shp), the "OGRSQL"
             dialect is the default. If the "SQLITE" dialect is specified,
             |spatialite_reference_link| functions can also be used. Defaults to None.
@@ -3229,7 +3229,7 @@ def copy_layer(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     .. |GDAL_vector_driver_documentation| raw:: html
 
@@ -3289,7 +3289,7 @@ def copy_layer(
     src_layername = src_layer.name if isinstance(src_layer, LayerInfo) else src_layer
 
     # If the source and destination files are GeoPackages, and it involves a simple data
-    # copy, it is faster to copy the data directly in sqlite instead of via GDAL.
+    # copy, it is faster to copy the data directly in SQLite instead of via GDAL.
     if (
         access_mode == "append"
         and not add_fields
@@ -3665,7 +3665,7 @@ def _launder_column_names(columns: Iterable) -> list[tuple[str, str]]:
         columns: The columns to launder.
 
     Returns:
-        A List of tuples with the original and laundered column names.
+        A list of tuples with the original and laundered column names.
     """
     laundered = []
     laundered_upper = []

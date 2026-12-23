@@ -650,7 +650,7 @@ def dissolve(  # noqa: D417
                     # where_post has been applied already so set to None.
                     where_post = None
 
-                # Execute the prepared sql statement
+                # Execute the prepared SQL statement
                 output_geometrytype = (
                     input_layer.geometrytype.to_singletype
                     if explodecollections

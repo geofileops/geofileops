@@ -57,13 +57,13 @@ def _pyogrio_spatialite_version_info() -> dict[str, str]:
     return versions
 
 
-# Check the spatialite versions of the dependencies only in the main process
+# Check the SpatiaLite versions of the dependencies only in the main process
 if multiprocessing.parent_process() is None:
     pyogrio_spatialite_version_info = _pyogrio_spatialite_version_info()
 
     gdal_spatialite_version_info = _ogr_util.spatialite_version_info()
 
-    # Check that the spatialite versions are the same
+    # Check that the SpatiaLite versions are the same
     pyogrio_spatialite_version = pyogrio_spatialite_version_info["spatialite_version"]
 
     gdal_spatialite_version = gdal_spatialite_version_info["spatialite_version"]

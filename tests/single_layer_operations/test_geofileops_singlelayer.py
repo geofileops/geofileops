@@ -696,7 +696,7 @@ def test_buffer_preserve_fid_gpkg(tmp_path, geoops_module):
     """
     Buffer test to check if fid is properly preserved.
 
-    Only relevant for e.g. Geopackage as it saves the fid as a value. For e.g.
+    Only relevant for e.g. GeoPackage as it saves the fid as a value. For e.g.
     shapefiles the fid is not retained, but always a sequence from 0 in the file.
     """
     # Prepare test data: remove 2 fid's from file to check if the fid's are preserved
@@ -1104,7 +1104,7 @@ def test_makevalid_gridsize_extra(
 @pytest.mark.parametrize("geoops_module", GEOOPS_MODULES)
 def test_makevalid_gridsize_topoerror(tmp_path, geoops_module):
     """Test a specific valid polygon that gives a topologyerror when gridsize is set."""
-    # The only currently known test case only works with geos 3.12. sql implementation
+    # The only currently known test case only works with geos 3.12. SQL implementation
     # doesn't handle this case properly.
     if (
         shapely.geos_version != (3, 12, 0)

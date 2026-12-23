@@ -29,7 +29,7 @@ def test_clip_by_geometry(tmp_path, suffix, clip_geometry, exp_featurecount):
     # Prepare test data
     input_path = test_helper.get_testfile("polygon-parcel", suffix=suffix)
 
-    # For Geopackage, also test if fid is properly preserved
+    # For GeoPackage, also test if fid is properly preserved
     preserve_fid = suffix == ".gpkg"
 
     # Do operation
@@ -68,7 +68,7 @@ def test_export_by_bounds(tmp_path, suffix):
     # Prepare test data
     input_path = test_helper.get_testfile("polygon-parcel", suffix=suffix)
 
-    # For Geopackage, also test if fid is properly preserved
+    # For GeoPackage, also test if fid is properly preserved
     preserve_fid = suffix == ".gpkg"
 
     # Do operation

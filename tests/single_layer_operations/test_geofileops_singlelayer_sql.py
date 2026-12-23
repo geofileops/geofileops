@@ -152,9 +152,9 @@ def test_isvalid(tmp_path, suffix, epsg):
         epsg=epsg,
     )
 
-    # For Geopackage, also test if fid is properly preserved
+    # For GeoPackage, also test if fid is properly preserved
     preserve_fid = suffix == ".gpkg"
-    # Delete 2nd row, so we can check properly if fid is retained for Geopackage
+    # Delete 2nd row, so we can check properly if fid is retained for GeoPackage
     # WHERE rowid = 2, because fid is not known for .shp file with sql_dialect="SQLITE"
     input_layer = gfo.get_only_layer(input_tmp_path)
     sql_stmt = f'DELETE FROM "{input_layer}" WHERE rowid = 2'
@@ -651,7 +651,7 @@ def test_sliver_filtering(tmp_path, descr, geometry, sliver_tol, is_sliver):
     gfo.to_file(test_gdf, test_path)
     test_info = gfo.get_layerinfo(test_path)
 
-    # Prepare sql statement
+    # Prepare SQL statement
     # use_avg_width_prefilter=False just to test both code paths, should give the same
     # result.
     sliver_where = geoops_sql._get_sliver_where(

@@ -1,4 +1,4 @@
-"""Module to save layer styles in Geopackage files."""
+"""Module to save layer styles in GeoPackage files."""
 
 import sqlite3
 from dataclasses import dataclass
@@ -57,7 +57,7 @@ def get_layerstyles(
 ) -> list[LayerStyle]:
     """Get the layer styles saved in the geofile.
 
-    Only styles saved according to the QGIS Geopackage styling extension are read:
+    Only styles saved according to the QGIS GeoPackage styling extension are read:
     https://github.com/pka/qgpkg/blob/master/qgis_geopackage_extension.md
 
     Args:
@@ -121,7 +121,7 @@ def add_layerstyle(
     Remark: at the time of writing, QGIS only uses the qml field to interprete the
     style, so this field is mandatory and sld is not.
 
-    The style is saved according to the QGIS Geopackage styling extension:
+    The style is saved according to the QGIS GeoPackage styling extension:
     https://github.com/pka/qgpkg/blob/master/qgis_geopackage_extension.md
 
     Args:
@@ -181,7 +181,7 @@ def add_layerstyle(
 def remove_layerstyle(path: Path, id: int) -> None:  # noqa: A002
     """Remove a layer style.
 
-    Only styles saved according to the QGIS Geopackage styling extension are removed:
+    Only styles saved according to the QGIS GeoPackage styling extension are removed:
     https://github.com/pka/qgpkg/blob/master/qgis_geopackage_extension.md
 
     Args:
@@ -230,7 +230,7 @@ def _has_layerstyles_table(path: Path) -> bool:
 def _init_layerstyles(path: Path, exist_ok: bool = False) -> None:
     """Create a layer_styles attribute table to store style information in the QGIS way.
 
-    The table is created according to the QGIS Geopackage styling extension:
+    The table is created according to the QGIS GeoPackage styling extension:
     https://github.com/pka/qgpkg/blob/master/qgis_geopackage_extension.md
 
     Args:

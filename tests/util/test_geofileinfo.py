@@ -22,7 +22,7 @@ def test_geofiletype_enum():
     path = Path("/testje/path_naar_file.sHp")
     assert GeofileType(path) == GeofileType.ESRIShapefile
 
-    # Test getting a geofiletype for an ogr driver
+    # Test getting a geofiletype for an OGR driver
     assert GeofileType("ESRI Shapefile") == GeofileType.ESRIShapefile
 
     # GPKG geofiletype
@@ -34,7 +34,7 @@ def test_geofiletype_enum():
     path = Path("/testje/path_naar_file.gPkG")
     assert GeofileType(path) == GeofileType.GPKG
 
-    # Test getting a geofiletype for an ogr driver
+    # Test getting a geofiletype for an OGR driver
     assert GeofileType("GPKG") == GeofileType.GPKG
 
     # SQLite geofiletype
@@ -45,7 +45,7 @@ def test_geofiletype_enum():
     path = Path("/testje/path_naar_file.sQlItE")
     assert GeofileType(path) == GeofileType.SQLite
 
-    # Test getting a geofiletype for an ogr driver
+    # Test getting a geofiletype for an OGR driver
     assert GeofileType("SQLite") == GeofileType.SQLite
 
 

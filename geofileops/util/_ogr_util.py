@@ -64,7 +64,7 @@ class GDALError(Exception):
 
 
 def spatialite_version_info() -> dict[str, str]:
-    """Returns the versions of the spatialite module used in GDAL.
+    """Returns the versions of the SpatiaLite module used in GDAL.
 
     Versions returned: spatialite_version, geos_version.
 
@@ -428,7 +428,7 @@ def vector_translate(
         # For shapefiles, having input_layers not None gives issues
         input_layers = None
     elif sql_stmt is not None:
-        # If a sql statement is passed, the input layers are not relevant,
+        # If a SQL statement is passed, the input layers are not relevant,
         # and ogr2ogr will give a warning, so clear it.
         input_layers = None
     if isinstance(input_layers, str):
@@ -440,7 +440,7 @@ def vector_translate(
     if input_srs is not None and isinstance(input_srs, int):
         input_srs = f"EPSG:{input_srs}"
 
-    # Sql'ing, Filtering, clipping
+    # SQL'ing, Filtering, clipping
     if sql_stmt is not None:
         # If sql_stmt starts with "\n" or "\t" for gpkg or with " " for a shp,
         # VectorTranslate outputs no or an invalid file if the statement doesn't return
@@ -486,7 +486,7 @@ def vector_translate(
     datasetCreationOptions = []
     if access_mode is None:
         dataset_creation_options = gdal_options["DATASET_CREATION"]
-        # If SQLite file, use the spatialite type of sqlite by default
+        # If SQLite file, use the SpatiaLite type of SQLite by default
         if (
             output_info.driver == "SQLite"
             and "SPATIALITE" not in dataset_creation_options
@@ -539,21 +539,21 @@ def vector_translate(
     # runtime config options later on (using a context manager).
     config_options = dict(gdal_options["CONFIG"])
 
-    # If spatialite based file, increase SQLITE cache size by default
+    # If SpatiaLite based file, increase SQLITE cache size by default
     if (
         input_info.is_spatialite_based or output_info.is_spatialite_based
     ) and "OGR_SQLITE_CACHE" not in config_options:
         config_options["OGR_SQLITE_CACHE"] = "128"
 
-    # Have gdal throw exception on error
+    # Have GDAL throw exception on error
     gdal.UseExceptions()
 
-    # In some cases gdal only raises the last exception instead of the stack in
+    # In some cases GDAL only raises the last exception instead of the stack in
     # VectorTranslate, so you then you would lose necessary details!
-    # Solution: have gdal log everything to a file using the CPL_LOG config setting,
+    # Solution: have GDAL log everything to a file using the CPL_LOG config setting,
     # and if an error occurs, add the contents of the log file to the exception.
     # I also tried using gdal.ConfigurePythonLogging, but with enable_debug=True all
-    # gdal debug logging is always logged, which is quite verbose and messy, and
+    # GDAL debug logging is always logged, which is quite verbose and messy, and
     # with enable_debug=True nothing is logged. In addition, after
     # gdal.ConfigurePythonLogging is called, the CPL_LOG config setting is ignored.
     if "CPL_LOG" not in config_options:
@@ -576,9 +576,9 @@ def vector_translate(
     input_has_geometry_attribute = False
     try:
         # Disable arrow API in following situations:
-        #   - for gdal < 3.11 datetime columns can be interpreted wrong with arrow.
-        #   - for gdal < 3.11.4 using arrow leads to (rare) random crashes.
-        #   - if columns=[], this is ignored by gdal when using arrow.
+        #   - for GDAL < 3.11 datetime columns can be interpreted wrong with arrow.
+        #   - for GDAL < 3.11.4 using arrow leads to (rare) random crashes.
+        #   - if columns=[], this is ignored by GDAL when using arrow.
         #       -> reference: https://github.com/OSGeo/gdal/issues/13401
         if not GDAL_GTE_3114 or (columns is not None and len(list(columns)) == 0):
             use_arrow_key = "OGR2OGR_USE_ARROW_API"
@@ -634,7 +634,7 @@ def vector_translate(
                             f"{input_path}#{input_layers[0]}"
                         )
 
-            # If output_srs is not specified and the result has 0 rows, gdal creates the
+            # If output_srs is not specified and the result has 0 rows, GDAL creates the
             # output file without srs.
             # documented in https://github.com/geofileops/geofileops/issues/313
             if output_srs is None:
@@ -652,7 +652,7 @@ def vector_translate(
                         raise ValueError(f"no layers found in {input_path}")
                     else:
                         # If multiple layers and not explicitly specified, it is in the
-                        # sql statement so difficult to determine... so pass
+                        # SQL statement so difficult to determine... so pass
                         set_output_srs = False
 
                 if set_output_srs:
@@ -665,7 +665,7 @@ def vector_translate(
                     if spatialref is not None:
                         output_srs = spatialref.ExportToWkt()
 
-            # If the output is a shapefile and the input geometries are NULL, gdal
+            # If the output is a shapefile and the input geometries are NULL, GDAL
             # creates an attribute column "geometry" in the output file. To be able to
             # detect this case later on, check here if the input file already has an
             # attribute column "geometry".
@@ -860,7 +860,7 @@ def _validate_file(
         if result_layer is not None and not GDAL_GTE_3101:
             result_layer.GetFeatureCount()
 
-        # If the (first) output row contains NULL as geom/geometry, gdal will
+        # If the (first) output row contains NULL as geom/geometry, GDAL will
         # add an attribute column with the name of the (alias of) the geometry
         # column: so "geometry" or "geom".
         # To fix this, delete the "geom" or "geometry" attribute column if
@@ -896,7 +896,7 @@ def _validate_file(
                 )
 
     except Exception as ex:  # pragma: no cover
-        # In gdal 3.10, invalid gpkg files are still written when an invalid sql
+        # In GDAL 3.10, invalid gpkg files are still written when an invalid SQL
         # is used if a new file is created or an existing one is overwritten.
         logger.warning(
             "Opening output file gave error, so remove it. Probably the input file was "
@@ -934,7 +934,7 @@ def _prepare_gdal_options(options: dict, split_by_option_type: bool = False) -> 
             type. Defaults to False.
 
     Returns:
-        Prepared options. If split_by_option_type: a dict of dicts for each occuring
+        Prepared options. If split_by_option_type: a dict of dicts for each occurring
             option type.
     """
     # Init prepared options with all existing option types

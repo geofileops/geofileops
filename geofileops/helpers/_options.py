@@ -62,7 +62,7 @@ class ConfigOptions:
 
         It is only applied if several conditions are met:
 
-            - only used for Geopackage files
+            - only used for GeoPackage files
             - only `write_mode="append"`
             - only if `explodecollections=False`
             - only if `reprojection=False`
@@ -110,10 +110,10 @@ class ConfigOptions:
 
     @classproperty
     def get_copy_layer_sqlite_direct(cls) -> bool:
-        """Should copy_layer use sqlite directly when possible.
+        """Should copy_layer use SQLite directly when possible.
 
         Returns:
-            True to use sqlite directly to copy layers. Defaults to True.
+            True to use SQLite directly to copy layers. Defaults to True.
         """
         return _get_bool("GFO_COPY_LAYER_SQLITE_DIRECT", default=True)
 
@@ -1007,8 +1007,8 @@ def _get_bool(key: str, default: bool) -> bool:
        - False: "0", "NO", "FALSE"
 
     Args:
-        key: The environement variable to read.
-        default: The value to return if the environement variable does not exist or if
+        key: The environment variable to read.
+        default: The value to return if the environment variable does not exist or if
             it is "".
 
     Raises:

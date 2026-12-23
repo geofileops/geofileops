@@ -58,7 +58,7 @@ def align_casing_list(
             casing in ``strings_to_align`` is retained in the output.
 
     Raises:
-        ValueError: A string in strings_to_align was nog found in strings_to_align_to.
+        ValueError: A string in strings_to_align was not found in strings_to_align_to.
 
     Returns:
         The aligned list of strings.

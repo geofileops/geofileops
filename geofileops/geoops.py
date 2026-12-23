@@ -79,7 +79,7 @@ def dissolve_within_distance(
         input_path: The input file.
         output_path: The file to write the result to.
         distance: The maximum distance between geometries to be dissolved.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision. If
             ``close_boundary_gaps`` is False, the default, a ``gridsize`` > 0 (E.g.
             0.000001) should be specified, otherwise some boundary gaps in the input
@@ -442,13 +442,13 @@ def apply(
         force_output_geometrytype: The output geometry type to force. If None, a
             best-effort guess is made and will always result in a multi-type. Defaults
             to None.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         keep_empty_geoms: True to keep rows with empty/null geometries in the output.
             Defaults to False.
         where_post: SQL filter to apply after all other processing, including e.g.
-            ``explodecollections``. It should be in sqlite syntax and
+            ``explodecollections``. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -493,7 +493,7 @@ def apply(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     logger = logging.getLogger("geofileops.apply")
@@ -565,13 +565,13 @@ def apply_vectorized(
         force_output_geometrytype: The output geometry type to force. If None, a
             best-effort guess is made and will always result in a multi-type. Defaults
             to None.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         keep_empty_geoms: True to keep rows with empty/null geometries in the output.
             Defaults to False.
         where_post: SQL filter to apply after all other processing, including e.g.
-            ``explodecollections``. It should be in sqlite syntax and
+            ``explodecollections``. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -601,7 +601,7 @@ def apply_vectorized(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     logger = logging.getLogger("geofileops.apply_vectorized")
@@ -692,13 +692,13 @@ def buffer(
             unique index available in all input files. Note that the "fid" will be
             aliased eg. to "fid_1". Defaults to None.
         explodecollections: True to output only simple geometries. Defaults to False.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         keep_empty_geoms: True to keep rows with empty/null geometries in the output.
             Defaults to False.
         where_post: SQL filter to apply after all other processing, including e.g.
-            ``explodecollections``. It should be in sqlite syntax and
+            ``explodecollections``. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -764,7 +764,7 @@ def buffer(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite</a>
 
     .. |buffer_quadrantsegm_5| image:: ../_static/images/buffer_quadrantsegments_5.png
         :alt: Buffer with quadrantsegments=5
@@ -803,7 +803,7 @@ def buffer(
         and join_style == BufferJoinStyle.ROUND
         and single_sided is False
     ):
-        # If default buffer options for spatialite, use the faster SQL version
+        # If default buffer options for SpatiaLite, use the faster SQL version
         return _geoops_sql.buffer(
             input_path=Path(input_path),
             output_path=Path(output_path),
@@ -927,13 +927,13 @@ def convexhull(
             unique index available in all input files. Note that the "fid" will be
             aliased eg. to "fid_1". Defaults to None.
         explodecollections: True to output only simple geometries. Defaults to False.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         keep_empty_geoms: True to keep rows with empty/null geometries in the output.
             Defaults to False.
         where_post: SQL filter to apply after all other processing, including e.g.
-            ``explodecollections``. It should be in sqlite syntax and
+            ``explodecollections``. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -946,7 +946,7 @@ def convexhull(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     logger = logging.getLogger("geofileops.convexhull")
@@ -1017,7 +1017,7 @@ def delete_duplicate_geometries(
         keep_empty_geoms: True to keep rows with empty/null geometries in the output.
             Defaults to False.
         where_post: SQL filter to apply after all other processing, including e.g.
-            ``explodecollections``. It should be in sqlite syntax and
+            ``explodecollections``. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -1030,7 +1030,7 @@ def delete_duplicate_geometries(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     logger = logging.getLogger("geofileops.delete_duplicate_geometries")
@@ -1187,11 +1187,11 @@ def dissolve(
             layer. Defaults to None.
         output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
-            ``explodecollections``. It should be in sqlite syntax and
+            ``explodecollections``. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -1209,7 +1209,7 @@ def dissolve(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     # Init
@@ -1436,14 +1436,14 @@ def makevalid(
         explodecollections: True to output only simple geometries. Defaults to False.
         force_output_geometrytype: The output geometry type to force the output to. If
             None, the geometry type of the input is retained. Defaults to None.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         precision: Deprecated. Use ``gridsize``.
         keep_empty_geoms: True to keep rows with empty/null geometries in the output.
             Defaults to False.
         where_post: SQL filter to apply after all other processing, including e.g.
-            ``explodecollections``. It should be in sqlite syntax and
+            ``explodecollections``. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         validate_attribute_data: True to validate if all attribute data can be read.
             Raises an exception if an error is found, as this type of error cannot be
@@ -1462,7 +1462,7 @@ def makevalid(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     logger = logging.getLogger("geofileops.makevalid")
@@ -1486,7 +1486,7 @@ def makevalid(
         )
 
     if gridsize == 0.0:
-        # If spatialite >= 5.1 available use faster/less memory using SQL implementation
+        # If SpatiaLite >= 5.1 available use faster/less memory using SQL implementation
         # Only use this version if gridsize is 0.0, because when gridsize applied it is
         # less robust than the gpd implementation.
         _geoops_sql.makevalid(
@@ -1521,7 +1521,7 @@ def makevalid(
             force=force,
         )
 
-    # If asked and output is spatialite based, check if all data can be read
+    # If asked and output is SpatiaLite based, check if all data can be read
     if validate_attribute_data:
         output_geofileinfo = _geofileinfo.get_geofileinfo(input_path)
         if input_path.suffix != ".zip" and output_geofileinfo.is_spatialite_based:
@@ -1627,7 +1627,7 @@ def select(
             Defaults to False.
         force_output_geometrytype: The output geometry type to force. Defaults to None,
             and then the geometry type of the input is used.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         keep_empty_geoms: True to keep rows with empty/null geometries in the output.
@@ -1650,7 +1650,7 @@ def select(
           SQL query
 
     Notes:
-        By convention, the sqlite query can contain following placeholders that
+        By convention, the SQLite query can contain following placeholders that
         will be automatically replaced for you:
 
         * {geometrycolumn}: the column where the primary geometry is stored.
@@ -1659,12 +1659,12 @@ def select(
         * {input_layer}: the layer name of the input layer.
         * {batch_filter}: the filter used to process in parallel per batch.
 
-        Hint: often you will want to use f"" formatting on the SQL statement to fill out
+        Hint: Often you will want to use f"" formatting on the SQL statement to fill out
         some parameters of your own as well. You can easily escape the placeholders
         above by doubling the "{" and "}", e.g. use {{geometrycolumn}} for
         {geometrycolumn}. Also check out the example below.
 
-        Example: buffer all rows with a certain minimum area to the output file.
+        Example: Buffer all rows with a certain minimum area to the output file.
 
         .. code-block:: python
 
@@ -1695,7 +1695,7 @@ def select(
           E.g. for .shp files the column will be called "geometry", for .gpkg files the
           default name is "geom". If you use the {geometrycolumn} placeholder,
           geofileops will replace it with the correct column name for the input file.
-        * If you apply (spatialite) functions on the geometry column always alias them
+        * If you apply (SpatiaLite) functions on the geometry column always alias them
           again to its original column name, e.g. with "AS {geometrycolumn}".
         * Some SQL statements won't give correct results when parallelized/ran in
           multiple batches, e.g. when using a group by statement. This is why the
@@ -1711,7 +1711,7 @@ def select(
           characters are otherwise not supported in the table name, eg. '-'.
         * It is recommend to give the table you select from "layer" as alias. If
           you use the {batch_filter} placeholder this is even mandatory.
-        * When using the (default) "SQLITE" SQL dialect, you can also use the spatialite
+        * When using the (default) "SQLITE" SQL dialect, you can also use the SpatiaLite
           functions as documented here: |spatialite_reference_link|.
         * It is supported to use an attribute table (= table without geometry column) as
           input layer and/or not to include the geometry column in the selected columns.
@@ -1722,7 +1722,7 @@ def select(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     '''  # noqa: E501
     logger = logging.getLogger("geofileops.select")
@@ -1800,13 +1800,13 @@ def simplify(
             unique index available in all input files. Note that the "fid" will be
             aliased eg. to "fid_1". Defaults to None.
         explodecollections: True to output only simple geometries. Defaults to False.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         keep_empty_geoms: True to keep rows with empty/null geometries in the output.
             Defaults to False.
         where_post: SQL filter to apply after all other processing, including e.g.
-            ``explodecollections``. It should be in sqlite syntax and
+            ``explodecollections``. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -1819,7 +1819,7 @@ def simplify(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     logger = logging.getLogger("geofileops.simplify")
@@ -1899,7 +1899,7 @@ def clip(
           getting split.
         - To speed up processing, complex clip geometries are subdivided by default.
           In this case, the output geometries can contain extra collinear points where
-          the subdividing occured. This behaviour can be controlled via the
+          the subdividing occurred. This behaviour can be controlled via the
           ``subdivide_coords`` parameter.
         - Starting from geofileops 0.11.0, sliver polygons are removed from the output
           by default. Polygons are considered slivers if they are narrower than a
@@ -1935,11 +1935,11 @@ def clip(
             Defaults to None.
         explodecollections: True to convert all multi-geometries to singular ones after
             the dissolve. Defaults to False.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
-            ``explodecollections``. It should be in sqlite syntax and
+            ``explodecollections``. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -1960,7 +1960,7 @@ def clip(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     .. |clip_input| image:: ../_static/images/clip_input.png
         :alt: Clip input
@@ -2129,7 +2129,7 @@ def difference(
           will have to be recalculated manually.
         - To speed up processing, complex input geometries are subdivided by default.
           For these geometries, the output geometries will contain extra collinear
-          points where the subdividing occured. This behaviour can be controlled via the
+          points where the subdividing occurred. This behaviour can be controlled via the
           ``subdivide_coords`` parameter.
         - Starting from geofileops 0.11.0, sliver polygons are removed from the output
           by default. Polygons are considered slivers if they are narrower than a
@@ -2162,11 +2162,11 @@ def difference(
             Defaults to None.
         explodecollections: True to convert all multi-geometries to singular ones after
             the dissolve. Defaults to False.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
-            ``explodecollections``. It should be in sqlite syntax and
+            ``explodecollections``. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -2190,7 +2190,7 @@ def difference(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     logger = logging.getLogger("geofileops.difference")
@@ -2328,11 +2328,11 @@ def export_by_location(
         input2_columns: NA.
         output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
-            ``explodecollections``. It should be in sqlite syntax and
+            ``explodecollections``. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -2359,7 +2359,7 @@ def export_by_location(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     .. |DE-9IM| raw:: html
 
@@ -2427,11 +2427,11 @@ def export_by_distance(
             should contain only one layer. Defaults to None.
         output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
-            ``explodecollections``. It should be in sqlite syntax and
+            ``explodecollections``. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -2450,7 +2450,7 @@ def export_by_distance(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     logger = logging.getLogger("geofileops.export_by_distance")
@@ -2525,7 +2525,7 @@ def identity(
           recalculated manually if this is wanted.
         - To speed up processing, complex input geometries are subdivided by default.
           For these geometries, the output geometries will contain extra collinear
-          points where the subdividing occured. This behaviour can be controlled via the
+          points where the subdividing occurred. This behaviour can be controlled via the
           ``subdivide_coords`` parameter.
         - Starting from geofileops 0.11.0, sliver polygons are removed from the output
           by default. Polygons are considered slivers if they are narrower than a
@@ -2563,11 +2563,11 @@ def identity(
             .. versionadded:: 0.11.0
         explodecollections: True to convert all multi-geometries to singular ones after
             the dissolve. Defaults to False.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
-            ``explodecollections``. It should be in sqlite syntax and
+            ``explodecollections``. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -2591,7 +2591,7 @@ def identity(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     logger = logging.getLogger("geofileops.identity")
@@ -2774,7 +2774,7 @@ def intersection(
           recalculated manually if this is wanted.
         - To speed up processing, complex input geometries are subdivided by default.
           For these geometries, the output geometries will contain extra collinear
-          points where the subdividing occured. This behaviour can be controlled via the
+          points where the subdividing occurred. This behaviour can be controlled via the
           ``subdivide_coords`` parameter.
         - Starting from geofileops 0.11.0, sliver polygons are removed from the output
           by default. Polygons are considered slivers if they are narrower than a
@@ -2819,11 +2819,11 @@ def intersection(
             .. versionadded:: 0.11.0
         explodecollections: True to convert all multi-geometries to singular ones after
             the dissolve. Defaults to False.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
-            ``explodecollections``. It should be in sqlite syntax and
+            ``explodecollections``. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -2847,7 +2847,7 @@ def intersection(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     logger = logging.getLogger("geofileops.intersection")
@@ -2943,11 +2943,11 @@ def join(
             Defaults to None.
         explodecollections: True to convert all multi-geometries to single geometries.
             Defaults to False.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
-            ``explodecollections``. It should be in sqlite syntax and
+            ``explodecollections``. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -2963,7 +2963,7 @@ def join(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     logger = logging.getLogger("geofileops.join")
@@ -3071,11 +3071,11 @@ def join_by_location(
         input2_columns_prefix: Prefix to use in the column aliases. Defaults to "l2\_".
         output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
-            ``explodecollections``. It should be in sqlite syntax and
+            ``explodecollections``. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -3094,7 +3094,7 @@ def join_by_location(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     .. |DE-9IM| raw:: html
 
@@ -3161,9 +3161,9 @@ def join_nearest(  # noqa: PLR0917
         - distance_crs (float): if the dataset is in a planar (= projected) crs,
           ``distance_crs`` will be in the unit defined by the projection (meters, feet,
           chains etc.). For a geographic dataset (longitude and latitude degrees),
-          ``distance_crs`` will be in angles. Only available with spatialite >= 5.1.
+          ``distance_crs`` will be in angles. Only available with SpatiaLite >= 5.1.
 
-    Note: if spatialite version >= 5.1 is used, parameters ``distance`` and ``expand``
+    Note: if SpatiaLite version >= 5.1 is used, parameters ``distance`` and ``expand``
     are mandatory.
 
     Args:
@@ -3176,10 +3176,10 @@ def join_nearest(  # noqa: PLR0917
             (doubled) till ``nb_nearest`` are found. For optimal performance, it is
             important to choose the typical value that will be needed to find
             ``nb_nearest`` items. If ``distance`` is too large, performance can be bad.
-            Parameter is only relevant if spatialite version >= 5.1 is used.
+            Parameter is only relevant if SpatiaLite version >= 5.1 is used.
         expand: True to keep searching till ``nb_nearest`` items are found. If False,
             only items found within ``distance`` are returned (False is only supported
-            if spatialite version >= 5.1 is used).
+            if SpatiaLite version >= 5.1 is used).
         input1_layer: 1st input layer name. If None, ``input1_path`` should contain only
             one layer. Defaults to None.
         input1_columns: List of columns to retain. If None, all standard columns are
@@ -3291,7 +3291,7 @@ def select_two_layers(
             the dissolve. Defaults to False.
         force_output_geometrytype: The output geometry type to force. Defaults to None,
             and then the geometry type of the input1 layer is used.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         remove_slivers: True to remove sliver geometries from the output. Polygons are
@@ -3302,7 +3302,7 @@ def select_two_layers(
             :func:`options.set_sliver_tolerance <options.set_sliver_tolerance>`.
             Defaults to False.
         where_post: SQL filter to apply after all other processing, including e.g.
-            ``explodecollections``. It should be in sqlite syntax and
+            ``explodecollections``. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -3342,7 +3342,7 @@ def select_two_layers(
         * {batch_filter}: the filter to be applied per batch when using parallel
           processing
 
-        Example: left outer join all features in input1 layer with all rows
+        Example: Left outer join all features in input1 layer with all rows
         in input2 on join_id.
 
         .. code-block:: python
@@ -3378,7 +3378,7 @@ def select_two_layers(
           characters are otherwise not supported in the table name, eg. "-".
         * When using supported placeholders, make sure you give the tables you
           select from the appropriate table aliases (layer1, layer2).
-        * Besides the standard sqlite SQL syntacs, you can use the spatialite
+        * Besides the standard SQLite SQL syntacs, you can use the SpatiaLite
           functions as documented here: |spatialite_reference_link|
         * It is supported to use attribute tables (= table without geometry column)
           as input layers and/or not to include the geometry column in the selected
@@ -3439,7 +3439,7 @@ def select_two_layers(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     .. |geoops_sql_link| raw:: html
 
@@ -3513,7 +3513,7 @@ def symmetric_difference(
           recalculated manually if this is wanted.
         - To speed up processing, complex input geometries are subdivided by default.
           For these geometries, the output geometries will contain extra collinear
-          points where the subdividing occured. This behaviour can be controlled via the
+          points where the subdividing occurred. This behaviour can be controlled via the
           ``subdivide_coords`` parameter.
         - Starting from geofileops 0.11.0, sliver polygons are removed from the output
           by default. Polygons are considered slivers if they are narrower than a
@@ -3550,11 +3550,11 @@ def symmetric_difference(
             Defaults to None.
         explodecollections: True to convert all multi-geometries to singular ones after
             the dissolve. Defaults to False.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
-            explodecollections. It should be in sqlite syntax and
+            explodecollections. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -3578,7 +3578,7 @@ def symmetric_difference(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     logger = logging.getLogger("geofileops.symmetric_difference")
@@ -3676,7 +3676,7 @@ def union(
           recalculated manually if this is wanted.
         - To speed up processing, complex input geometries are subdivided by default.
           For these geometries, the output geometries will contain extra collinear
-          points where the subdividing occured. This behaviour can be controlled via the
+          points where the subdividing occurred. This behaviour can be controlled via the
           ``subdivide_coords`` parameter.
         - Starting from geofileops 0.11.0, sliver polygons are removed from the output
           by default. Polygons are considered slivers if they are narrower than a
@@ -3720,11 +3720,11 @@ def union(
             .. versionadded:: 0.11.0
         explodecollections: True to convert all multi-geometries to singular ones after
             the dissolve. Defaults to False.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
-            ``explodecollections``. It should be in sqlite syntax and
+            ``explodecollections``. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -3749,7 +3749,7 @@ def union(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     logger = logging.getLogger("geofileops.union")
@@ -3831,7 +3831,7 @@ def union_full_self(
           recalculated manually if this is wanted.
         - To speed up processing, complex input geometries are subdivided by default.
           For these geometries, the output geometries will contain extra collinear
-          points where the subdividing occured. This behaviour can be controlled via the
+          points where the subdividing occurred. This behaviour can be controlled via the
           ``subdivide_coords`` parameter.
         - Sliver polygons are removed from the output by default. Polygons are
           considered slivers if they are narrower than a certain tolerance. By default
@@ -3883,11 +3883,11 @@ def union_full_self(
             is always retained even if not specified here. Defaults to None.
         explodecollections: True to convert all multi-geometries to singular ones after
             the dissolve. Defaults to False.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
-            explodecollections. It should be in sqlite syntax and
+            explodecollections. It should be in SQLite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
         nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
@@ -3908,7 +3908,7 @@ def union_full_self(
 
     .. |spatialite_reference_link| raw:: html
 
-        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">spatialite reference</a>
+        <a href="https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html" target="_blank">SpatiaLite reference</a>
 
     """  # noqa: E501
     logger = logging.getLogger("geofileops.union_full_self")

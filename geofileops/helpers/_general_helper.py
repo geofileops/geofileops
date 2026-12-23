@@ -92,7 +92,7 @@ def worker_type_to_use(input_layer_featurecount: int) -> str:
 
 
 def warn_if_low_mem(called_from: str | None = None) -> None:
-    """Warning if the low memory thresshold is reached.
+    """Warning if the low memory threshold is reached.
 
     Args:
         called_from: String added in the warning that gives an indication where the low

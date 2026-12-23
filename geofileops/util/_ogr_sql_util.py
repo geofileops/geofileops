@@ -91,7 +91,7 @@ class ColumnFormatter:
               equivalent.
             - if the fid_column name as reported by GDAL is "fid", OGR will treat the
               selected column as "fid" in the destination file as well, even if an alias
-              is specified. To stop OGR from doing this, putting a CAST(... AS INT)
+              is specified. To stop OGR from doing this, putting a `CAST(... AS INT)`
               around it prevents OGR from recognizing it.
               Remark: the ogr2ogr -unsetFid switch didn't help.
             - if the fid_column name as reported by GDAL is some other string, "fid"

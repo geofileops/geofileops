@@ -270,7 +270,7 @@ def subdivide(
 ) -> shapely.geometry.base.BaseGeometry | None:
     """Subdivide a geometry into smaller parts.
 
-    Does the subdivide in python, because all spatialite options didn't seem to work.
+    Does the subdivide in python, because all SpatiaLite options didn't seem to work.
     Check out commits in https://github.com/geofileops/geofileops/pull/433
 
     Args:

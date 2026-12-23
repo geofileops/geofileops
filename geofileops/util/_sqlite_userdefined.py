@@ -82,7 +82,7 @@ def gfo_difference_collection(
 
         # If an empty result, return None
         # Remark: tried to return empty geometry an empty GeometryCollection, but
-        # apparentle ST_IsEmpty of spatialite doesn't work (in combination with gpkg
+        # apparentle ST_IsEmpty of SpatiaLite doesn't work (in combination with gpkg
         # and/or wkb?).
         if result is None or result.is_empty:
             return None
@@ -111,7 +111,7 @@ def gfo_reduceprecision(geom_wkb: bytes | None, gridsize: int) -> bytes | None:
 
     Args:
         geom_wkb: Geometry to reduce precision from in wkb format.
-        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the output will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
 
     Returns:
@@ -141,7 +141,7 @@ def gfo_reduceprecision(geom_wkb: bytes | None, gridsize: int) -> bytes | None:
         assert isinstance(result, BaseGeometry)
 
         # If an empty result, return None
-        # Remark: apparently ST_IsEmpty of spatialite doesn't work (in combination with
+        # Remark: apparently ST_IsEmpty of SpatiaLite doesn't work (in combination with
         # gpkg and/or wkb?).
         if result is None or result.is_empty:
             return None
@@ -165,7 +165,7 @@ def gfo_split(
         blade_wkb: Geometry to use as a blade in wkb format.
 
     Returns:
-        Return the geopetry split by the blade. If geom was completely removed due to
+        Return the geometry split by the blade. If geom was completely removed due to
             the split being applied, NULL is returned.
     """
     try:
@@ -205,7 +205,7 @@ def gfo_split(
 
         # If an empty result, return None
         # Remark: tried to return empty geometry an empty GeometryCollection, but
-        # apparentle ST_IsEmpty of spatialite doesn't work (in combination with gpkg
+        # apparentle ST_IsEmpty of SpatiaLite doesn't work (in combination with gpkg
         # and/or wkb?).
         if result is None or result.is_empty:
             return None

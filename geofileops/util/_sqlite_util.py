@@ -1,4 +1,4 @@
-"""Module containing utilities regarding sqlite/spatialite files."""
+"""Module containing utilities regarding SQLite/SpatiaLite files."""
 
 import enum
 import logging
@@ -40,7 +40,7 @@ class EmptyResultError(Exception):
 
 
 def spatialite_version_info() -> dict[str, str]:
-    """Returns the versions of the spatialite modules.
+    """Returns the versions of the SpatiaLite modules.
 
     Versions returned: spatialite_version, geos_version.
 
@@ -108,14 +108,14 @@ def add_gpkg_ogr_contents(
     Args:
         database: The database to add the gpkg_ogr_contents to. This can be a path to a
             file or an sqlite3.Connection object. If it is a connection, it does not
-            need to have spatialite loaded and it won't be closed when returning.
+            need to have SpatiaLite loaded and it won't be closed when returning.
         layer: The name of the layer to add to the gpkg_ogr_contents table. If None,
             only the table will be created.
         force_update: True to update the data if the layer already exists. Defaults to
             False.
 
     Raises:
-        RuntimeError: An error occured while creating the table.
+        RuntimeError: An error occurred while creating the table.
     """
     if isinstance(database, sqlite3.Connection):
         # If a connection is passed, use it
@@ -203,18 +203,18 @@ def add_gpkg_ogr_contents(
 def connect(
     path: Union[Path, "os.PathLike[Any]"], use_spatialite: bool = True
 ) -> sqlite3.Connection:
-    """Connect to an existing spatialite database file.
+    """Connect to an existing SpatiaLite database file.
 
-    Spatialite is loaded by default, and if the file is a geopackage, geopackage mode
+    SpatiaLite is loaded by default, and if the file is a geopackage, geopackage mode
     is enabled.
 
     Args:
         path: The path to the database file.
-        use_spatialite: True to load spatialite extension. Defaults to True.
+        use_spatialite: True to load SpatiaLite extension. Defaults to True.
 
     Raises:
         FileNotFoundError: If the database file doesn't exist.
-        RuntimeError: An error occured while connecting to the database.
+        RuntimeError: An error occurred while connecting to the database.
 
     Returns:
         The connection to the database.
@@ -290,7 +290,7 @@ def create_new_spatialdb(
     crs_epsg: int | None = None,
     filetype: str | None = None,
 ) -> sqlite3.Connection:
-    """Create a new spatialite database file and returns an open connection to it.
+    """Create a new SpatiaLite database file and returns an open connection to it.
 
     Notes:
         - the bounds filled out in the gpkg_contents table will be the bounds of the crs
@@ -300,14 +300,14 @@ def create_new_spatialdb(
         crs_epsg: CRS to add to the crs reference layer. Defaults to None.
         filetype: Filetype of the spatial database to create. If specified, takes
             precendence over the suffix of the path. Possible values are "gpkg" and
-            "sqlite". Defaults to None.
+            "SQLite". Defaults to None.
 
     Raises:
         ValueError: An invalid parameter value is passed.
-        RuntimeError: An error occured while creating the database.
+        RuntimeError: An error occurred while creating the database.
 
     Returns:
-        The connection to the created database. Spatialite will be loaded on the
+        The connection to the created database. SpatiaLite will be loaded on the
             connection.
     """
     # Check input parameters
@@ -331,7 +331,7 @@ def create_new_spatialdb(
     conn = sqlite3.connect(path)
     sql = None
     try:
-        # Load spatialite extension. Enabling geopackage mode is only possible after the
+        # Load SpatiaLite extension. Enabling geopackage mode is only possible after the
         # typical GPKG metadata tables are created.
         load_spatialite(conn, enable_gpkg_mode=False)
 
@@ -408,14 +408,14 @@ def create_new_spatialdb(
 
 
 def get_column_types(database: Path, table: str) -> dict[str, str]:
-    """Get the column types of a table in a sqlite database.
+    """Get the column types of a table in a SQLite database.
 
     Args:
-        database: The path to the sqlite database.
+        database: The path to the SQLite database.
         table: The name of the table to get the column types from.
 
     Raises:
-        RuntimeError: An error occured while fetching the column types.
+        RuntimeError: An error occurred while fetching the column types.
 
     Returns:
         A dict with the column names as keys and the column types as values.
@@ -458,7 +458,7 @@ def get_columns(
             return "gpkg"
         return path.suffix.lstrip(".")
 
-    # Connect to/create sqlite main database
+    # Connect to/create SQLite main database
     conn = None
     if "main" in input_databases:
         # If an input database is main, use it as the main database
@@ -491,7 +491,7 @@ def get_columns(
         sql = "BEGIN TRANSACTION;"
         conn.execute(sql)
 
-        # Prepare sql statement for execute
+        # Prepare SQL statement for execute
         sql_stmt_prepared = sql_stmt.format(batch_filter="")
 
         # Log explain plan if debug logging enabled.
@@ -509,7 +509,7 @@ def get_columns(
 
         # Create temp table to get the column names + general data types
         # + fetch one row to use it to determine geometrytype.
-        # Remark: specify redundant OFFSET 0 to keep sqlite from flattings the subquery.
+        # Remark: specify redundant OFFSET 0 to prevent SQLite flattening the subquery.
         sql = f"""
             CREATE TEMPORARY TABLE tmp AS
             SELECT *
@@ -618,7 +618,7 @@ def copy_table(
 
     Notes:
         - At the moment only appending to an existing table is supported.
-        - At the moment only copying from one sqlite file to another is supported.
+        - At the moment only copying from one SQLite file to another is supported.
 
     Args:
         input_path: The path to the input SQLite database.
@@ -642,7 +642,7 @@ def copy_table(
     if input_path.resolve() == output_path.resolve():
         raise ValueError(f"Input and output paths cannot be the same: {input_path}")
 
-    # Connect with spatialite loaded, as get_total_bounds needs spatialite
+    # Connect with SpatiaLite loaded, as get_total_bounds needs SpatiaLite
     conn = connect(output_path, use_spatialite=True)
 
     # Execute the insert statement
@@ -818,7 +818,7 @@ def create_table_as_sql(
         # Output file doesn't exist yet: create and init it
         conn = create_new_spatialdb(path=output_path, crs_epsg=output_crs)
     else:
-        # Output file exists: open it with spatialite loaded
+        # Output file exists: open it with SpatiaLite loaded
         conn = connect(output_path, use_spatialite=True)
 
     sql = None
@@ -832,8 +832,8 @@ def create_table_as_sql(
 
         # Connect to output database file so it is main, otherwise the
         # gpkg... functions don't work
-        # Remark: sql statements using knn only work if they are main, so they
-        # are executed with ogr, as the output needs to be main as well :-(.
+        # Remark: SQL statements using knn only work if they are main, so they
+        # are executed with OGR, as the output needs to be main as well :-(.
         output_databasename = "main"
 
         # Attach to all input databases
@@ -856,7 +856,7 @@ def create_table_as_sql(
 
         # Now we can create the table
         # Create output table using the gpkgAddGeometryColumn() function
-        # Problem: the spatialite function gpkgAddGeometryColumn() doesn't support
+        # Problem: the SpatiaLite function gpkgAddGeometryColumn() doesn't support
         # layer names with special characters (eg. '-')...
         # Solution: mimic the behaviour of gpkgAddGeometryColumn manually.
         # Create table without geom column
@@ -936,8 +936,8 @@ def create_table_as_sql(
 
                 # Geometry triggers were removed from the GPKG specs in 1.2!
                 # Remark: this only works on the main database!
-                # sql = f"SELECT gpkgAddGeometryTriggers('{output_layer}', 'geom');"
-                # conn.execute(sql)
+                # SQL = f"SELECT gpkgAddGeometryTriggers('{output_layer}', 'geom');"
+                # conn.execute(SQL)
 
         elif output_suffix_lower == ".sqlite":
             # Create geom metadata if there is one
@@ -950,7 +950,7 @@ def create_table_as_sql(
                 """
                 conn.execute(sql)
 
-        # Insert data using the sql statement specified
+        # Insert data using the SQL statement specified
         try:
             columns_for_insert = [f'"{column}"' for column in column_types]
             sql = (
@@ -1089,7 +1089,7 @@ def get_gpkg_content(
         # If a connection is passed, use it
         conn = database
     else:
-        # Otherwise create a new connection, but we don't need spatialite here
+        # Otherwise create a new connection, but we don't need SpatiaLite here
         conn = sqlite3.connect(database)
 
     sql = None
@@ -1138,7 +1138,7 @@ def get_gpkg_contents(
         # If a connection is passed, use it
         conn = database
     else:
-        # Otherwise create a new connection, but we don't need spatialite here
+        # Otherwise create a new connection, but we don't need SpatiaLite here
         conn = sqlite3.connect(database)
 
     sql = None
@@ -1194,7 +1194,7 @@ def get_gpkg_geometry_column_info(
         # If a connection is passed, use it
         conn = database
     else:
-        # Otherwise create a new connection, but we don't need spatialite here
+        # Otherwise create a new connection, but we don't need SpatiaLite here
         conn = sqlite3.connect(database)
 
     sql = None
@@ -1229,7 +1229,7 @@ def get_gpkg_ogr_contents(path: Path) -> dict[str, dict]:
     Returns:
         The contents of the geopackage.
     """
-    # Connect to database file, we don't need spatialite here
+    # Connect to database file, we don't need SpatiaLite here
     conn = sqlite3.connect(path)
 
     sql = None
@@ -1257,7 +1257,7 @@ def get_tables(path: Path) -> list[str]:
     Returns:
         The list of all tables in the database.
     """
-    # Connect to database file, we don't need spatialite here
+    # Connect to database file, we don't need SpatiaLite here
     conn = sqlite3.connect(path)
 
     sql = None
@@ -1299,7 +1299,7 @@ def get_gpkg_total_bounds(
             # If a connection is passed, use it
             conn = database
         else:
-            # Connect with spatialite loaded
+            # Connect with SpatiaLite loaded
             conn = connect(database, use_spatialite=True)
 
         if geometry_column is None:
@@ -1337,7 +1337,7 @@ def test_data_integrity(path: Path, use_spatialite: bool = True) -> None:
     # Get list of layers in database
     layers = gfo.listlayers(path=path)
 
-    # Connect to database file, with spatialite if needed
+    # Connect to database file, with SpatiaLite if needed
     conn = connect(path, use_spatialite=use_spatialite)
     sql = None
 
@@ -1369,7 +1369,7 @@ def set_performance_options(
     profile: SqliteProfile | None = None,
     database_names: list[str] | None = None,
 ) -> None:
-    """Set some performance related PRAGMA's on the sqlite connection."""
+    """Set some performance related PRAGMA's on the SQLite connection."""
     database_names = database_names or []
     try:
         # Set cache size to 128 MB (in kibibytes)
@@ -1382,7 +1382,7 @@ def set_performance_options(
         sql = f"PRAGMA soft_heap_limit={1024 * 1024 * 1024};"
         conn.execute(sql)
 
-        # Use the sqlite profile specified
+        # Use the SQLite profile specified
         if profile is not None and profile == SqliteProfile.SPEED:
             # Use memory mapped IO: much faster for calculations
             # (max 30GB)
@@ -1406,10 +1406,10 @@ def set_performance_options(
 
 
 def load_spatialite(conn: sqlite3.Connection, enable_gpkg_mode: bool) -> None:
-    """Load mod_spatialite for an existing sqlite connection.
+    """Load mod_spatialite for an existing SQLite connection.
 
     Args:
-        conn: Sqlite connection.
+        conn: SQLite connection.
         enable_gpkg_mode: True if the database is a GeoPackage and GeoPackage mode
             should be activated.
     """
