@@ -93,14 +93,14 @@ def spatialite_version_info() -> dict[str, str]:
 
     if not spatialite_version:  # pragma: no cover
         warnings.warn(
-            "empty gdal spatialite version: probably a geofileops dependency was "
+            "empty GDAL SpatiaLite version: probably a geofileops dependency was "
             "not installed correctly: check the installation instructions in the "
             "geofileops docs.",
             stacklevel=1,
         )
     if not geos_version:  # pragma: no cover
         warnings.warn(
-            "empty gdal spatialite GEOS version: probably a geofileops dependency was "
+            "empty GDAL SpatiaLite GEOS version: probably a geofileops dependency was "
             "not installed correctly: check the installation instructions in the "
             "geofileops docs.",
             stacklevel=1,
@@ -552,10 +552,10 @@ def vector_translate(
     # VectorTranslate, so you then you would lose necessary details!
     # Solution: have GDAL log everything to a file using the CPL_LOG config setting,
     # and if an error occurs, add the contents of the log file to the exception.
-    # I also tried using gdal.ConfigurePythonLogging, but with enable_debug=True all
+    # I also tried using `gdal.ConfigurePythonLogging`, but with enable_debug=True all
     # GDAL debug logging is always logged, which is quite verbose and messy, and
     # with enable_debug=True nothing is logged. In addition, after
-    # gdal.ConfigurePythonLogging is called, the CPL_LOG config setting is ignored.
+    # `gdal.ConfigurePythonLogging` is called, the CPL_LOG config setting is ignored.
     if "CPL_LOG" not in config_options:
         gdal_cpl_log_dir = ConfigOptions.get_tmp_dir / "gdal_cpl_log"
         gdal_cpl_log_dir.mkdir(parents=True, exist_ok=True)
@@ -685,7 +685,7 @@ def vector_translate(
             datasource_layer = None
 
             # Consolidate all parameters
-            # First take copy of args, because gdal.VectorTranslateOptions adds all
+            # First take copy of args, because `gdal.VectorTranslateOptions` adds all
             # other parameters to the list passed (by ref)!!!
             args_copy = list(args)
             options = gdal.VectorTranslateOptions(

@@ -70,14 +70,14 @@ def spatialite_version_info() -> dict[str, str]:
 
     if not spatialite_version:  # pragma: no cover
         warnings.warn(
-            "empty sqlite3 spatialite version: probably a geofileops dependency was "
+            "empty sqlite3 SpatiaLite version: probably a geofileops dependency was "
             "not installed correctly: check the installation instructions in the "
             "geofileops docs.",
             stacklevel=1,
         )
     if not geos_version:  # pragma: no cover
         warnings.warn(
-            "empty sqlite3 spatialite GEOS version: probably a geofileops dependency "
+            "empty sqlite3 SpatiaLite GEOS version: probably a geofileops dependency "
             "was not installed correctly: check the installation instructions in the "
             "geofileops docs.",
             stacklevel=1,

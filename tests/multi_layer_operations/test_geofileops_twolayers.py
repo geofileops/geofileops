@@ -1525,8 +1525,8 @@ def test_join_nearest(tmp_path, suffix, epsg):
     "kwargs, error",
     [
         ({"expand": True}, "distance is mandatory"),
-        ({"expand": False}, "distance is mandatory with spatialite >= 5.1"),
-        ({"distance": 1000}, "expand is mandatory with spatialite >= 5.1"),
+        ({"expand": False}, "distance is mandatory with SpatiaLite >= 5.1"),
+        ({"distance": 1000}, "expand is mandatory with SpatiaLite >= 5.1"),
         ({"distance": 1000, "expand": True}, None),
     ],
 )

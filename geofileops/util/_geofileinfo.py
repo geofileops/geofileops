@@ -239,7 +239,7 @@ def get_driver(path: Union[str, "os.PathLike[Any]"]) -> str:
         <a href="https://gdal.org/en/stable/user/virtual_file_systems.html" target="_blank">GDAL vsi</a>
 
     """  # noqa: E501
-    # gdal.OpenEx is relatively slow on windows, so for straightforward cases, avoid it.
+    # `gdal.OpenEx` is relatively slow on Windows, so avoid it for simple cases.
     suffix = GeoPath(path).suffix_full.lower()
     if suffix in (".gpkg", ".gpkg.zip"):
         return "GPKG"

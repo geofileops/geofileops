@@ -318,8 +318,8 @@ def subdivide(
         return result[0]
 
     # Explode because
-    #   - they will be exploded anyway by spatialite.ST_Collect
-    #   - spatialite.ST_AsBinary and/or spatialite.ST_GeomFromWkb don't seem
+    #   - they will be exploded anyway by `spatialite.ST_Collect`
+    #   - `spatialite.ST_AsBinary` and/or `spatialite.ST_GeomFromWkb` don't seem
     #     to handle nested collections well.
     return cast("BaseGeometry", shapely.geometrycollections(result))
 

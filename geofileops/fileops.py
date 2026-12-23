@@ -3325,7 +3325,7 @@ def copy_layer(
 
         except Exception as ex:
             logger.info(
-                f"Failed to copy data directly in sqlite, retry with gdal: {ex}"
+                f"Failed to copy data directly in SQLite, retry with GDAL: {ex}"
             )
 
     options = _ogr_util._prepare_gdal_options(options)

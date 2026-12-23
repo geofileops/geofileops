@@ -37,14 +37,14 @@ def _pyogrio_spatialite_version_info() -> dict[str, str]:
 
     if not spatialite_version:  # pragma: no cover
         warnings.warn(
-            "empty pyogrio spatialite version: probably a geofileops dependency was "
+            "empty pyogrio SpatiaLite version: probably a geofileops dependency was "
             "not installed correctly: check the installation instructions in the "
             "geofileops docs.",
             stacklevel=1,
         )
     if not geos_version:  # pragma: no cover
         warnings.warn(
-            "empty pyogrio spatialite GEOS version: probably a geofileops dependency "
+            "empty pyogrio SpatiaLite GEOS version: probably a geofileops dependency "
             "was not installed correctly: check the installation instructions in the "
             "geofileops docs.",
             stacklevel=1,
@@ -72,7 +72,7 @@ if multiprocessing.parent_process() is None:
         or pyogrio_spatialite_version != gdal_spatialite_version
     ):  # pragma: no cover
         warnings.warn(
-            f"different spatialite versions loaded: {pyogrio_spatialite_version=} vs "
+            f"different SpatiaLite versions loaded: {pyogrio_spatialite_version=} vs "
             f"{_compat.sqlite3_spatialite_version=} vs {gdal_spatialite_version=}",
             stacklevel=1,
         )

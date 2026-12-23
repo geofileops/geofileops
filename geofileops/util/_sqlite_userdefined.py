@@ -260,8 +260,8 @@ def gfo_subdivide(geom_wkb: bytes | None, coords: int = 2000) -> bytes | None:
             return shapely.to_wkb(result[0])
 
         # Explode because
-        #   - they will be exploded anyway by spatialite.ST_Collect
-        #   - spatialite.ST_AsBinary and/or spatialite.ST_GeomFromWkb don't seem to
+        #   - they will be exploded anyway by `spatialite.ST_Collect`
+        #   - `spatialite.ST_AsBinary` and/or `spatialite.ST_GeomFromWkb` don't seem to
         #     handle nested collections well.
         return shapely.to_wkb(
             shapely.GeometryCollection(shapely.get_parts(result).tolist())

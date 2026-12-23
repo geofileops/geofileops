@@ -2633,9 +2633,9 @@ def join_nearest(
         input2_layer = gfo.get_only_layer(input2_path)
 
     if distance is None:
-        raise ValueError("distance is mandatory with spatialite >= 5.1")
+        raise ValueError("distance is mandatory with SpatiaLite >= 5.1")
     if expand is None:
-        raise ValueError("expand is mandatory with spatialite >= 5.1")
+        raise ValueError("expand is mandatory with SpatiaLite >= 5.1")
     expand_int = 1 if expand else False
 
     # Prepare input files
