@@ -561,12 +561,12 @@ def _test_export_by_location_for_wkts(
     """Helper function to run export_by_location with wkt geometries as input.
 
     Args:
-        tmp_path: temporary directory to write files to.
-        input_to_select_from_wkts: list of wkt strings to use as input_to_select_from.
-        input_to_compare_with_wkts: list of wkt strings to use as input_to_compare_with.
-        spatial_relations_query: the spatial relations query to use.
-        subdivide_coords: value to use for the subdivide_coords parameter.
-        exp_featurecount: the number of features expected in the output file.
+        tmp_path: Temporary directory to write files to.
+        input_to_select_from_wkts: List of wkt strings to use as input_to_select_from.
+        input_to_compare_with_wkts: List of wkt strings to use as input_to_compare_with.
+        spatial_relations_query: The spatial relations query to use.
+        subdivide_coords: Value to use for the subdivide_coords parameter.
+        exp_featurecount: The number of features expected in the output file.
     """
     # Prepare input_to_select_from file
     input_to_select_from_path = tmp_path / "input_to_select_from.gpkg"
@@ -611,15 +611,15 @@ def _test_export_by_location(
     """Helper function to test export_by_location with basic parameters.
 
     Args:
-        input_to_select_from_path: input file to select from.
-        input_to_compare_with_path: input file to compare with.
-        output_path: output file to write to.
-        spatial_relations_query: spatial relations query to use.
-        area_inters_column_name: the name of the column to use for the area of the
+        input_to_select_from_path: Input file to select from.
+        input_to_compare_with_path: Input file to compare with.
+        output_path: Output file to write to.
+        spatial_relations_query: Spatial relations query to use.
+        area_inters_column_name: The name of the column to use for the area of the
             intersection.
-        subdivide_coords: the number of coordinates to use to subdivide the geometries
+        subdivide_coords: The number of coordinates to use to subdivide the geometries
             in input_to_compare_with_path.
-        exp_featurecount: the number of features expected in the output file.
+        exp_featurecount: The number of features expected in the output file.
     """
     input_layerinfo = gfo.get_layerinfo(input_to_select_from_path)
     batchsize = math.ceil(input_layerinfo.featurecount / 2)

@@ -23,11 +23,11 @@ def get_geometrytypes(
     """Determine the geometry types in the GeoDataFrame.
 
     Args:
-        geoseries: input geoseries.
+        geoseries: Input geoseries.
         ignore_empty_geometries: True to ignore empty geometries. Defaults to True.
 
     Returns:
-        the geometry types in the geoseries.
+        The geometry types in the geoseries.
     """
     if ignore_empty_geometries is True:
         input_geoseries = geoseries[~geoseries.is_empty]
@@ -64,7 +64,7 @@ def harmonize_geometrytypes(
             Defaults to False.
 
     Returns:
-        the harmonized geoseries if possible, otherwise the original one.
+        The harmonized geoseries if possible, otherwise the original one.
     """
     # Get unique list of geometrytypes in gdf
     geometrytypes = get_geometrytypes(geoseries)
@@ -274,11 +274,11 @@ def subdivide(
     Check out commits in https://github.com/geofileops/geofileops/pull/433
 
     Args:
-        geom: the geometry to subdivide
-        num_coords_max: the maximum number of coordinates per geometry
+        geom: The geometry to subdivide
+        num_coords_max: The maximum number of coordinates per geometry
 
     Returns:
-        the subdivided geometry as a GeometryCollection or None if the input was None.
+        The subdivided geometry as a GeometryCollection or None if the input was None.
     """
     if geom is None or geom.is_empty:
         return geom
@@ -330,11 +330,11 @@ def subdivide_vectorized(
     """Subdivide the input geometries into smaller parts.
 
     Args:
-        geom: the geometries to subdivide
-        num_coords_max: maximum number of coordinates per geometry
+        geom: The geometries to subdivide
+        num_coords_max: Maximum number of coordinates per geometry
 
     Returns:
-        the subdivided geometries as GeometryCollections
+        The subdivided geometries as GeometryCollections
     """
     if geom is None:
         return None

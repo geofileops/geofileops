@@ -60,10 +60,10 @@ class TestFile(enum.Enum):
         """Create a test file.
 
         Args:
-            value: the value of the enum member.
-            url: the url to download the test file from.
-            filename: the filename to save the downloaded file as.
-            descr: a description of the test file, if available.
+            value: The value of the enum member.
+            url: The url to download the test file from.
+            filename: The filename to save the downloaded file as.
+            descr: A description of the test file, if available.
         """
         self._value_ = value
         self.url = url
@@ -74,7 +74,7 @@ class TestFile(enum.Enum):
         """Creates the test file.
 
         Args:
-            output_dir: the directory to write the file to.
+            output_dir: The directory to write the file to.
 
         Returns:
             The path to the file + a description of the test file.
@@ -105,16 +105,16 @@ def create_testfile(
     """Creates a test file.
 
     Args:
-        bbox: the bounding box of the test file.
-        geoms: the number of geometries to generate.
-        polys_per_geom: the number of polygons to use per geometry. If > 1,
+        bbox: The bounding box of the test file.
+        geoms: The number of geometries to generate.
+        polys_per_geom: The number of polygons to use per geometry. If > 1,
             MultiPolygons will be created.
-        points_per_poly: indication of the number of points each polygon should consist
+        points_per_poly: Indication of the number of points each polygon should consist
             of.
-        poly_width: the width of the polygons. Defaults to 30000.
-        poly_height: the height of the polygons. Defaults to 30000.
-        crs: the crs of the test file. Defaults to None.
-        dst_dir: the directory to write the file to.
+        poly_width: The width of the polygons. Defaults to 30000.
+        poly_height: The height of the polygons. Defaults to 30000.
+        crs: The crs of the test file. Defaults to None.
+        dst_dir: The directory to write the file to.
 
     Returns:
         The path to the file + a description of the test file.
@@ -368,13 +368,13 @@ def _download_samplefile(url: str, dst_name: str, dst_dir: Path | None = None) -
     the file type as determined by the suffix of dst_name.
 
     Args:
-        url: the url of the file to download.
-        dst_name: the name of the destination file.
-        dst_dir: the dir to downloaded the sample file to. If it is None, a dir in the
+        url: The url of the file to download.
+        dst_name: The name of the destination file.
+        dst_dir: The dir to downloaded the sample file to. If it is None, a dir in the
             default tmp location will be used. Defaults to None.
 
     Returns:
-        the path to the downloaded sample file.
+        The path to the downloaded sample file.
     """
     # If the destination path is a directory, use the default file name
     dst_path = _prepare_dst_path(dst_name, dst_dir)

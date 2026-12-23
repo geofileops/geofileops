@@ -163,14 +163,14 @@ class GeofileInfo:
     """A data object containing meta-information about a geofile.
 
     Attributes:
-        driver: the relevant gdal driver for the file.
+        driver: The relevant gdal driver for the file.
     """
 
     def __init__(self, path: Union[str, "os.PathLike[Any]"]) -> None:
         """Constructor of Layerinfo.
 
         Args:
-            path: the path to the file.
+            path: The path to the file.
         """
         self.path = path
         self.driver = get_driver(path=path)
@@ -321,9 +321,9 @@ def get_geofileinfo(path: Union[str, "os.PathLike[Any]"]) -> GeofileInfo:
     the future.
 
     Args:
-        path: the path to the file.
+        path: The path to the file.
 
     Returns:
-        the information about the geofile.
+        The information about the geofile.
     """
     return GeofileInfo(path=path)

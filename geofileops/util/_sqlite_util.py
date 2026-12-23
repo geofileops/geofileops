@@ -45,10 +45,10 @@ def spatialite_version_info() -> dict[str, str]:
     Versions returned: spatialite_version, geos_version.
 
     Raises:
-        RuntimeError: if a runtime dependency is not available.
+        RuntimeError: If a runtime dependency is not available.
 
     Returns:
-        a dict with the version of the runtime dependencies.
+        A dict with the version of the runtime dependencies.
     """
     test_path = Path(__file__).resolve().parent / "test.gpkg"
     conn = sqlite3.connect(test_path)
@@ -106,16 +106,16 @@ def add_gpkg_ogr_contents(
     If the table doesn't exist yet, it will be created.
 
     Args:
-        database: the database to add the gpkg_ogr_contents to. This can be a path to a
+        database: The database to add the gpkg_ogr_contents to. This can be a path to a
             file or an sqlite3.Connection object. If it is a connection, it does not
             need to have spatialite loaded and it won't be closed when returning.
-        layer: the name of the layer to add to the gpkg_ogr_contents table. If None,
+        layer: The name of the layer to add to the gpkg_ogr_contents table. If None,
             only the table will be created.
         force_update: True to update the data if the layer already exists. Defaults to
             False.
 
     Raises:
-        RuntimeError: an error occured while creating the table.
+        RuntimeError: An error occured while creating the table.
     """
     if isinstance(database, sqlite3.Connection):
         # If a connection is passed, use it
@@ -209,15 +209,15 @@ def connect(
     is enabled.
 
     Args:
-        path: the path to the database file.
+        path: The path to the database file.
         use_spatialite: True to load spatialite extension. Defaults to True.
 
     Raises:
-        FileNotFoundError: if the database file doesn't exist.
-        RuntimeError: an error occured while connecting to the database.
+        FileNotFoundError: If the database file doesn't exist.
+        RuntimeError: An error occured while connecting to the database.
 
     Returns:
-        the connection to the database.
+        The connection to the database.
     """
     if not Path(path).exists():
         raise FileNotFoundError(f"Database file not found: {path}")
@@ -240,10 +240,10 @@ def get_journal_mode(path: Union[Path, "os.PathLike[Any]"]) -> str:
     """Return the journal mode of an existing SQLite database file.
 
     Args:
-        path: the path to the database file.
+        path: The path to the database file.
 
     Returns:
-        the journal mode (always uppercase).
+        The journal mode (always uppercase).
     """
     conn = connect(path, use_spatialite=False)
     try:
@@ -263,11 +263,11 @@ def set_journal_mode(
     SQLite may keep the existing mode if it cannot apply the requested one.
 
     Args:
-        path: the path to the database file.
-        journal_mode: the requested journal mode (case insensitive).
+        path: The path to the database file.
+        journal_mode: The requested journal mode (case insensitive).
 
     Returns:
-        the effective journal mode after setting it (always uppercase).
+        The effective journal mode after setting it (always uppercase).
     """
     valid_modes = get_args(set_journal_mode.__annotations__["journal_mode"])
     if journal_mode.upper() not in valid_modes:
@@ -296,18 +296,18 @@ def create_new_spatialdb(
         - the bounds filled out in the gpkg_contents table will be the bounds of the crs
 
     Args:
-        path: the path the create the database file.
-        crs_epsg: crs to add to the crs reference layer. Defaults to None.
-        filetype: filetype of the spatial database to create. If specified, takes
+        path: The path the create the database file.
+        crs_epsg: CRS to add to the crs reference layer. Defaults to None.
+        filetype: Filetype of the spatial database to create. If specified, takes
             precendence over the suffix of the path. Possible values are "gpkg" and
             "sqlite". Defaults to None.
 
     Raises:
-        ValueError: an invalid parameter value is passed.
-        RuntimeError: an error occured while creating the database.
+        ValueError: An invalid parameter value is passed.
+        RuntimeError: An error occured while creating the database.
 
     Returns:
-        the connection to the created database. Spatialite will be loaded on the
+        The connection to the created database. Spatialite will be loaded on the
             connection.
     """
     # Check input parameters
@@ -411,14 +411,14 @@ def get_column_types(database: Path, table: str) -> dict[str, str]:
     """Get the column types of a table in a sqlite database.
 
     Args:
-        database: the path to the sqlite database.
-        table: the name of the table to get the column types from.
+        database: The path to the sqlite database.
+        table: The name of the table to get the column types from.
 
     Raises:
-        RuntimeError: an error occured while fetching the column types.
+        RuntimeError: An error occured while fetching the column types.
 
     Returns:
-        a dict with the column names as keys and the column types as values.
+        A dict with the column names as keys and the column types as values.
     """
     column_types = {}
 
@@ -761,13 +761,13 @@ def create_table_as_sql(
     """Execute sql statement and save the result in the output file.
 
     Args:
-        input_databases: dict with the database name(s) and path(s) to the input
+        input_databases: Dict with the database name(s) and path(s) to the input
             database(s).
-        output_path: the path where the output file needs to be created/appended.
+        output_path: The path where the output file needs to be created/appended.
         sql_stmt: SELECT statement to run on the input files.
-        output_layer: layer/table name to use.
-        output_geometrytype: geometry type of the output.
-        output_crs: epsg code of crs of the output file.
+        output_layer: Layer/table name to use.
+        output_geometrytype: Geometry type of the output.
+        output_crs: EPSG code of crs of the output file.
         append: True to append to an existing file. Defaults to False.
         update: True to append to an existing layer. Defaults to False.
         create_spatial_index: True to create a spatial index on the output layer.
@@ -780,14 +780,14 @@ def create_table_as_sql(
             of {"columnname": "datatype"}. If the data type of (some) columns is not
             specified, it it automatically determined as good as possible. Defaults to
             None.
-        profile: the set of PRAGMA's to use when creating the table.
+        profile: The set of PRAGMA's to use when creating the table.
             SqliteProfile.DEFAULT will use default setting. SqliteProfile.SPEED uses
             settings optimized for speed, but will be less save regarding transaction
             safety,... Defaults to SqliteProfile.DEFAULT.
 
     Raises:
-        ValueError: invalid (combinations of) parameters passed.
-        EmptyResultError: the sql_stmt didn't return any rows.
+        ValueError: Invalid (combinations of) parameters passed.
+        EmptyResultError: The sql_stmt didn't return any rows.
     """
     # Check input parameters
     if append is True or update is True:
@@ -1075,14 +1075,14 @@ def get_gpkg_content(
         - srs_id: Spatial Reference System Identifier.
 
     Args:
-        database: file path or connection to the geopackage. If a connection is passed,
+        database: File path or connection to the geopackage. If a connection is passed,
             it is not closed by this function.
-        table_name: name of the table to get the contents for.
-        db_name: name of the database to use in case of an attached database. Defaults
+        table_name: Name of the table to get the contents for.
+        db_name: Name of the database to use in case of an attached database. Defaults
             to "main".
 
     Returns:
-        the information for the specified table.
+        The information for the specified table.
 
     """
     if isinstance(database, sqlite3.Connection):
@@ -1126,12 +1126,12 @@ def get_gpkg_contents(
     """Get the contents of the gpkg_contents table of a geopackage.
 
     Args:
-        database: file path or connection to the geopackage.
-        database_name: name of the database to use in case of an attached database.
+        database: File path or connection to the geopackage.
+        database_name: Name of the database to use in case of an attached database.
             Defaults to "main".
 
     Returns:
-        the contents of the geopackage.
+        The contents of the geopackage.
 
     """
     if isinstance(database, sqlite3.Connection):
@@ -1181,13 +1181,13 @@ def get_gpkg_geometry_column_info(
         - m: Whether the geometry has M (measure) values.
 
     Args:
-        database: file path or connection to the geopackage.
-        table_name: name of the table to get the geometry columns for.
-        db_name: name of the database to use in case of an attached database. Defaults
+        database: File path or connection to the geopackage.
+        table_name: Name of the table to get the geometry columns for.
+        db_name: Name of the database to use in case of an attached database. Defaults
             to "main".
 
     Returns:
-        the geometry columns for the specified table.
+        The geometry columns for the specified table.
 
     """
     if isinstance(database, sqlite3.Connection):
@@ -1224,10 +1224,10 @@ def get_gpkg_ogr_contents(path: Path) -> dict[str, dict]:
     """Get the contents of the gpkg_ogr_contents table of a geopackage.
 
     Args:
-        path: file path to the geopackage.
+        path: File path to the geopackage.
 
     Returns:
-        the contents of the geopackage.
+        The contents of the geopackage.
     """
     # Connect to database file, we don't need spatialite here
     conn = sqlite3.connect(path)
@@ -1252,10 +1252,10 @@ def get_tables(path: Path) -> list[str]:
     """List all tables in the database.
 
     Args:
-        path: file path to the database.
+        path: File path to the database.
 
     Returns:
-        the list of all tables in the database.
+        The list of all tables in the database.
     """
     # Connect to database file, we don't need spatialite here
     conn = sqlite3.connect(path)
@@ -1283,14 +1283,14 @@ def get_gpkg_total_bounds(
     """Get the total bounds of all layers in the geopackage.
 
     Args:
-        database: file path to the geopackage.
-        table_name: the table to get the total bounds of.
-        geometry_column: name of the geometry column. Defaults to "geom".
-        db_name: name of the database to use in case of an attached database. Defaults
+        database: File path to the geopackage.
+        table_name: The table to get the total bounds of.
+        geometry_column: Name of the geometry column. Defaults to "geom".
+        db_name: Name of the database to use in case of an attached database. Defaults
             to "main".
 
     Returns:
-        the total bounds as (minx, miny, maxx, maxy) or None if the table does not
+        The total bounds as (minx, miny, maxx, maxy) or None if the table does not
             contain any non-empty geometries.
     """
     sql = None

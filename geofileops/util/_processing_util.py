@@ -16,12 +16,12 @@ class PooledExecutorFactory:
     """Context manager to create a pooled executor.
 
     Args:
-        worker_type: type of executor pool to create. "threads" for a
+        worker_type: Type of executor pool to create. "threads" for a
             ThreadPoolExecutor, "processes" for a ProcessPoolExecutor.
         max_workers: Maximum number of workers. Defaults to None to get automatic
             determination.
         initializer: Function that does initialisations.
-        mp_context: multiprocessing context if processes are used. If None, "forkserver"
+        mp_context: Multiprocessing context if processes are used. If None, "forkserver"
             will be used on linux to avoid risks on getting deadlocks. Defaults to None.
 
     """
@@ -163,7 +163,7 @@ def setprocessnice(nice_value: int) -> None:
           results only to HIGH priority.
 
     Args:
-        nice_value: the niceness to be set.
+        nice_value: The niceness to be set.
     """
     if nice_value < -20 or nice_value > 19:
         raise ValueError(

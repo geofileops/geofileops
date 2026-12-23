@@ -81,9 +81,9 @@ class ParallelizationConfig:
                 Defaults to 100000.
             bytes_min_per_process: The minimum number of bytes needed for a geofileops
                 worker process. Defaults to None.
-            bytes_usable: the memory available for processing. Defaults to None, then
+            bytes_usable: The memory available for processing. Defaults to None, then
                 the free memory is automatically determined.
-            cpu_count: the number of CPU's available. Defaults to -1, then the cpu_count
+            cpu_count: The number of CPU's available. Defaults to -1, then the cpu_count
                 is determined automatically.
         """
         self.bytes_basefootprint = bytes_basefootprint
@@ -126,11 +126,11 @@ def _determine_nb_batches(
 
     Args:
         nb_rows_total: The total number of rows that will be processed
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. If -1: (try to)
+        batchsize: Indicative number of rows to process per batch. If -1: (try to)
             determine optimal size automatically using the heuristics in
             'parallelization_config'. Defaults to -1.
         parallelization_config: Configuration parameters to use to suggest
@@ -737,33 +737,35 @@ def _apply_geooperation_to_layer(
             input for the lambda function. If false, the row is the input.
 
     Args:
-        input_path: [description]
-        output_path: [description]
-        operation: the geo operation to apply.
-        operation_params: the parameters for the geo operation. Defaults to None.
-        input_layer: [description]. Defaults to None.
-        output_layer: [description]. Defaults to None.
+        input_path: The input file
+        output_path: The file to write the result to
+        operation: The geo operation to apply.
+        operation_params: The parameters for the geo operation. Defaults to None.
+        input_layer: Input layer name. If None, ``input_path`` should contain only one
+            layer. Defaults to None.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
+            Defaults to None.
         columns: If not None, only output the columns specified. Defaults to None.
         explodecollections: True to convert all multi-geometries to singular ones during
             the geooperation. Defaults to False.
         force_output_geometrytype: The output geometry type to force. If None, a
             best-effort guess is made. Defaults to None.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         keep_empty_geoms: True to keep rows with empty/null geometries in the output.
             Defaults to False.
-        where_post: sql filter to apply after all other processing, including e.g.
+        where_post: SQL filter to apply after all other processing, including e.g.
             explodecollections. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller nb_parallel, will reduce the memory
             usage. Defaults to -1: (try to) determine optimal size automatically.
-        force: [description]. Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
         tmp_basedir: The directory to create the temporary directory in for this
             operation call. If None, it is created in the default geofileops temporary
             directory. Useful to keep all temporary files for an operation that uses

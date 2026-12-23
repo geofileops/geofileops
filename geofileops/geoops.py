@@ -76,29 +76,29 @@ def dissolve_within_distance(
       - Keywords: merge, dissolve, aggregate, snap, close gaps, union
 
     Args:
-        input_path: the input file.
-        output_path: the file to write the result to.
-        distance: the maximum distance between geometries to be dissolved.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        input_path: The input file.
+        output_path: The file to write the result to.
+        distance: The maximum distance between geometries to be dissolved.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision. If
             ``close_boundary_gaps`` is False, the default, a ``gridsize`` > 0 (E.g.
             0.000001) should be specified, otherwise some boundary gaps in the input
             geometries could still be closed due to rounding side effects.
-        close_internal_gaps: also close gaps, strips or holes in the input geometries
+        close_internal_gaps: Also close gaps, strips or holes in the input geometries
             that are narrower than the ``distance`` specified. E.g. small holes, narrow
             strips starting at the boundary,... Defaults to False.
-        input_layer: input layer name. If None, ``input_path`` should contain only one
+        input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     See Also:
         * :func:`dissolve`: dissolve the input layer
@@ -424,17 +424,17 @@ def apply(
     the fid will be preserved. In other cases this will typically not be the case.
 
     Args:
-        input_path: the input file
-        output_path: the file to write the result to
-        func: lambda function to apply to the geometry column.
+        input_path: The input file
+        output_path: The file to write the result to
+        func: Lambda function to apply to the geometry column.
         only_geom_input: If True, only the geometry column is available. If False, the
             entire row is input. Remark: when False, the operation is 50% slower.
             Defaults to True.
-        input_layer: input layer name. If None, ``input_path`` should contain only one
+        input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        columns: list of columns to retain. If None, all standard columns are retained.
+        columns: List of columns to retain. If None, all standard columns are retained.
             In addition to standard columns, it is also possible to specify "fid", a
             unique index available in all input files. Note that the "fid" will be
             aliased eg. to "fid_1". Defaults to None.
@@ -442,7 +442,7 @@ def apply(
         force_output_geometrytype: The output geometry type to force. If None, a
             best-effort guess is made and will always result in a multi-type. Defaults
             to None.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         keep_empty_geoms: True to keep rows with empty/null geometries in the output.
@@ -450,14 +450,14 @@ def apply(
         where_post: SQL filter to apply after all other processing, including e.g.
             ``explodecollections``. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     See Also:
         * :func:`apply_vectorized`: apply a vectorized python function on the geometry
@@ -548,16 +548,16 @@ def apply_vectorized(
     .. versionadded:: 0.10.0
 
     Args:
-        input_path: the input file
-        output_path: the file to write the result to
-        func: vectorized lambda function to apply to the geometry column. Vectorized
+        input_path: The input file
+        output_path: The file to write the result to
+        func: Vectorized lambda function to apply to the geometry column. Vectorized
             means here that the function should accept a shapely geometry array as input
             and will return a shapely geometry for each item in the input array.
-        input_layer: input layer name. If None, ``input_path`` should contain only one
+        input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        columns: list of columns to retain. If None, all standard columns are retained.
+        columns: List of columns to retain. If None, all standard columns are retained.
             In addition to standard columns, it is also possible to specify "fid", a
             unique index available in all input files. Note that the "fid" will be
             aliased eg. to "fid_1". Defaults to None.
@@ -565,7 +565,7 @@ def apply_vectorized(
         force_output_geometrytype: The output geometry type to force. If None, a
             best-effort guess is made and will always result in a multi-type. Defaults
             to None.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         keep_empty_geoms: True to keep rows with empty/null geometries in the output.
@@ -573,14 +573,14 @@ def apply_vectorized(
         where_post: SQL filter to apply after all other processing, including e.g.
             ``explodecollections``. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     See Also:
         * :func:`apply`: apply a python function on the geometry column
@@ -657,13 +657,13 @@ def buffer(
     the fid will be preserved. In other cases this will typically not be the case.
 
     Args:
-        input_path: the input file
-        output_path: the file to write the result to
-        distance: the buffer size to apply. In projected coordinate systems this is
+        input_path: The input file
+        output_path: The file to write the result to
+        distance: The buffer size to apply. In projected coordinate systems this is
             typically in meter, in geodetic systems this is typically in degrees.
-        quadrantsegments: the number of points a quadrant needs to be approximated with
+        quadrantsegments: The number of points a quadrant needs to be approximated with
             for rounded styles. Defaults to 5.
-        endcap_style: buffer style to use for a point or the end points of a line.
+        endcap_style: Buffer style to use for a point or the end points of a line.
             Defaults to ROUND.
 
               * ROUND: for points and lines the ends are buffered rounded.
@@ -671,28 +671,28 @@ def buffer(
                 at the end points
               * SQUARE: a point becomes a square, a buffered line will end
                 flat at the end points, but elongated by ``distance``
-        join_style: buffer style to use for corners in a line or a polygon boundary.
+        join_style: Buffer style to use for corners in a line or a polygon boundary.
             Defaults to ROUND.
 
               * ROUND: corners in the result are rounded
               * MITRE: corners in the result are sharp
               * BEVEL: are flattened
-        mitre_limit: in case of ``join_style`` MITRE, if the spiky result for a sharp
+        mitre_limit: In case of ``join_style`` MITRE, if the spiky result for a sharp
             angle becomes longer than this ratio limit, it is "beveled" using this
             maximum ratio. Defaults to 5.0.
-        single_sided: only one side of the line is buffered, if distance is negative,
+        single_sided: Only one side of the line is buffered, if distance is negative,
             the left side, if distance is positive, the right hand side. Only relevant
             for line geometries. Defaults to False.
-        input_layer: input layer name. If None, ``input_path`` should contain only one
+        input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        columns: list of columns to retain. If None, all standard columns are retained.
+        columns: List of columns to retain. If None, all standard columns are retained.
             In addition to standard columns, it is also possible to specify "fid", a
             unique index available in all input files. Note that the "fid" will be
             aliased eg. to "fid_1". Defaults to None.
         explodecollections: True to output only simple geometries. Defaults to False.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         keep_empty_geoms: True to keep rows with empty/null geometries in the output.
@@ -700,14 +700,14 @@ def buffer(
         where_post: SQL filter to apply after all other processing, including e.g.
             ``explodecollections``. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     Notes:
         Using the different buffer style option parameters you can control how the
@@ -861,19 +861,19 @@ def clip_by_geometry(
     the fid will be preserved. In other cases this will typically not be the case.
 
     Args:
-        input_path: the input file
-        output_path: the file to write the result to
-        clip_geometry: the bounds or WKT geometry to clip with.
-        input_layer: input layer name. If None, ``input_path`` should contain only one
+        input_path: The input file
+        output_path: The file to write the result to
+        clip_geometry: The bounds or WKT geometry to clip with.
+        input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        columns: list of columns to retain. If None, all standard columns are retained.
+        columns: List of columns to retain. If None, all standard columns are retained.
             In addition to standard columns, it is also possible to specify "fid", a
             unique index available in all input files. Note that the "fid" will be
             aliased eg. to "fid_1". Defaults to None.
         explodecollections: True to output only simple geometries. Defaults to False.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     See Also:
         * :func:`clip`: clip geometries by the features in another layer
@@ -916,18 +916,18 @@ def convexhull(
     the fid will be preserved. In other cases this will typically not be the case.
 
     Args:
-        input_path: the input file
-        output_path: the file to write the result to
-        input_layer: input layer name. If None, ``input_path`` should contain only one
+        input_path: The input file
+        output_path: The file to write the result to
+        input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        columns: list of columns to retain. If None, all standard columns are retained.
+        columns: List of columns to retain. If None, all standard columns are retained.
             In addition to standard columns, it is also possible to specify "fid", a
             unique index available in all input files. Note that the "fid" will be
             aliased eg. to "fid_1". Defaults to None.
         explodecollections: True to output only simple geometries. Defaults to False.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         keep_empty_geoms: True to keep rows with empty/null geometries in the output.
@@ -935,14 +935,14 @@ def convexhull(
         where_post: SQL filter to apply after all other processing, including e.g.
             ``explodecollections``. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     .. |spatialite_reference_link| raw:: html
 
@@ -1000,17 +1000,17 @@ def delete_duplicate_geometries(
     the fid will be preserved. In other cases this will typically not be the case.
 
     Args:
-        input_path: the input file
-        output_path: the file to write the result to
-        input_layer: input layer name. If None, ``input_path`` should contain only one
+        input_path: The input file
+        output_path: The file to write the result to
+        input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        columns: list of columns to retain. If None, all standard columns are retained.
+        columns: List of columns to retain. If None, all standard columns are retained.
             In addition to standard columns, it is also possible to specify "fid", a
             unique index available in all input files. Note that the "fid" will be
             aliased eg. to "fid_1". Defaults to None.
-        priority_column: column to use as priority for keeping rows. Defaults to None.
+        priority_column: Column to use as priority for keeping rows. Defaults to None.
         priority_ascending: True to keep the row with the lowest priority value.
             Defaults to True.
         explodecollections: True to output only simple geometries. Defaults to False.
@@ -1019,14 +1019,14 @@ def delete_duplicate_geometries(
         where_post: SQL filter to apply after all other processing, including e.g.
             ``explodecollections``. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     .. |spatialite_reference_link| raw:: html
 
@@ -1137,14 +1137,14 @@ def dissolve(
     never crossed.
 
     Args:
-        input_path: the input file
-        output_path: the file to write the result to
+        input_path: The input file
+        output_path: The file to write the result to
         explodecollections: True to output only simple geometries. If False, this can
             result in huge geometries for large files, especially if no
             ``groupby_columns`` are specified.
-        groupby_columns: columns (case insensitive) to group on while aggregating.
+        groupby_columns: Columns (case insensitive) to group on while aggregating.
             Defaults to None, resulting in a spatial union of all geometries that touch.
-        agg_columns: columns to aggregate based on the groupings by groupby columns.
+        agg_columns: Columns to aggregate based on the groupings by groupby columns.
             Depending on the top-level key value of the dict, the output for the
             aggregation is different:
 
@@ -1173,34 +1173,34 @@ def dissolve(
                       aggregation.
                     - "sep" (optional): the separator to use for concat. Default: ",".
 
-        tiles_path: a path to a geofile containing tiles. If specified, the output will
+        tiles_path: A path to a geofile containing tiles. If specified, the output will
             be dissolved/unioned only within the tiles provided. Can be used to avoid
             huge geometries being created if the input geometries are very
             interconnected. Defaults to None (= the output is not tiled).
-        nb_squarish_tiles: the approximate number of tiles the output should be
+        nb_squarish_tiles: The approximate number of tiles the output should be
             dissolved/unioned to. If > 1, a tiling grid is automatically created based
             on the total bounds of the input file. The input geometries will be
             dissolved/unioned only within the tiles generated. Can be used to avoid huge
             geometries being created if the input geometries are very interconnected.
             Defaults to 1 (= the output is not tiled).
-        input_layer: input layer name. If None, ``input_path`` should contain only one
+        input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
             ``explodecollections``. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     See Also:
         * :func:`dissolve_within_distance`: dissolve all feature within the distance
@@ -1253,19 +1253,19 @@ def export_by_bounds(
     the fid will be preserved. In other cases this will typically not be the case.
 
     Args:
-        input_path: the input file
-        output_path: the file to write the result to
-        bounds: the bounds to filter on.
-        input_layer: input layer name. If None, ``input_path`` should contain only one
+        input_path: The input file
+        output_path: The file to write the result to
+        bounds: The bounds to filter on.
+        input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        columns: list of columns to retain. If None, all standard columns are retained.
+        columns: List of columns to retain. If None, all standard columns are retained.
             In addition to standard columns, it is also possible to specify "fid", a
             unique index available in all input files. Note that the "fid" will be
             aliased eg. to "fid_1". Defaults to None.
         explodecollections: True to output only simple geometries. Defaults to False.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     See Also:
         * :func:`export_by_distance`: export features that are within a certain distance
@@ -1321,27 +1321,27 @@ def isvalid(
         input_path: The input file.
         output_path: The output file path. If not specified the result will be written
             in a new file alongside the input file. Defaults to None.
-        only_invalid: is deprecated and will be removed in a future version. The output
+        only_invalid: Is deprecated and will be removed in a future version. The output
             will always contain only invalid geometries.
-        input_layer: input layer name. If None, ``input_path`` should contain only one
+        input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        columns: list of columns to retain. If None, all standard columns are retained.
+        columns: List of columns to retain. If None, all standard columns are retained.
             In addition to standard columns, it is also possible to specify "fid", a
             unique index available in all input files. Note that the "fid" will be
             aliased eg. to "fid_1". Defaults to None.
-        explodecollections: is deprecated and will be removed in a future version.
+        explodecollections: Is deprecated and will be removed in a future version.
         validate_attribute_data: True to validate if all attribute data can be read.
             Defaults to False.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     Returns:
         True if all geometries were valid.
@@ -1425,21 +1425,21 @@ def makevalid(
     Args:
         input_path: The input file.
         output_path: The file to write the result to.
-        input_layer: input layer name. If None, ``input_path`` should contain only one
+        input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        columns: list of columns to retain. If None, all standard columns are retained.
+        columns: List of columns to retain. If None, all standard columns are retained.
             In addition to standard columns, it is also possible to specify "fid", a
             unique index available in all input files. Note that the "fid" will be
             aliased eg. to "fid_1". Defaults to None.
         explodecollections: True to output only simple geometries. Defaults to False.
         force_output_geometrytype: The output geometry type to force the output to. If
             None, the geometry type of the input is retained. Defaults to None.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
-        precision: deprecated. Use ``gridsize``.
+        precision: Deprecated. Use ``gridsize``.
         keep_empty_geoms: True to keep rows with empty/null geometries in the output.
             Defaults to False.
         where_post: SQL filter to apply after all other processing, including e.g.
@@ -1448,14 +1448,14 @@ def makevalid(
         validate_attribute_data: True to validate if all attribute data can be read.
             Raises an exception if an error is found, as this type of error cannot be
             fixed using makevalid. Defaults to False.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     See Also:
         * :func:`isvalid`: check if the geometries in the input layer are valid
@@ -1550,24 +1550,24 @@ def warp(
     Args:
         input_path: The input file.
         output_path: The file to write the result to.
-        gcps: ground control points to use to warp the input geometries. This is a list
+        gcps: Ground control points to use to warp the input geometries. This is a list
             of tuples like this: [(x_orig, y_orig, x_dest, y_dest, elevation), ...].
-        algorithm: algorithm to use to warp:
+        algorithm: Algorithm to use to warp:
             - "polynomial": use a polynomial transformation
             - "tps": use a thin plate spline transformer
             Defaults to "polynomial".
-        order: if algorithm is "polynomial", the order of the polynomial to use for
+        order: If algorithm is "polynomial", the order of the polynomial to use for
             warping.
-        input_layer: input layer name. If None, ``input_path`` should contain only one
+        input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        columns: list of columns to retain. If None, all standard columns are retained.
+        columns: List of columns to retain. If None, all standard columns are retained.
             In addition to standard columns, it is also possible to specify "fid", a
             unique index available in all input files. Note that the "fid" will be
             aliased eg. to "fid_1". Defaults to None.
         explodecollections: True to output only simple geometries. Defaults to False.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
     """
     logger = logging.getLogger("geofileops.warp")
     logger.info(f"Start, on {input_path}")
@@ -1610,16 +1610,16 @@ def select(
     The result is written to the output file specified.
 
     Args:
-        input_path: the input file
-        output_path: the file to write the result to
-        sql_stmt: the SELECT SQL statement to execute
-        sql_dialect: the SQL dialect to use. If None, the default SQL dialect of the
+        input_path: The input file
+        output_path: The file to write the result to
+        sql_stmt: The SELECT SQL statement to execute
+        sql_dialect: The SQL dialect to use. If None, the default SQL dialect of the
             underlying source is used. Defaults to "SQLITE".
-        input_layer: input layer name. If None, ``input_path`` should contain only one
+        input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        columns: list of columns to retain, if {columns_to_select_str} is used. If None,
+        columns: List of columns to retain, if {columns_to_select_str} is used. If None,
             all standard columns are retained. In addition to standard columns, it is
             also possible to specify "fid", a unique index available in all input files.
             Note that the "fid" will be aliased eg. to "fid_1". Defaults to None.
@@ -1627,23 +1627,23 @@ def select(
             Defaults to False.
         force_output_geometrytype: The output geometry type to force. Defaults to None,
             and then the geometry type of the input is used
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         keep_empty_geoms: True to keep rows with empty/null geometries in the output.
             Defaults to True.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to 1. If ``nb_parallel`` != 1,
             make sure your query still returns correct results if it is executed per
             batch of rows instead of in one go on the entire layer.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. If batchsize != -1, make sure your query still returns correct
             results if it is executed per batch of rows instead of in one go on the
             entire layer. Defaults to -1: (try to) determine optimal size automatically.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     See Also:
         * :func:`select_two_layers`: select features using two input layers based on a
@@ -1778,29 +1778,29 @@ def simplify(
     the fid will be preserved. In other cases this will typically not be the case.
 
     Args:
-        input_path: the input file
-        output_path: the file to write the result to
-        tolerance: tolerance to use for the simplification. Depends on the ``algorithm``
+        input_path: The input file
+        output_path: The file to write the result to
+        tolerance: Tolerance to use for the simplification. Depends on the ``algorithm``
             specified. In projected coordinate systems this tolerance will typically be
             in meter, in geodetic systems this is typically in degrees.
-        algorithm: algorithm to use. Defaults to "rdp".
+        algorithm: Algorithm to use. Defaults to "rdp".
 
                 * **"rdp"**: Ramer Douglas Peucker: tolerance is a distance
                 * **"lang"**: Lang: tolerance is a distance
                 * **"lang+"**: Lang, with extensions to increase number of points reduced.
                 * **"vw"**: Visvalingam Whyatt: tolerance is an area.
 
-        lookahead: used for Lang algorithms. Defaults to 8.
-        input_layer: input layer name. If None, ``input_path`` should contain only one
+        lookahead: Used for Lang algorithms. Defaults to 8.
+        input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        columns: list of columns to retain. If None, all standard columns are retained.
+        columns: List of columns to retain. If None, all standard columns are retained.
             In addition to standard columns, it is also possible to specify "fid", a
             unique index available in all input files. Note that the "fid" will be
             aliased eg. to "fid_1". Defaults to None.
         explodecollections: True to output only simple geometries. Defaults to False.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         keep_empty_geoms: True to keep rows with empty/null geometries in the output.
@@ -1808,14 +1808,14 @@ def simplify(
         where_post: SQL filter to apply after all other processing, including e.g.
             ``explodecollections``. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     .. |spatialite_reference_link| raw:: html
 
@@ -1922,33 +1922,33 @@ def clip(
     Args:
         input_path: The file to clip.
         clip_path: The file with the geometries to clip with.
-        output_path: the file to write the result to
-        input_layer: input layer name. If None, ``input_path`` should contain only one
+        output_path: The file to write the result to
+        input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
-        input_columns: list of columns to retain. If None, all standard columns are
+        input_columns: List of columns to retain. If None, all standard columns are
             retained. In addition to standard columns, it is also possible to specify
             "fid", a unique index available in all input files. Note that the "fid" will
             be aliased eg. to "fid_1". Defaults to None.
-        clip_layer: clip layer name. If None, ``clip_path`` should contain only one
+        clip_layer: Clip layer name. If None, ``clip_path`` should contain only one
             layer. Defaults to None.
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
         explodecollections: True to convert all multi-geometries to singular ones after
             the dissolve. Defaults to False.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
             ``explodecollections``. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        subdivide_coords: the input geometries will be subdivided to parts with about
+        subdivide_coords: The input geometries will be subdivided to parts with about
             ``subdivide_coords`` coordinates during processing which can offer a large
             speed up for complex geometries. Subdividing can result in extra collinear
             points being added to the boundaries of the output. If 0, no subdividing is
@@ -2012,14 +2012,14 @@ def concat(
     .. versionadded:: 0.11.0
 
     Args:
-        input_paths: the paths to the files to concatenate.
-        output_path: the path to the output file.
-        input_layers: the layer names to use in the input files. The layer names can be
+        input_paths: The paths to the files to concatenate.
+        output_path: The path to the output file.
+        input_layers: The layer names to use in the input files. The layer names can be
             None for input files that only contain a single layer. If a single value is
             specified, this value is used for all input files. Defaults to None.
-        output_layer: the layer name to use in the output file. If not specified, the
+        output_layer: The layer name to use in the output file. If not specified, the
             default layer name is used. Defaults to None.
-        columns: the columns to keep in the output file. If None, all columns present in
+        columns: The columns to keep in the output file. If None, all columns present in
             the first input file are retained. Defaults to None.
         explodecollections: True to explode geometry collections into separate features.
             Defaults to False.
@@ -2149,38 +2149,38 @@ def difference(
             rows in this layer will be ignored. The output will be the (pieces of)
             features in this layer that don't have any intersections with other features
             in this layer.
-        output_path: the file to write the result to.
-        input1_layer: input layer name. If None, ``input1_path`` should contain only one
+        output_path: The file to write the result to.
+        input1_layer: Input layer name. If None, ``input1_path`` should contain only one
             layer. Defaults to None.
-        input1_columns: list of columns to retain. If None, all standard columns are
+        input1_columns: List of columns to retain. If None, all standard columns are
             retained. In addition to standard columns, it is also possible to specify
             "fid", a unique index available in all input files. Note that the "fid" will
             be aliased eg. to "fid_1". Defaults to None.
-        input2_layer: input2 layer name. If None, ``input2_path`` should contain only
+        input2_layer: Input2 layer name. If None, ``input2_path`` should contain only
             one layer. Defaults to None.
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
         explodecollections: True to convert all multi-geometries to singular ones after
             the dissolve. Defaults to False.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
             ``explodecollections``. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        subdivide_coords: the input geometries will be subdivided to parts with about
+        subdivide_coords: The input geometries will be subdivided to parts with about
             ``subdivide_coords`` coordinates during processing which can offer a large
             speed up for complex geometries. Subdividing can result in extra collinear
             points being added to the boundaries of the output. If 0, no subdividing is
             applied. Defaults to 2000.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     See Also:
         * :func:`identity`: calculate the identity of two layers
@@ -2309,43 +2309,43 @@ def export_by_location(
         - QGIS: extract by location
 
     Args:
-        input_to_select_from_path: the 1st input file
-        input_to_compare_with_path: the 2nd input file
-        output_path: the file to write the result to
-        spatial_relations_query: a query that specifies the spatial relations to match
+        input_to_select_from_path: The 1st input file
+        input_to_compare_with_path: The 2nd input file
+        output_path: The file to write the result to
+        spatial_relations_query: A query that specifies the spatial relations to match
             between the 2 layers. Defaults to "intersects is True".
-        min_area_intersect: minimum area of the intersection. Defaults to None.
-        area_inters_column_name: column name of the intersect area. If None, no area
+        min_area_intersect: Minimum area of the intersection. Defaults to None.
+        area_inters_column_name: Column name of the intersect area. If None, no area
             column is added. Defaults to None.
         input1_layer: 1st input layer name. If None, ``input_to_select_from_path``
             should only contain one layer. Defaults to None.
-        input1_columns: list of columns to retain. If None, all standard columns are
+        input1_columns: List of columns to retain. If None, all standard columns are
             retained. In addition to standard columns, it is also possible to specify
             "fid", a unique index available in all input files. Note that the "fid" will
             be aliased eg. to "fid_1". Defaults to None.
         input2_layer: 2nd input layer name. If None, ``input_to_compare_with_path``
             should contain only one layer. Defaults to None.
         input2_columns: NA.
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
             ``explodecollections``. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        subdivide_coords: the input geometries in the input to compare with layer will
+        subdivide_coords: The input geometries in the input to compare with layer will
             be subdivided to parts with about ``subdivide_coords`` coordinates during
             processing which can offer a large speed up for complex geometries. If 0, no
             subdividing is applied. Defaults to 7.500.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     See Also:
         * :func:`export_by_bounds`: export features that intersect with the bounds
@@ -2413,34 +2413,34 @@ def export_by_distance(
     any features in ``input_to_compare_with_path``.
 
     Args:
-        input_to_select_from_path: the 1st input file
-        input_to_compare_with_path: the 2nd input file
-        output_path: the file to write the result to
-        max_distance: maximum distance
+        input_to_select_from_path: The 1st input file
+        input_to_compare_with_path: The 2nd input file
+        output_path: The file to write the result to
+        max_distance: Maximum distance
         input1_layer: 1st input layer name. If None, ``input_to_select_from_path``
             should contain only one layer. Defaults to None.
-        input1_columns: list of columns to retain. If None, all standard columns are
+        input1_columns: List of columns to retain. If None, all standard columns are
             retained. In addition to standard columns, it is also possible to specify
             "fid", a unique index available in all input files. Note that the "fid" will
             be aliased eg. to "fid_1". Defaults to None.
         input2_layer: 2nd input layer name. If None, ``input_to_compare_with_path``
             should contain only one layer. Defaults to None.
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
             ``explodecollections``. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     See Also:
         * :func:`export_by_bounds`: export features that intersect with the bounds
@@ -2535,27 +2535,27 @@ def identity(
           here: :func:`options.set_sliver_tolerance <options.set_sliver_tolerance>`.
 
     Args:
-        input1_path: the 1st input file.
-        input2_path: the 2nd input file. If None, the 1st input layer is used for both
+        input1_path: The 1st input file.
+        input2_path: The 2nd input file. If None, the 1st input layer is used for both
             inputs but interactions between the same rows in this layer will be ignored.
-        output_path: the file to write the result to
+        output_path: The file to write the result to
         input1_layer: 1st input layer name. If None, ``input1_path`` should contain only
             one layer. Defaults to None.
-        input1_columns: list of columns to retain. If None, all standard columns are
+        input1_columns: List of columns to retain. If None, all standard columns are
             retained. In addition to standard columns, it is also possible to specify
             "fid", a unique index available in all input files. Note that the "fid" will
             be aliased even if ``input1_columns_prefix`` is "", eg. to "fid_1". Defaults
             to None.
-        input1_columns_prefix: prefix to use in the column aliases. Defaults to "l1\_".
+        input1_columns_prefix: Prefix to use in the column aliases. Defaults to "l1\_".
         input2_layer: 2nd input layer name. If None, ``input2_path`` should contain only
             one layer. Defaults to None.
-        input2_columns: columns to select. If None is specified, all columns are
+        input2_columns: Columns to select. If None is specified, all columns are
             selected. As explained for ``input1_columns``, it is also possible to
             specify "fid". Defaults to None.
-        input2_columns_prefix: prefix to use in the column aliases. Defaults to "l2\_".
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        input2_columns_prefix: Prefix to use in the column aliases. Defaults to "l2\_".
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        include_duplicates: only applicable for a union on a single layer
+        include_duplicates: Only applicable for a union on a single layer
             (input2_path=None). True to include duplicate geometries resulting from the
             pairwise identity in the output, which leads to each intersection being
             duplicated with the attribute column values "switched". Defaults to True.
@@ -2563,25 +2563,25 @@ def identity(
             .. versionadded:: 0.11.0
         explodecollections: True to convert all multi-geometries to singular ones after
             the dissolve. Defaults to False.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
             ``explodecollections``. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        subdivide_coords: the input geometries will be subdivided to parts with about
+        subdivide_coords: The input geometries will be subdivided to parts with about
             ``subdivide_coords`` coordinates during processing which can offer a large
             speed up for complex geometries. Subdividing can result in extra collinear
             points being added to the boundaries of the output. If 0, no subdividing is
             applied. Defaults to 2000.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     See Also:
         * :func:`difference`: calculate the difference between two layers
@@ -2788,28 +2788,28 @@ def intersection(
         - GeoPandas: overlay(how="intersection")
 
     Args:
-        input1_path: the 1st input file
-        input2_path: the 2nd input file. If None, the 1st input layer is used for both
+        input1_path: The 1st input file
+        input2_path: The 2nd input file. If None, the 1st input layer is used for both
             inputs but intersections between the same rows in this layer will be omitted
             from the result.
-        output_path: the file to write the result to
+        output_path: The file to write the result to
         input1_layer: 1st input layer name. If None, ``input1_path`` should contain only
             one layer. Defaults to None.
-        input1_columns: list of columns to retain. If None, all standard columns are
+        input1_columns: List of columns to retain. If None, all standard columns are
             retained. In addition to standard columns, it is also possible to specify
             "fid", a unique index available in all input files. Note that the "fid" will
             be aliased even if ``input1_columns_prefix`` is "", eg. to "fid_1". Defaults
             to None.
-        input1_columns_prefix: prefix to use in the column aliases. Defaults to "l1\_".
+        input1_columns_prefix: Prefix to use in the column aliases. Defaults to "l1\_".
         input2_layer: 2nd input layer name. If None, ``input2_path`` should contain only
             one layer. Defaults to None.
-        input2_columns: columns to select. If None is specified, all columns are
+        input2_columns: Columns to select. If None is specified, all columns are
             selected. As explained for ``input1_columns``, it is also possible to
             specify "fid". Defaults to None.
-        input2_columns_prefix: prefix to use in the column aliases. Defaults to "l2\_".
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        input2_columns_prefix: Prefix to use in the column aliases. Defaults to "l2\_".
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        include_duplicates: only applicable for an intersection on a single layer
+        include_duplicates: Only applicable for an intersection on a single layer
             (input2_path=None). True to include duplicate geometries resulting from the
             pairwise intersection in the output, which leads to each geometry being
             duplicated with the attribute column values "switched". False to keep only
@@ -2819,25 +2819,25 @@ def intersection(
             .. versionadded:: 0.11.0
         explodecollections: True to convert all multi-geometries to singular ones after
             the dissolve. Defaults to False.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
             ``explodecollections``. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        subdivide_coords: the input geometries will be subdivided to parts with about
+        subdivide_coords: The input geometries will be subdivided to parts with about
             ``subdivide_coords`` coordinates during processing which can offer a large
             speed up for complex geometries. Subdividing can result in extra collinear
             points being added to the boundaries of the output. If 0, no subdividing is
             applied. Defaults to 15000.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     See Also:
         * :func:`difference`: calculate the difference between two layers
@@ -2919,44 +2919,44 @@ def join(
     .. versionadded:: 0.11.0
 
     Args:
-        input1_path: the 1st input file
-        input2_path: the 2nd input file
-        output_path: the file to write the result to
-        input1_on: column(s) in the 1st input layer to join on.
-        input2_on: column(s) in the 2nd input layer to join on.
-        join_type: type of join: "INNER" or "LEFT". Defaults to "INNER".
+        input1_path: The 1st input file
+        input2_path: The 2nd input file
+        output_path: The file to write the result to
+        input1_on: Column(s) in the 1st input layer to join on.
+        input2_on: Column(s) in the 2nd input layer to join on.
+        join_type: Type of join: "INNER" or "LEFT". Defaults to "INNER".
         input1_layer: 1st input layer name. If None, ``input1_path`` should contain only
             one layer. Defaults to None.
-        input1_columns: list of columns to retain. If None, all standard columns are
+        input1_columns: List of columns to retain. If None, all standard columns are
             retained. In addition to standard columns, it is also possible to specify
             "fid", a unique index available in all input files. Note that the "fid" will
             be aliased even if ``input1_columns_prefix`` is "", eg. to "fid_1". Defaults
             to None.
-        input1_columns_prefix: prefix to use in the column aliases. Defaults to "l1\_".
+        input1_columns_prefix: Prefix to use in the column aliases. Defaults to "l1\_".
         input2_layer: 2nd input layer name. If None, ``input2_path`` should contain only
             one layer. Defaults to None.
-        input2_columns: columns to select. If None is specified, all columns are
+        input2_columns: Columns to select. If None is specified, all columns are
             selected. As explained for ``input1_columns``, it is also possible to
             specify "fid". Defaults to None.
-        input2_columns_prefix: prefix to use in the column aliases. Defaults to "l2\_".
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        input2_columns_prefix: Prefix to use in the column aliases. Defaults to "l2\_".
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
         explodecollections: True to convert all multi-geometries to single geometries.
             Defaults to False.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
             ``explodecollections``. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to 1.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     See Also:
         * :func:`join_by_location`: join two layers based on their spatial relationship
@@ -3044,47 +3044,47 @@ def join_by_location(
         - QGIS: join attributes by location
 
     Args:
-        input1_path: the 1st input file
-        input2_path: the 2nd input file
-        output_path: the file to write the result to
-        spatial_relations_query: a query that specifies the spatial relations to match
+        input1_path: The 1st input file
+        input2_path: The 2nd input file
+        output_path: The file to write the result to
+        spatial_relations_query: A query that specifies the spatial relations to match
             between the 2 layers. Defaults to "intersects is True".
         discard_nonmatching: True to only keep rows that match with the
             spatial_relations_query. False to keep rows all rows in the ``input1_layer``
             (=left outer join). Defaults to True (=inner join).
-        min_area_intersect: minimum area of the intersection to match. Defaults to None.
-        area_inters_column_name: column name of the intersect area. If None no area
+        min_area_intersect: Minimum area of the intersection to match. Defaults to None.
+        area_inters_column_name: Column name of the intersect area. If None no area
             column is added. Defaults to None.
         input1_layer: 1st input layer name. If None, ``input1_path`` should contain only
             one layer. Defaults to None.
-        input1_columns: list of columns to retain. If None, all standard columns are
+        input1_columns: List of columns to retain. If None, all standard columns are
             retained. In addition to standard columns, it is also possible to specify
             "fid", a unique index available in all input files. Note that the "fid" will
             be aliased even if ``input1_columns_prefix`` is "", eg. to "fid_1". Defaults
             to None.
-        input1_columns_prefix: prefix to use in the column aliases. Defaults to "l1\_".
+        input1_columns_prefix: Prefix to use in the column aliases. Defaults to "l1\_".
         input2_layer: 2nd input layer name. If None, ``input2_path`` should contain only
             one layer. Defaults to None.
-        input2_columns: columns to select. If None is specified, all columns are
+        input2_columns: Columns to select. If None is specified, all columns are
             selected. As explained for input1_columns, it is also possible to specify
             "fid". Defaults to None.
-        input2_columns_prefix: prefix to use in the column aliases. Defaults to "l2\_".
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        input2_columns_prefix: Prefix to use in the column aliases. Defaults to "l2\_".
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
             ``explodecollections``. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     See Also:
         * :func:`export_by_location`: export features that e.g. intersect with features
@@ -3167,11 +3167,11 @@ def join_nearest(  # noqa: PLR0917
     are mandatory.
 
     Args:
-        input1_path: the input file to join to nb_nearest features.
-        input2_path: the file where nb_nearest features are looked for.
-        output_path: the file to write the result to
-        nb_nearest: the number of nearest features from input 2 to join to input1.
-        distance: maximum distance to search for the nearest items. If ``expand`` is
+        input1_path: The input file to join to nb_nearest features.
+        input2_path: The file where nb_nearest features are looked for.
+        output_path: The file to write the result to
+        nb_nearest: The number of nearest features from input 2 to join to input1.
+        distance: Maximum distance to search for the nearest items. If ``expand`` is
             True, this is the initial search distance, which will be gradually expanded
             (doubled) till ``nb_nearest`` are found. For optimal performance, it is
             important to choose the typical value that will be needed to find
@@ -3182,28 +3182,28 @@ def join_nearest(  # noqa: PLR0917
             if spatialite version >= 5.1 is used).
         input1_layer: 1st input layer name. If None, ``input1_path`` should contain only
             one layer. Defaults to None.
-        input1_columns: list of columns to retain. If None, all standard columns are
+        input1_columns: List of columns to retain. If None, all standard columns are
             retained. In addition to standard columns, it is also possible to specify
             "fid", a unique index available in all input files. Note that the "fid" will
             be aliased even if ``input1_columns_prefix`` is "", eg. to "fid_1". Defaults
             to None.
-        input1_columns_prefix: prefix to use in the column aliases. Defaults to "l1\_".
+        input1_columns_prefix: Prefix to use in the column aliases. Defaults to "l1\_".
         input2_layer: 2nd input layer name. If None, ``input2_path`` should contain only
             one layer. Defaults to None.
-        input2_columns: columns to select. If None is specified, all columns are
+        input2_columns: Columns to select. If None is specified, all columns are
             selected. As explained for ``input1_columns``, it is also possible to
             specify "fid". Defaults to None.
-        input2_columns_prefix: prefix to use in the column aliases. Defaults to "l2\_".
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        input2_columns_prefix: Prefix to use in the column aliases. Defaults to "l2\_".
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     See Also:
         * :func:`export_by_distance`: export features that are within a certain distance
@@ -3265,33 +3265,33 @@ def select_two_layers(
     The result is written to the output file specified.
 
     Args:
-        input1_path: the 1st input file.
-        input2_path: the 2nd input file.
-        output_path: the file to write the result to.
-        sql_stmt: the SELECT SQL statement to be executed. Must be in SQLite dialect.
+        input1_path: The 1st input file.
+        input2_path: The 2nd input file.
+        output_path: The file to write the result to.
+        sql_stmt: The SELECT SQL statement to be executed. Must be in SQLite dialect.
         input1_layer: 1st input layer name. If None, ``input1_path`` should contain only
             one layer. Defaults to None.
-        input1_columns: list of columns to retain if one of the {layer1\_columns_...}
+        input1_columns: List of columns to retain if one of the {layer1\_columns_...}
             placeholders is used in ``sql_stmt``. If None, all standard columns are
             retained. In addition to standard columns, it is also possible to specify
             "fid", a unique index available in all input files. Note that the "fid" will
             be aliased even if ``input1_columns_prefix`` is "", eg. to "fid_1". Defaults
             to None.
-        input1_columns_prefix: prefix to use in the column aliases. Defaults to "l1\_".
+        input1_columns_prefix: Prefix to use in the column aliases. Defaults to "l1\_".
         input2_layer: 2nd input layer name. If None, ``input2_path`` should contain only
             one layer. Defaults to None.
-        input2_columns: list of columns to retain if one of the {layer2\_columns_...}
+        input2_columns: List of columns to retain if one of the {layer2\_columns_...}
             placeholders is used in ``sql_stmt``. If None is specified, all columns are
             selected. As explained for ``input1_columns``, it is also possible to
             specify "fid". Defaults to None.
-        input2_columns_prefix: prefix to use in the column aliases. Defaults to "l2\_".
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        input2_columns_prefix: Prefix to use in the column aliases. Defaults to "l2\_".
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
         explodecollections: True to convert all multi-geometries to singular ones after
             the dissolve. Defaults to False.
         force_output_geometrytype: The output geometry type to force. Defaults to None,
             and then the geometry type of the input1 layer is used.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         remove_slivers: True to remove sliver geometries from the output. Polygons are
@@ -3304,16 +3304,16 @@ def select_two_layers(
         where_post: SQL filter to apply after all other processing, including e.g.
             ``explodecollections``. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to 1. If ``nb_parallel`` != 1,
             make sure your query still returns correct results if it is executed per
             batch of rows instead of in one go on the entire layer.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     Notes:
         By convention, the ``sql_stmt`` can contain following placeholders that
@@ -3528,47 +3528,47 @@ def symmetric_difference(
         - QGIS, ArcMap: symmetrical difference
 
     Args:
-        input1_path: the 1st input file.
-        input2_path: the 2nd input file. If None, the 1st input layer is used for both
+        input1_path: The 1st input file.
+        input2_path: The 2nd input file. If None, the 1st input layer is used for both
           inputs but interactions between the same rows in this layer will be ignored.
-        output_path: the file to write the result to
+        output_path: The file to write the result to
         input1_layer: 1st input layer name. If None, ``input1_path`` should contain only
             one layer. Defaults to None.
-        input1_columns: list of columns to retain. If None, all standard columns are
+        input1_columns: List of columns to retain. If None, all standard columns are
             retained. In addition to standard columns, it is also possible to specify
             "fid", a unique index available in all input files. Note that the "fid" will
             be aliased even if ``input1_columns_prefix`` is "", eg. to "fid_1". Defaults
             to None.
-        input1_columns_prefix: prefix to use in the column aliases. Defaults to "l1\_".
+        input1_columns_prefix: Prefix to use in the column aliases. Defaults to "l1\_".
         input2_layer: 2nd input layer name. If None, ``input2_path`` should contain only
             one layer. Defaults to None.
-        input2_columns: columns to select. If None is specified, all columns are
+        input2_columns: Columns to select. If None is specified, all columns are
             selected. As explained for input1_columns, it is also possible to specify
             "fid". Defaults to None.
-        input2_columns_prefix: prefix to use in the column aliases. Defaults to "l2\_".
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        input2_columns_prefix: Prefix to use in the column aliases. Defaults to "l2\_".
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
         explodecollections: True to convert all multi-geometries to singular ones after
             the dissolve. Defaults to False.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
             explodecollections. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        subdivide_coords: the input geometries will be subdivided to parts with about
+        subdivide_coords: The input geometries will be subdivided to parts with about
             ``subdivide_coords`` coordinates during processing which can offer a large
             speed up for complex geometries. Subdividing can result in extra collinear
             points being added to the boundaries of the output. If 0, no subdividing is
             applied. Defaults to 2000.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     See Also:
         * :func:`difference`: calculate the difference between two layers
@@ -3690,27 +3690,27 @@ def union(
         - GeoPandas: overlay(how="union")
 
     Args:
-        input1_path: the 1st input file.
-        input2_path: the 2nd input file. If None, the 1st input layer is used for both
+        input1_path: The 1st input file.
+        input2_path: The 2nd input file. If None, the 1st input layer is used for both
             inputs but interactions between the same rows in this layer will be ignored.
-        output_path: the file to write the result to
+        output_path: The file to write the result to
         input1_layer: 1st input layer name. If None, ``input1_path`` should contain only
             one layer. Defaults to None.
-        input1_columns: list of columns to retain. If None, all standard columns are
+        input1_columns: List of columns to retain. If None, all standard columns are
             retained. In addition to standard columns, it is also possible to specify
             "fid", a unique index available in all input files. Note that the "fid" will
             be aliased even if ``input1_columns_prefix`` is "", eg. to "fid_1". Defaults
             to None.
-        input1_columns_prefix: prefix to use in the column aliases. Defaults to "l1\_".
+        input1_columns_prefix: Prefix to use in the column aliases. Defaults to "l1\_".
         input2_layer: 2nd input layer name. If None, ``input2_path`` should contain only
             one layer. Defaults to None.
-        input2_columns: columns to select. If None is specified, all columns are
+        input2_columns: Columns to select. If None is specified, all columns are
             selected. As explained for ``input1_columns``, it is also possible to
             specify "fid". Defaults to None.
-        input2_columns_prefix: prefix to use in the column aliases. Defaults to "l2\_".
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        input2_columns_prefix: Prefix to use in the column aliases. Defaults to "l2\_".
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        include_duplicates: only applicable for a union on a single layer
+        include_duplicates: Only applicable for a union on a single layer
             (input2_path=None). True to include duplicate geometries resulting from the
             pairwise union in the output, which leads to each geometry being duplicated
             with the attribute column values "switched". False to keep only one of the
@@ -3720,25 +3720,25 @@ def union(
             .. versionadded:: 0.11.0
         explodecollections: True to convert all multi-geometries to singular ones after
             the dissolve. Defaults to False.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
             ``explodecollections``. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        subdivide_coords: the input geometries will be subdivided to parts with about
+        subdivide_coords: The input geometries will be subdivided to parts with about
             ``subdivide_coords`` coordinates during processing which can offer a large
             speed up for complex geometries. Subdividing can result in extra collinear
             points being added to the boundaries of the output. If 0, no subdividing is
             applied. Defaults to 2000.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     See Also:
         * :func:`union_full_self`: calculate the "Full" union of a layer
@@ -3843,9 +3843,9 @@ def union_full_self(
     .. versionadded:: 0.11.0
 
     Args:
-        input_path: the input file.
-        output_path: the file to write the result to
-        intersections_as: determines the way intersecting features in the input layer
+        input_path: The input file.
+        output_path: The file to write the result to
+        intersections_as: Determines the way intersecting features in the input layer
             are treated in the output. Possible
             options are:
 
@@ -3873,35 +3873,35 @@ def union_full_self(
               columns are retained, whith each intersection having the attribute values
               of one of the intersecting input features on that location.
 
-        input_layer: input layer name. If None, ``input_path`` should contain only one
+        input_layer: Input layer name. If None, ``input_path`` should contain only one
             layer. Defaults to None.
-        output_layer: output layer name. If None, the ``output_path`` stem is used.
+        output_layer: Output layer name. If None, the ``output_path`` stem is used.
             Defaults to None.
-        columns: list of columns to retain. If None, all standard columns are retained.
+        columns: List of columns to retain. If None, all standard columns are retained.
             In addition to standard columns, it is also possible to retain custom
             columns by specifying their names in this list. Note that the "fid" column
             is always retained even if not specified here. Defaults to None.
         explodecollections: True to convert all multi-geometries to singular ones after
             the dissolve. Defaults to False.
-        gridsize: the size of the grid the coordinates of the ouput will be rounded to.
+        gridsize: The size of the grid the coordinates of the ouput will be rounded to.
             Eg. 0.001 to keep 3 decimals. Value 0.0 doesn't change the precision.
             Defaults to 0.0.
         where_post: SQL filter to apply after all other processing, including e.g.
             explodecollections. It should be in sqlite syntax and
             |spatialite_reference_link| functions can be used. Defaults to None.
-        nb_parallel: the number of parallel workers to use. If None, the preference set
+        nb_parallel: The number of parallel workers to use. If None, the preference set
             in the nb_parallel configuration option is used, which defaults to the
             number of CPU cores available. For more information, see
             :func:`options.set_nb_parallel`. Defaults to None.
-        batchsize: indicative number of rows to process per batch. A smaller batch size,
+        batchsize: Indicative number of rows to process per batch. A smaller batch size,
             possibly in combination with a smaller ``nb_parallel``, will reduce the
             memory usage. Defaults to -1: (try to) determine optimal size automatically.
-        subdivide_coords: the input geometries will be subdivided to parts with about
+        subdivide_coords: The input geometries will be subdivided to parts with about
             ``subdivide_coords`` coordinates during processing which can offer a large
             speed up for complex geometries. Subdividing can result in extra collinear
             points being added to the boundaries of the output. If 0, no subdividing is
             applied. Defaults to 2000.
-        force: overwrite existing output file(s). Defaults to False.
+        force: Overwrite existing output file(s). Defaults to False.
 
     See Also:
         * :func:`union`: calculate the pairwise union of two layers

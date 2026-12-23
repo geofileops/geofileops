@@ -177,7 +177,7 @@ class ConfigOptions:
         """The IO engine to use.
 
         Returns:
-            the IO engine to use. Possible values (lowercase):
+            The IO engine to use. Possible values (lowercase):
 
                 - "pyogrio-arrow" (default if not set): use the pyogrio library via the
                   arrow batch interface.
@@ -416,7 +416,7 @@ class ConfigOptions:
         """The preferred action when a data error occurs.
 
         Returns:
-            the preferred action when a data error occurs. Possible values
+            The preferred action when a data error occurs. Possible values
                 (lowercase):
 
                 - "raise" (default if not set): raise an exception.
@@ -595,7 +595,7 @@ class ConfigOptions:
                 (e.g. meters). For geographic CRSes, the tolerance is in degrees.
 
         Returns:
-            the sliver tolerance to be used. If 0.0, no sliver filtering should be done.
+            The sliver tolerance to be used. If 0.0, no sliver filtering should be done.
                 If negative, only slivers with tolerance abs(value) should be retained
                 in the output instead of filtering them out. If not set, the default
                 depends on the ``crs``. If ``crs`` is a projected CRS, the default
@@ -810,7 +810,7 @@ class ConfigOptions:
                 compression, or a Btrfs algorithm on Linux.
 
         Raises:
-            ValueError: if the configured value is not a supported boolean or Linux
+            ValueError: If the configured value is not a supported boolean or Linux
                 Btrfs algorithm.
         """
         key = "GFO_TMPDIR_COMPRESS"
@@ -981,7 +981,7 @@ class ConfigOptions:
         """The type of workers to use for parallel processing.
 
         Returns:
-            the type of workers to use. Possible values (lowercase):
+            The type of workers to use. Possible values (lowercase):
 
                 - "threads": use threads when processing in parallel.
                 - "processes": use processes when processing in parallel.
@@ -1007,12 +1007,12 @@ def _get_bool(key: str, default: bool) -> bool:
        - False: "0", "NO", "FALSE"
 
     Args:
-        key: the environement variable to read.
-        default: the value to return if the environement variable does not exist or if
+        key: The environement variable to read.
+        default: The value to return if the environement variable does not exist or if
             it is "".
 
     Raises:
-        ValueError: if an invalid value is present in the environment variable.
+        ValueError: If an invalid value is present in the environment variable.
 
     Returns:
         True or False.

@@ -73,9 +73,9 @@ def create_file_atomic_wait(
     Returns once the file is created.
 
     Args:
-        path: path of the file to create.
-        time_between_attempts: time to wait between attempts. Defaults to 1.
-        timeout: maximum time in seconds to wait to create the file. Once the timeout
+        path: Path of the file to create.
+        time_between_attempts: Time to wait between attempts. Defaults to 1.
+        timeout: Maximum time in seconds to wait to create the file. Once the timeout
             has been reached, a RunTimeError is raised. If 0, there is no timeout.
             Defaults to 0.
     """
@@ -112,11 +112,11 @@ def create_tempdir(base_dirname: str, parent_dir: Path | None = None) -> Path:
             returned by :func:`tempfile.gettempdir` is used. Defaults to None.
 
     Raises:
-        RuntimeError: if it wasn't possible to create the temp dir because there
+        RuntimeError: If it wasn't possible to create the temp dir because there
             wasn't found a unique directory name.
 
     Returns:
-        the path to the temp dir created.
+        The path to the temp dir created.
     """
     if parent_dir is None:
         parent_dir = Path(tempfile.gettempdir())
@@ -150,7 +150,7 @@ def enable_directory_compression(
             None to leave the directory unchanged. Defaults to True.
 
     Raises:
-        ValueError: if a string algorithm is used on Windows or an unsupported
+        ValueError: If a string algorithm is used on Windows or an unsupported
             algorithm is specified.
         OSError or subprocess.CalledProcessError: if Windows compression setup fails.
     """
@@ -231,7 +231,7 @@ def get_tempfile_locked(
             default temp dir will be used. Defaults to None.
 
     Raises:
-        Exception: if it wasn't possible to create the temp dir because there
+        Exception: If it wasn't possible to create the temp dir because there
             wasn't found a unique file name.
 
     Returns:
@@ -292,7 +292,7 @@ def output_exists(path: Path, remove_if_exists: bool) -> bool:
         remove_if_exists: If True, remove the output file if it exists.
 
     Raises:
-        ValueError: raised when the output directory does not exist.
+        ValueError: Raised when the output directory does not exist.
 
     Returns:
         True if the output file exists. False if the file didn't exist or if it was

@@ -56,7 +56,7 @@ class GeoPath:
             path: The path to get the stem of.
 
         Returns:
-            the stem of the path.
+            The stem of the path.
         """
         name_lower = self._path.name.lower()
         for suffixes in GEO_MULTI_SUFFIXES:

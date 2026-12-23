@@ -69,10 +69,10 @@ def spatialite_version_info() -> dict[str, str]:
     Versions returned: spatialite_version, geos_version.
 
     Raises:
-        RuntimeError: if a runtime dependency is not available.
+        RuntimeError: If a runtime dependency is not available.
 
     Returns:
-        a dict with the version of the runtime dependencies.
+        A dict with the version of the runtime dependencies.
     """
     datasource = None
     try:
@@ -148,10 +148,10 @@ def read_cpl_log(path: Path) -> tuple[list[str], list[str]]:
     """Reads a cpl_log file and returns a list with log lines and errors.
 
     Args:
-        path: the file path to the cpl_log file.
+        path: The file path to the cpl_log file.
 
     Returns:
-        tuple with a list of all log lines and a list of errors.
+        Tuple with a list of all log lines and a list of errors.
     """
     if not path.exists() or path.stat().st_size == 0:
         return ([], [])
@@ -250,10 +250,10 @@ def StartTransaction(datasource: gdal.Dataset | None) -> bool:
     """Starts a transaction on an open datasource.
 
     Args:
-        datasource: the datasource to start the transaction on.
+        datasource: The datasource to start the transaction on.
 
     Raises:
-        ValueError: if datasource is None.
+        ValueError: If datasource is None.
 
     Returns:
         True if the transaction was started successfully.
@@ -271,7 +271,7 @@ def CommitTransaction(datasource: gdal.Dataset | None) -> bool:
     """Commits a transaction on an open datasource.
 
     Args:
-        datasource: the datasource to commit the transaction on. If None, no commit is
+        datasource: The datasource to commit the transaction on. If None, no commit is
             executed.
 
     Returns:
@@ -290,7 +290,7 @@ def RollbackTransaction(datasource: gdal.Dataset | None) -> bool:
     """Rolls back a transaction on an open datasource.
 
     Args:
-        datasource: the datasource to roll back the transaction on. If None, no rollback
+        datasource: The datasource to roll back the transaction on. If None, no rollback
             is executed.
 
     Returns:
@@ -802,8 +802,8 @@ def _validate_file(
         is sometimes present.
 
     Args:
-        path: the file to check.
-        layer: the output layer name.
+        path: The file to check.
+        layer: The output layer name.
         input_has_geometry_attribute: True if the input file has a geometry attribute
             column.
         input_has_geom_attribute: True if the input file has a geom attribute column.
@@ -929,12 +929,12 @@ def _prepare_gdal_options(options: dict, split_by_option_type: bool = False) -> 
             - convert all values to str
 
     Args:
-        options: options to pass to gdal.
+        options: Options to pass to gdal.
         split_by_option_type: True to split the options in a seperate dict per option
             type. Defaults to False.
 
     Returns:
-        prepared options. If split_by_option_type: a dict of dicts for each occuring
+        Prepared options. If split_by_option_type: a dict of dicts for each occuring
             option type.
     """
     # Init prepared options with all existing option types
@@ -987,7 +987,7 @@ class set_config_options:
     """Context manager to set config options.
 
     Args:
-        config_options: dict with config options to set.
+        config_options: Dict with config options to set.
             `Eg. { "OGR_SQLITE_CACHE", 128 }`
     """
 

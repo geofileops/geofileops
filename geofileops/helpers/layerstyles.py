@@ -61,14 +61,14 @@ def get_layerstyles(
     https://github.com/pka/qgpkg/blob/master/qgis_geopackage_extension.md
 
     Args:
-        path: path to the geofile.
-        layer: the layer to get the styles for. If None, all styles regardless of the
+        path: Path to the geofile.
+        layer: The layer to get the styles for. If None, all styles regardless of the
             layer they belong to are returned. Defaults to None.
-        name: the name of the style to get. If None, all styles regardless of their name
+        name: The name of the style to get. If None, all styles regardless of their name
             are returned. Defaults to None.
 
     Returns:
-        the styles found.
+        The styles found.
     """
     if not _has_layerstyles_table(path):
         return []
@@ -125,16 +125,16 @@ def add_layerstyle(
     https://github.com/pka/qgpkg/blob/master/qgis_geopackage_extension.md
 
     Args:
-        path: path to the geofile.
-        layer: the layer the style is meant for.
-        name: the name of the style.
-        qml: the styling in qml format.
-        sld: the styling in sld format. Defaults to "" as it is not used by QGIS at the
+        path: Path to the geofile.
+        layer: The layer the style is meant for.
+        name: The name of the style.
+        qml: The styling in qml format.
+        sld: The styling in sld format. Defaults to "" as it is not used by QGIS at the
             time of writing.
         use_as_default: True to use the style by default when opening the layer in QGIS.
-        description: description of the style, Defaults to "".
-        owner: owner of the style, Defaults to "".
-        ui: ui specification in ui format, Defaults to "".
+        description: Description of the style, Defaults to "".
+        owner: Owner of the style, Defaults to "".
+        ui: Ui specification in ui format, Defaults to "".
     """
     # Make sure the layer_styles table exists
     _init_layerstyles(path, exist_ok=True)
@@ -185,8 +185,8 @@ def remove_layerstyle(path: Path, id: int) -> None:  # noqa: A002
     https://github.com/pka/qgpkg/blob/master/qgis_geopackage_extension.md
 
     Args:
-        path: path to the geo file.
-        id: the id of the layer style to remove.
+        path: Path to the geo file.
+        id: The id of the layer style to remove.
     """
     if not _has_layerstyles_table(path):
         return
@@ -206,7 +206,7 @@ def _has_layerstyles_table(path: Path) -> bool:
     """Check if the layer_styles table exists for the geo file specified.
 
     Args:
-        path: the path to the geofile.
+        path: The path to the geofile.
 
     Returns:
         True of the layer_styles table exists, False if not.
@@ -234,7 +234,7 @@ def _init_layerstyles(path: Path, exist_ok: bool = False) -> None:
     https://github.com/pka/qgpkg/blob/master/qgis_geopackage_extension.md
 
     Args:
-        path: the file to create the table in.
+        path: The file to create the table in.
         exist_ok: If True and the index already exists, don't throw an error.
     """
     try:

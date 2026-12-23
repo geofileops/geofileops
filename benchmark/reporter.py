@@ -215,33 +215,33 @@ def save_chart(
         df: The data to plot. The index should be the x axis values.
         secondary_y_df: Data to plot on a secondary y axis.
         title: The title of the chart.
-        output_path: the path to write the chart to.
-        yscale: y scale to use.
-        y_value_formatter: a formatter for the y axes and
-            labels. Examples:
+        output_path: The path to write the chart to.
+        yscale: Y scale to use.
+        y_value_formatter: A formatter for the y axes and labels. Examples:
+    
               - {0:.2%} for a percentage.
               - {0:.2f} for a float with two decimals.
             Defaults to None.
         print_labels_on_points: True to print labels on the points. Defaults to False.
-        point_labels_to_right: place point labels to the right. Defaults to False.
-        size: the size of the chart. Defaults to (8, 4).
-        plot_kind: the kind of plot to render, passed as `kind` to the pandas plot
+        point_labels_to_right: Place point labels to the right. Defaults to False.
+        size: The size of the chart. Defaults to (8, 4).
+        plot_kind: The kind of plot to render, passed as `kind` to the pandas plot
             function. Defaults to "line".
-        gridlines: where to draw grid lines:
+        gridlines: Where to draw grid lines:
 
                 - 'x': draw grid lines on the x axis
                 - 'y': draw grid lines on the x axis
                 - 'both': draw grid lines on both axes
             If None, the default for the style used is used. Defaults to None.
-        linestyle: the linestyle to use. Defaults to None.
-        y_value_limit: values above this limit are omitted from the plotted series and
+        linestyle: The linestyle to use. Defaults to None.
+        y_value_limit: Values above this limit are omitted from the plotted series and
             marked at the top of the chart. Defaults to None.
-        overflow_axes_top: top of the axes when overflow values are shown. Defaults to
+        overflow_axes_top: Top of the axes when overflow values are shown. Defaults to
             0.79.
 
     Raises:
-        Exception: if `df` or `secondary_y_df` contains non-numeric columns.
-        ValueError: if `secondary_y_df` has a different index than `df`, or if
+        Exception: If `df` or `secondary_y_df` contains non-numeric columns.
+        ValueError: If `secondary_y_df` has a different index than `df`, or if
             `y_value_limit` is not a positive finite number.
     """
     # Init
