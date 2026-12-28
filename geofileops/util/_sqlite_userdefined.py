@@ -196,9 +196,7 @@ def gfo_split(
         output_primitivetype_id = int(pygeoops.get_primitivetype_id(geom))
         for blade_part in shapely.get_parts(blade):
             for blade_part2 in shapely.get_parts(blade_part):
-                result = cast(
-                    "Any", shapely.ops.split(result, cast("Any", blade_part2))
-                )
+                result = cast("Any", shapely.ops.split(result, blade_part2))
                 result = cast(
                     "Any", pygeoops.collection_extract(result, output_primitivetype_id)
                 )
