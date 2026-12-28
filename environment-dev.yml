@@ -8,7 +8,10 @@ dependencies:
   # required
   - cloudpickle
   - gdal >=3.8
-  - geopandas-base >=0.13
+  # Pin geopandas-base and shapely to the versions the pinned types-geopandas/
+  # types-shapely stubs (see pip section) were generated for, so ty always
+  # checks a consistent API.
+  - geopandas-base ==1.2.1
   - libspatialite >=5.0
   # - nomkl  # Use openblas instead of mkl saves 600 MB. Linux OK, 50% slower on Windows and OSX!
   - numpy
@@ -18,7 +21,7 @@ dependencies:
   - pygeoops >=0.4
   - pyogrio >=0.8
   - pyproj
-  - shapely >=2
+  - shapely ==2.2.0
   # optional
   - matplotlib-base
   - pyarrow-core
@@ -37,4 +40,7 @@ dependencies:
   - sphinx-automodapi
   - sphinx-copybutton
   - pip:
-      - types-geopandas  # typeshed stub for geopandas, which is only available on PyPI
+      # Pin the typeshed stubs: new releases can introduce new ty diagnostics,
+      # which would make CI fail unexpectedly.
+      - types-geopandas ==1.2.1.20261226  # typeshed stub for geopandas, only available on PyPI
+      - types-shapely ==2.2.0.20261224  # typeshed stub for shapely, dependency of types-geopandas
